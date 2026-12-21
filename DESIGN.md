@@ -1,13 +1,8 @@
 # Design
 
-<!--
-How the app looks and feels on every platform. Your coding agent updates this when you ask for
-design changes. Token values live in contracts/tokens.json; this file explains how they're used.
--->
-
 ## Direction
 
-_Not described yet. Describe the look you want (for example "calm and minimal" or "bold and playful") and your coding agent will set colors, type and spacing to match._
+A premium arcade performance dashboard: deep navy and near-black surfaces, neon cyan and magenta accents, fine borders, and a large dark arena as the visual centerpiece. Light mode keeps the same hierarchy with readable contrast. Balls use the eight `ball0`–`ball7` colors by id. Trails default on. Glow stays optional.
 
 ## Consistency
 
@@ -51,12 +46,17 @@ Defined in contracts/tokens.json and compiled into each app by `make gen`.
 - `surface` / `onSurface`: cards and grouped content on a screen.
 - `surfaceVariant` / `onSurfaceVariant`: subtle fills and secondary text.
 - `primary` / `onPrimary`: the brand color, for primary actions and selection.
+- `accent` / `onAccent`: neon highlight for live metrics and the arena rim.
+- `arena` / `onArena`: the playfield fill and markings.
+- `success` / `onSuccess`: a benchmark improvement.
+- `warning` / `onWarning`: a benchmark regression.
 - `outline`: borders and dividers.
 - `error` / `onError`: errors and destructive actions.
+- `ball0` … `ball7`: ball colors, cycled by `id % 8`.
 
 **Type roles.** `display`, `headline`, `title`, `body`, `label`, `caption`. Each has a size, line height and weight that every app uses. On iOS each role also names the Dynamic Type style it scales with; on Android sizes are sp and on web rem, so text follows the user's text size setting everywhere. Line height applies on Android and web (SwiftUI text takes its line spacing from the font).
 
-**Motion.** Durations, easing curves and springs live in contracts/tokens.json `motion`, so an animation takes the same time and feels the same on every platform. Use a spring for things the user moves or toggles, `standard` for things that change on their own, `decelerate` for things that enter and `accelerate` for things that leave. Every animation respects the system's reduce-motion setting: iOS passes it through `AppMotion.reduced(_:_:)`, Android follows the system animation scale, and web wraps motion in `motion-safe:`. Which transitions a screen uses (push, sheet, fade) stays native.
+**Motion.** Durations, easing curves and springs live in contracts/tokens.json `motion`, so an animation takes the same time and feels the same on every platform. Use a spring for things the user moves or toggles, `standard` for things that change on their own, `decelerate` for things that enter and `accelerate` for things that leave. Every animation respects the system's reduce-motion setting: iOS passes it through `AppMotion.reduced(_:_:)`, Android follows the system animation scale, and web wraps motion in `motion-safe:`. Which transitions a screen uses (push, sheet, fade) stays native. Ball motion is driven by the animation runtime from Rust snapshots, not by these UI transitions.
 
 **Elevation.** Shadows live in contracts/tokens.json `elevation`. Use them only for things that float above the content (a bottom bar, a floating button, a dragged card). A shadow can be tinted with a color token (`"color": "primary"`), so it follows dark mode.
 
@@ -75,8 +75,17 @@ How each platform builds the shared patterns. Add a row whenever a new pattern a
 | Settings or form | `Form` with sections, on `background` with `surface` rows (`scrollContentBackground(.hidden)`) | Column with section headers | Sections in cards |
 | Single choice | Inline `Picker` (checkmarks) | Radio buttons | Radio group |
 | Card | `AppColors.surface` fill, `AppRadius.lg` corners | `Surface` in `AppTheme.colors.surface`, `AppRadius.lg` corners | `bg-surface rounded-lg` |
-| Primary action | `.buttonStyle(.primary)` (Core/DesignSystem/PrimaryButtonStyle.swift): `onPrimary` on `primary`. Not plain `.borderedProminent`, whose white text is unreadable on a light dark-mode `primary` | `Button` | `button` with `bg-primary text-on-primary` |
+| Primary action | `.buttonStyle(.primary)` (Core/DesignSystem/PrimaryButtonStyle.swift): `onPrimary` on `primary`, horizontal padding `lg`, min height `touchTarget`. Not plain `.borderedProminent`, whose white text is unreadable on a light dark-mode `primary` | `Button` with `contentPadding = ControlContentPadding` and min height `touchTarget` | `button` with `bg-primary text-on-primary px-lg py-sm min-h-touch-target rounded-lg` |
+| Secondary action | Surface fill, outline border, `onSurface` text, same padding and min height as the primary action | Same | `button` with `bg-surface text-on-surface border border-outline px-lg py-sm min-h-touch-target rounded-lg` |
 | Icon | `Image(AppIcon.settings)` (a template image) | `Icon(AppIcons.settings, contentDescription = ...)` | `<AppIcons.settings className="size-icon-md" />` |
+| Arena playfield | One Metal view filling the arena card | One Compose canvas filling the arena card | One WebGL canvas, Canvas 2D fallback |
+| Metric tile | Caption label over a title value in a surface card | Same | Same |
+| Live graph | Sparkline in a surface card, bounded history | Same | Same |
+| Toggle row | Native `Toggle` | Material switch | Native checkbox or switch |
+
+Arena layout, same content order everywhere: title and transport, playfield, benchmark presets with Run and Stop, controls, metrics, graphs. On a wide web window the playfield sits beside the controls. Below `md`, and on phones, the same blocks stack. Button rows use a gap of `sm`. Each ball is a filled circle colored by `id % 8`. A trail is a fading stroke from the previous position to the current one when the frame's trails flag is on.
+
+A title, label, value, or control shows its full text. When a line is wider than the screen, it wraps or the row stacks. It is not clipped, ellipsized, or squeezed until a word breaks in the middle. Transport controls wrap onto another line when they do not fit. Each live graph is a sparkline plus the latest sample.
 
 ## Accessibility
 
@@ -84,3 +93,4 @@ How each platform builds the shared patterns. Add a row whenever a new pattern a
 - Every icon-only button has a label from contracts/strings.
 - Touch targets are at least `touchTarget` (48) on every platform: above 44 pt on iOS and 44 px on web, and exactly 48 dp on Android. Use the token instead of a number. On web, aim for 44 px or more (WCAG 2.5.8 requires 24 px at least), as the header link and the radio rows do.
 - Text meets WCAG AA contrast (4.5:1 for body text) in light and dark mode.
+- The arena canvas has an accessibility label from strings. Balls are not individual accessibility elements.

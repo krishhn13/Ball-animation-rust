@@ -526,6 +526,22 @@ nonisolated fileprivate struct FfiConverterInt64: FfiConverterPrimitive {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+nonisolated fileprivate struct FfiConverterDouble: FfiConverterPrimitive {
+    typealias FfiType = Double
+    typealias SwiftType = Double
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Double {
+        return try lift(readDouble(&buf))
+    }
+
+    public static func write(_ value: Double, into buf: inout [UInt8]) {
+        writeDouble(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 nonisolated fileprivate struct FfiConverterBool : FfiConverter {
     typealias FfiType = Int8
     typealias SwiftType = Bool
@@ -592,6 +608,286 @@ nonisolated fileprivate struct FfiConverterString: FfiConverter {
         writeBytes(&buf, value.utf8)
     }
 }
+
+
+
+
+nonisolated public protocol ArenaStoreProtocol: AnyObject, Sendable {
+    
+    func dispatch(action: ArenaAction)  -> [ArenaEffect]
+    
+    func state()  -> ArenaState
+    
+}
+nonisolated open class ArenaStore: ArenaStoreProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_logic_fn_clone_arenastore(self.handle, $0) }
+    }
+public convenience init(storedConfig: String?) {
+    let handle =
+        try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_constructor_arenastore_new(
+        FfiConverterOptionString.lower(storedConfig),uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        MainActor.assumeIsolated {
+            try! rustCall { uniffi_logic_fn_free_arenastore(handle, $0) }
+        }
+    }
+
+    
+
+    
+open func dispatch(action: ArenaAction) -> [ArenaEffect]  {
+    return try!  FfiConverterSequenceTypeArenaEffect.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_method_arenastore_dispatch(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeArenaAction_lower(action),uniffiCallStatus
+    )
+})
+}
+    
+open func state() -> ArenaState  {
+    return try!  FfiConverterTypeArenaState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_method_arenastore_state(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeArenaStore: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = ArenaStore
+
+    public static func lift(_ handle: UInt64) throws -> ArenaStore {
+        return ArenaStore(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: ArenaStore) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ArenaStore {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: ArenaStore, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeArenaStore_lift(_ handle: UInt64) throws -> ArenaStore {
+    return try FfiConverterTypeArenaStore.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeArenaStore_lower(_ value: ArenaStore) -> UInt64 {
+    return FfiConverterTypeArenaStore.lower(value)
+}
+
+
+
+
+
+
+nonisolated public protocol BenchmarksStoreProtocol: AnyObject, Sendable {
+    
+    func dispatch(action: BenchmarkAction)  -> [BenchmarkEffect]
+    
+    func state()  -> BenchmarkState
+    
+}
+nonisolated open class BenchmarksStore: BenchmarksStoreProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_logic_fn_clone_benchmarksstore(self.handle, $0) }
+    }
+public convenience init(storedHistory: String?) {
+    let handle =
+        try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_constructor_benchmarksstore_new(
+        FfiConverterOptionString.lower(storedHistory),uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        MainActor.assumeIsolated {
+            try! rustCall { uniffi_logic_fn_free_benchmarksstore(handle, $0) }
+        }
+    }
+
+    
+
+    
+open func dispatch(action: BenchmarkAction) -> [BenchmarkEffect]  {
+    return try!  FfiConverterSequenceTypeBenchmarkEffect.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_method_benchmarksstore_dispatch(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeBenchmarkAction_lower(action),uniffiCallStatus
+    )
+})
+}
+    
+open func state() -> BenchmarkState  {
+    return try!  FfiConverterTypeBenchmarkState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_method_benchmarksstore_state(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+
+    
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeBenchmarksStore: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = BenchmarksStore
+
+    public static func lift(_ handle: UInt64) throws -> BenchmarksStore {
+        return BenchmarksStore(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: BenchmarksStore) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> BenchmarksStore {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: BenchmarksStore, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeBenchmarksStore_lift(_ handle: UInt64) throws -> BenchmarksStore {
+    return try FfiConverterTypeBenchmarksStore.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeBenchmarksStore_lower(_ value: BenchmarksStore) -> UInt64 {
+    return FfiConverterTypeBenchmarksStore.lower(value)
+}
+
+
 
 
 
@@ -1809,6 +2105,500 @@ nonisolated public func FfiConverterTypeSettingsStore_lift(_ handle: UInt64) thr
 
 
 
+nonisolated public struct ArenaState: Equatable, Hashable {
+    public var status: String
+    public var initialBalls: Int32
+    public var ballSpeed: Double
+    public var ballRadius: Double
+    public var maxBalls: Int32
+    public var duplication: Int32
+    public var trails: Bool
+    public var glow: Bool
+    public var ballCollisions: Bool
+    public var wallDuplication: Bool
+    public var seed: Int64
+    public var arenaWidth: Double
+    public var arenaHeight: Double
+    public var activeBalls: Int32
+    public var totalCreated: Int32
+    public var wallCollisions: Int32
+    public var fps: Double
+    public var avgFrameMs: Double
+    public var p95FrameMs: Double
+    public var minFps: Double
+    public var maxFps: Double
+    public var runtimeMs: Double
+    public var memoryLabel: String
+    public var configError: Bool
+    public var fpsHistory: String
+    public var ballsHistory: String
+    public var frameHistory: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(status: String, initialBalls: Int32, ballSpeed: Double, ballRadius: Double, maxBalls: Int32, duplication: Int32, trails: Bool, glow: Bool, ballCollisions: Bool, wallDuplication: Bool, seed: Int64, arenaWidth: Double, arenaHeight: Double, activeBalls: Int32, totalCreated: Int32, wallCollisions: Int32, fps: Double, avgFrameMs: Double, p95FrameMs: Double, minFps: Double, maxFps: Double, runtimeMs: Double, memoryLabel: String, configError: Bool, fpsHistory: String, ballsHistory: String, frameHistory: String) {
+        self.status = status
+        self.initialBalls = initialBalls
+        self.ballSpeed = ballSpeed
+        self.ballRadius = ballRadius
+        self.maxBalls = maxBalls
+        self.duplication = duplication
+        self.trails = trails
+        self.glow = glow
+        self.ballCollisions = ballCollisions
+        self.wallDuplication = wallDuplication
+        self.seed = seed
+        self.arenaWidth = arenaWidth
+        self.arenaHeight = arenaHeight
+        self.activeBalls = activeBalls
+        self.totalCreated = totalCreated
+        self.wallCollisions = wallCollisions
+        self.fps = fps
+        self.avgFrameMs = avgFrameMs
+        self.p95FrameMs = p95FrameMs
+        self.minFps = minFps
+        self.maxFps = maxFps
+        self.runtimeMs = runtimeMs
+        self.memoryLabel = memoryLabel
+        self.configError = configError
+        self.fpsHistory = fpsHistory
+        self.ballsHistory = ballsHistory
+        self.frameHistory = frameHistory
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+nonisolated extension ArenaState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeArenaState: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ArenaState {
+        return
+            try ArenaState(
+                status: FfiConverterString.read(from: &buf), 
+                initialBalls: FfiConverterInt32.read(from: &buf), 
+                ballSpeed: FfiConverterDouble.read(from: &buf), 
+                ballRadius: FfiConverterDouble.read(from: &buf), 
+                maxBalls: FfiConverterInt32.read(from: &buf), 
+                duplication: FfiConverterInt32.read(from: &buf), 
+                trails: FfiConverterBool.read(from: &buf), 
+                glow: FfiConverterBool.read(from: &buf), 
+                ballCollisions: FfiConverterBool.read(from: &buf), 
+                wallDuplication: FfiConverterBool.read(from: &buf), 
+                seed: FfiConverterInt64.read(from: &buf), 
+                arenaWidth: FfiConverterDouble.read(from: &buf), 
+                arenaHeight: FfiConverterDouble.read(from: &buf), 
+                activeBalls: FfiConverterInt32.read(from: &buf), 
+                totalCreated: FfiConverterInt32.read(from: &buf), 
+                wallCollisions: FfiConverterInt32.read(from: &buf), 
+                fps: FfiConverterDouble.read(from: &buf), 
+                avgFrameMs: FfiConverterDouble.read(from: &buf), 
+                p95FrameMs: FfiConverterDouble.read(from: &buf), 
+                minFps: FfiConverterDouble.read(from: &buf), 
+                maxFps: FfiConverterDouble.read(from: &buf), 
+                runtimeMs: FfiConverterDouble.read(from: &buf), 
+                memoryLabel: FfiConverterString.read(from: &buf), 
+                configError: FfiConverterBool.read(from: &buf), 
+                fpsHistory: FfiConverterString.read(from: &buf), 
+                ballsHistory: FfiConverterString.read(from: &buf), 
+                frameHistory: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ArenaState, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.status, into: &buf)
+        FfiConverterInt32.write(value.initialBalls, into: &buf)
+        FfiConverterDouble.write(value.ballSpeed, into: &buf)
+        FfiConverterDouble.write(value.ballRadius, into: &buf)
+        FfiConverterInt32.write(value.maxBalls, into: &buf)
+        FfiConverterInt32.write(value.duplication, into: &buf)
+        FfiConverterBool.write(value.trails, into: &buf)
+        FfiConverterBool.write(value.glow, into: &buf)
+        FfiConverterBool.write(value.ballCollisions, into: &buf)
+        FfiConverterBool.write(value.wallDuplication, into: &buf)
+        FfiConverterInt64.write(value.seed, into: &buf)
+        FfiConverterDouble.write(value.arenaWidth, into: &buf)
+        FfiConverterDouble.write(value.arenaHeight, into: &buf)
+        FfiConverterInt32.write(value.activeBalls, into: &buf)
+        FfiConverterInt32.write(value.totalCreated, into: &buf)
+        FfiConverterInt32.write(value.wallCollisions, into: &buf)
+        FfiConverterDouble.write(value.fps, into: &buf)
+        FfiConverterDouble.write(value.avgFrameMs, into: &buf)
+        FfiConverterDouble.write(value.p95FrameMs, into: &buf)
+        FfiConverterDouble.write(value.minFps, into: &buf)
+        FfiConverterDouble.write(value.maxFps, into: &buf)
+        FfiConverterDouble.write(value.runtimeMs, into: &buf)
+        FfiConverterString.write(value.memoryLabel, into: &buf)
+        FfiConverterBool.write(value.configError, into: &buf)
+        FfiConverterString.write(value.fpsHistory, into: &buf)
+        FfiConverterString.write(value.ballsHistory, into: &buf)
+        FfiConverterString.write(value.frameHistory, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeArenaState_lift(_ buf: RustBuffer) throws -> ArenaState {
+    return try FfiConverterTypeArenaState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeArenaState_lower(_ value: ArenaState) -> RustBuffer {
+    return FfiConverterTypeArenaState.lower(value)
+}
+
+
+nonisolated public struct ArenaStep: Equatable, Hashable {
+    public var state: ArenaState
+    public var effects: [ArenaEffect]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(state: ArenaState, effects: [ArenaEffect]) {
+        self.state = state
+        self.effects = effects
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+nonisolated extension ArenaStep: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeArenaStep: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ArenaStep {
+        return
+            try ArenaStep(
+                state: FfiConverterTypeArenaState.read(from: &buf), 
+                effects: FfiConverterSequenceTypeArenaEffect.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ArenaStep, into buf: inout [UInt8]) {
+        FfiConverterTypeArenaState.write(value.state, into: &buf)
+        FfiConverterSequenceTypeArenaEffect.write(value.effects, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeArenaStep_lift(_ buf: RustBuffer) throws -> ArenaStep {
+    return try FfiConverterTypeArenaStep.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeArenaStep_lower(_ value: ArenaStep) -> RustBuffer {
+    return FfiConverterTypeArenaStep.lower(value)
+}
+
+
+nonisolated public struct BenchmarkRecordView: Equatable, Hashable {
+    public var id: String
+    public var preset: String
+    public var initialBalls: Int32
+    public var peakBalls: Int32
+    public var avgFps: Double
+    public var p95FrameMs: Double
+    public var seed: Int64
+    public var durationS: Double
+    public var platform: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, preset: String, initialBalls: Int32, peakBalls: Int32, avgFps: Double, p95FrameMs: Double, seed: Int64, durationS: Double, platform: String) {
+        self.id = id
+        self.preset = preset
+        self.initialBalls = initialBalls
+        self.peakBalls = peakBalls
+        self.avgFps = avgFps
+        self.p95FrameMs = p95FrameMs
+        self.seed = seed
+        self.durationS = durationS
+        self.platform = platform
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+nonisolated extension BenchmarkRecordView: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeBenchmarkRecordView: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> BenchmarkRecordView {
+        return
+            try BenchmarkRecordView(
+                id: FfiConverterString.read(from: &buf), 
+                preset: FfiConverterString.read(from: &buf), 
+                initialBalls: FfiConverterInt32.read(from: &buf), 
+                peakBalls: FfiConverterInt32.read(from: &buf), 
+                avgFps: FfiConverterDouble.read(from: &buf), 
+                p95FrameMs: FfiConverterDouble.read(from: &buf), 
+                seed: FfiConverterInt64.read(from: &buf), 
+                durationS: FfiConverterDouble.read(from: &buf), 
+                platform: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: BenchmarkRecordView, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.preset, into: &buf)
+        FfiConverterInt32.write(value.initialBalls, into: &buf)
+        FfiConverterInt32.write(value.peakBalls, into: &buf)
+        FfiConverterDouble.write(value.avgFps, into: &buf)
+        FfiConverterDouble.write(value.p95FrameMs, into: &buf)
+        FfiConverterInt64.write(value.seed, into: &buf)
+        FfiConverterDouble.write(value.durationS, into: &buf)
+        FfiConverterString.write(value.platform, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeBenchmarkRecordView_lift(_ buf: RustBuffer) throws -> BenchmarkRecordView {
+    return try FfiConverterTypeBenchmarkRecordView.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeBenchmarkRecordView_lower(_ value: BenchmarkRecordView) -> RustBuffer {
+    return FfiConverterTypeBenchmarkRecordView.lower(value)
+}
+
+
+nonisolated public struct BenchmarkState: Equatable, Hashable {
+    public var status: String
+    public var preset: String
+    public var initialBalls: Int32
+    public var maxBalls: Int32
+    public var ballSpeed: Double
+    public var ballRadius: Double
+    public var duplication: Int32
+    public var durationS: Double
+    public var seed: Int64
+    public var ballCollisions: Bool
+    public var trails: Bool
+    public var glow: Bool
+    public var wallDuplication: Bool
+    public var progress: Double
+    public var configError: Bool
+    public var historyError: Bool
+    public var reportJson: String
+    public var history: String
+    public var compareLeft: String
+    public var compareRight: String
+    public var comparable: Bool
+    public var fpsDelta: Double
+    public var p95Delta: Double
+    public var peakDelta: Int32
+    public var simDelta: Double
+    public var memoryDelta: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(status: String, preset: String, initialBalls: Int32, maxBalls: Int32, ballSpeed: Double, ballRadius: Double, duplication: Int32, durationS: Double, seed: Int64, ballCollisions: Bool, trails: Bool, glow: Bool, wallDuplication: Bool, progress: Double, configError: Bool, historyError: Bool, reportJson: String, history: String, compareLeft: String, compareRight: String, comparable: Bool, fpsDelta: Double, p95Delta: Double, peakDelta: Int32, simDelta: Double, memoryDelta: String) {
+        self.status = status
+        self.preset = preset
+        self.initialBalls = initialBalls
+        self.maxBalls = maxBalls
+        self.ballSpeed = ballSpeed
+        self.ballRadius = ballRadius
+        self.duplication = duplication
+        self.durationS = durationS
+        self.seed = seed
+        self.ballCollisions = ballCollisions
+        self.trails = trails
+        self.glow = glow
+        self.wallDuplication = wallDuplication
+        self.progress = progress
+        self.configError = configError
+        self.historyError = historyError
+        self.reportJson = reportJson
+        self.history = history
+        self.compareLeft = compareLeft
+        self.compareRight = compareRight
+        self.comparable = comparable
+        self.fpsDelta = fpsDelta
+        self.p95Delta = p95Delta
+        self.peakDelta = peakDelta
+        self.simDelta = simDelta
+        self.memoryDelta = memoryDelta
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+nonisolated extension BenchmarkState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeBenchmarkState: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> BenchmarkState {
+        return
+            try BenchmarkState(
+                status: FfiConverterString.read(from: &buf), 
+                preset: FfiConverterString.read(from: &buf), 
+                initialBalls: FfiConverterInt32.read(from: &buf), 
+                maxBalls: FfiConverterInt32.read(from: &buf), 
+                ballSpeed: FfiConverterDouble.read(from: &buf), 
+                ballRadius: FfiConverterDouble.read(from: &buf), 
+                duplication: FfiConverterInt32.read(from: &buf), 
+                durationS: FfiConverterDouble.read(from: &buf), 
+                seed: FfiConverterInt64.read(from: &buf), 
+                ballCollisions: FfiConverterBool.read(from: &buf), 
+                trails: FfiConverterBool.read(from: &buf), 
+                glow: FfiConverterBool.read(from: &buf), 
+                wallDuplication: FfiConverterBool.read(from: &buf), 
+                progress: FfiConverterDouble.read(from: &buf), 
+                configError: FfiConverterBool.read(from: &buf), 
+                historyError: FfiConverterBool.read(from: &buf), 
+                reportJson: FfiConverterString.read(from: &buf), 
+                history: FfiConverterString.read(from: &buf), 
+                compareLeft: FfiConverterString.read(from: &buf), 
+                compareRight: FfiConverterString.read(from: &buf), 
+                comparable: FfiConverterBool.read(from: &buf), 
+                fpsDelta: FfiConverterDouble.read(from: &buf), 
+                p95Delta: FfiConverterDouble.read(from: &buf), 
+                peakDelta: FfiConverterInt32.read(from: &buf), 
+                simDelta: FfiConverterDouble.read(from: &buf), 
+                memoryDelta: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: BenchmarkState, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.status, into: &buf)
+        FfiConverterString.write(value.preset, into: &buf)
+        FfiConverterInt32.write(value.initialBalls, into: &buf)
+        FfiConverterInt32.write(value.maxBalls, into: &buf)
+        FfiConverterDouble.write(value.ballSpeed, into: &buf)
+        FfiConverterDouble.write(value.ballRadius, into: &buf)
+        FfiConverterInt32.write(value.duplication, into: &buf)
+        FfiConverterDouble.write(value.durationS, into: &buf)
+        FfiConverterInt64.write(value.seed, into: &buf)
+        FfiConverterBool.write(value.ballCollisions, into: &buf)
+        FfiConverterBool.write(value.trails, into: &buf)
+        FfiConverterBool.write(value.glow, into: &buf)
+        FfiConverterBool.write(value.wallDuplication, into: &buf)
+        FfiConverterDouble.write(value.progress, into: &buf)
+        FfiConverterBool.write(value.configError, into: &buf)
+        FfiConverterBool.write(value.historyError, into: &buf)
+        FfiConverterString.write(value.reportJson, into: &buf)
+        FfiConverterString.write(value.history, into: &buf)
+        FfiConverterString.write(value.compareLeft, into: &buf)
+        FfiConverterString.write(value.compareRight, into: &buf)
+        FfiConverterBool.write(value.comparable, into: &buf)
+        FfiConverterDouble.write(value.fpsDelta, into: &buf)
+        FfiConverterDouble.write(value.p95Delta, into: &buf)
+        FfiConverterInt32.write(value.peakDelta, into: &buf)
+        FfiConverterDouble.write(value.simDelta, into: &buf)
+        FfiConverterString.write(value.memoryDelta, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeBenchmarkState_lift(_ buf: RustBuffer) throws -> BenchmarkState {
+    return try FfiConverterTypeBenchmarkState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeBenchmarkState_lower(_ value: BenchmarkState) -> RustBuffer {
+    return FfiConverterTypeBenchmarkState.lower(value)
+}
+
+
+nonisolated public struct BenchmarkStep: Equatable, Hashable {
+    public var state: BenchmarkState
+    public var effects: [BenchmarkEffect]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(state: BenchmarkState, effects: [BenchmarkEffect]) {
+        self.state = state
+        self.effects = effects
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+nonisolated extension BenchmarkStep: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeBenchmarkStep: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> BenchmarkStep {
+        return
+            try BenchmarkStep(
+                state: FfiConverterTypeBenchmarkState.read(from: &buf), 
+                effects: FfiConverterSequenceTypeBenchmarkEffect.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: BenchmarkStep, into buf: inout [UInt8]) {
+        FfiConverterTypeBenchmarkState.write(value.state, into: &buf)
+        FfiConverterSequenceTypeBenchmarkEffect.write(value.effects, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeBenchmarkStep_lift(_ buf: RustBuffer) throws -> BenchmarkStep {
+    return try FfiConverterTypeBenchmarkStep.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeBenchmarkStep_lower(_ value: BenchmarkStep) -> RustBuffer {
+    return FfiConverterTypeBenchmarkStep.lower(value)
+}
+
+
 nonisolated public struct LogicHttpHeader: Equatable, Hashable {
     public var name: String
     public var value: String
@@ -2218,6 +3008,638 @@ nonisolated public func FfiConverterTypeAppearance_lift(_ buf: RustBuffer) throw
 #endif
 @Sendable nonisolated public func FfiConverterTypeAppearance_lower(_ value: Appearance) -> RustBuffer {
     return FfiConverterTypeAppearance.lower(value)
+}
+
+
+
+
+nonisolated public enum ArenaAction: Equatable, Hashable {
+    
+    case arenaStart
+    case arenaPause
+    case arenaResume
+    case arenaReset
+    case arenaSetInitialBalls(count: Int32
+    )
+    case arenaSetBallSpeed(speed: Double
+    )
+    case arenaSetBallRadius(radius: Double
+    )
+    case arenaSetMaxBalls(count: Int32
+    )
+    case arenaSetDuplication(count: Int32
+    )
+    case arenaSetTrails(enabled: Bool
+    )
+    case arenaSetGlow(enabled: Bool
+    )
+    case arenaSetBallCollisions(enabled: Bool
+    )
+    case arenaSetWallDuplication(enabled: Bool
+    )
+    case arenaSetSeed(seed: Int64
+    )
+    case arenaSetArenaSize(width: Double, height: Double
+    )
+    case arenaTick(dtMs: Double, frameMs: Double
+    )
+    case arenaReportMemory(processBytes: Int64
+    )
+    case arenaBackground
+    case arenaForeground
+
+
+
+
+
+}
+
+#if compiler(>=6)
+nonisolated extension ArenaAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeArenaAction: FfiConverterRustBuffer {
+    typealias SwiftType = ArenaAction
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ArenaAction {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .arenaStart
+        
+        case 2: return .arenaPause
+        
+        case 3: return .arenaResume
+        
+        case 4: return .arenaReset
+        
+        case 5: return .arenaSetInitialBalls(count: try FfiConverterInt32.read(from: &buf)
+        )
+        
+        case 6: return .arenaSetBallSpeed(speed: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 7: return .arenaSetBallRadius(radius: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 8: return .arenaSetMaxBalls(count: try FfiConverterInt32.read(from: &buf)
+        )
+        
+        case 9: return .arenaSetDuplication(count: try FfiConverterInt32.read(from: &buf)
+        )
+        
+        case 10: return .arenaSetTrails(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 11: return .arenaSetGlow(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 12: return .arenaSetBallCollisions(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 13: return .arenaSetWallDuplication(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 14: return .arenaSetSeed(seed: try FfiConverterInt64.read(from: &buf)
+        )
+        
+        case 15: return .arenaSetArenaSize(width: try FfiConverterDouble.read(from: &buf), height: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 16: return .arenaTick(dtMs: try FfiConverterDouble.read(from: &buf), frameMs: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 17: return .arenaReportMemory(processBytes: try FfiConverterInt64.read(from: &buf)
+        )
+        
+        case 18: return .arenaBackground
+        
+        case 19: return .arenaForeground
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: ArenaAction, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .arenaStart:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .arenaPause:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .arenaResume:
+            writeInt(&buf, Int32(3))
+        
+        
+        case .arenaReset:
+            writeInt(&buf, Int32(4))
+        
+        
+        case let .arenaSetInitialBalls(count):
+            writeInt(&buf, Int32(5))
+            FfiConverterInt32.write(count, into: &buf)
+            
+        
+        case let .arenaSetBallSpeed(speed):
+            writeInt(&buf, Int32(6))
+            FfiConverterDouble.write(speed, into: &buf)
+            
+        
+        case let .arenaSetBallRadius(radius):
+            writeInt(&buf, Int32(7))
+            FfiConverterDouble.write(radius, into: &buf)
+            
+        
+        case let .arenaSetMaxBalls(count):
+            writeInt(&buf, Int32(8))
+            FfiConverterInt32.write(count, into: &buf)
+            
+        
+        case let .arenaSetDuplication(count):
+            writeInt(&buf, Int32(9))
+            FfiConverterInt32.write(count, into: &buf)
+            
+        
+        case let .arenaSetTrails(enabled):
+            writeInt(&buf, Int32(10))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .arenaSetGlow(enabled):
+            writeInt(&buf, Int32(11))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .arenaSetBallCollisions(enabled):
+            writeInt(&buf, Int32(12))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .arenaSetWallDuplication(enabled):
+            writeInt(&buf, Int32(13))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .arenaSetSeed(seed):
+            writeInt(&buf, Int32(14))
+            FfiConverterInt64.write(seed, into: &buf)
+            
+        
+        case let .arenaSetArenaSize(width,height):
+            writeInt(&buf, Int32(15))
+            FfiConverterDouble.write(width, into: &buf)
+            FfiConverterDouble.write(height, into: &buf)
+            
+        
+        case let .arenaTick(dtMs,frameMs):
+            writeInt(&buf, Int32(16))
+            FfiConverterDouble.write(dtMs, into: &buf)
+            FfiConverterDouble.write(frameMs, into: &buf)
+            
+        
+        case let .arenaReportMemory(processBytes):
+            writeInt(&buf, Int32(17))
+            FfiConverterInt64.write(processBytes, into: &buf)
+            
+        
+        case .arenaBackground:
+            writeInt(&buf, Int32(18))
+        
+        
+        case .arenaForeground:
+            writeInt(&buf, Int32(19))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeArenaAction_lift(_ buf: RustBuffer) throws -> ArenaAction {
+    return try FfiConverterTypeArenaAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeArenaAction_lower(_ value: ArenaAction) -> RustBuffer {
+    return FfiConverterTypeArenaAction.lower(value)
+}
+
+
+
+
+nonisolated public enum ArenaEffect: Equatable, Hashable {
+    
+    case persistConfig(json: String
+    )
+    case presentFrame(packed: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+nonisolated extension ArenaEffect: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeArenaEffect: FfiConverterRustBuffer {
+    typealias SwiftType = ArenaEffect
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ArenaEffect {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .persistConfig(json: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 2: return .presentFrame(packed: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: ArenaEffect, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .persistConfig(json):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(json, into: &buf)
+            
+        
+        case let .presentFrame(packed):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(packed, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeArenaEffect_lift(_ buf: RustBuffer) throws -> ArenaEffect {
+    return try FfiConverterTypeArenaEffect.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeArenaEffect_lower(_ value: ArenaEffect) -> RustBuffer {
+    return FfiConverterTypeArenaEffect.lower(value)
+}
+
+
+
+
+nonisolated public enum BenchmarkAction: Equatable, Hashable {
+    
+    case benchmarksSelectPreset(id: String
+    )
+    case benchmarksSetInitialBalls(count: Int32
+    )
+    case benchmarksSetMaxBalls(count: Int32
+    )
+    case benchmarksSetBallSpeed(speed: Double
+    )
+    case benchmarksSetBallRadius(radius: Double
+    )
+    case benchmarksSetDuplication(count: Int32
+    )
+    case benchmarksSetDuration(seconds: Double
+    )
+    case benchmarksSetSeed(seed: Int64
+    )
+    case benchmarksSetBallCollisions(enabled: Bool
+    )
+    case benchmarksSetTrails(enabled: Bool
+    )
+    case benchmarksSetGlow(enabled: Bool
+    )
+    case benchmarksSetWallDuplication(enabled: Bool
+    )
+    case benchmarksSetHost(platform: String, device: String, os: String, backend: String, appVersion: String
+    )
+    case benchmarksStart
+    case benchmarksStop
+    case benchmarksTick(dtMs: Double, frameMs: Double
+    )
+    case benchmarksSelectLeft(id: String
+    )
+    case benchmarksSelectRight(id: String
+    )
+    case benchmarksCompare
+    case benchmarksClearHistory
+    case benchmarksReportMemory(processBytes: Int64
+    )
+    case benchmarksBackground
+
+
+
+
+
+}
+
+#if compiler(>=6)
+nonisolated extension BenchmarkAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeBenchmarkAction: FfiConverterRustBuffer {
+    typealias SwiftType = BenchmarkAction
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> BenchmarkAction {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .benchmarksSelectPreset(id: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 2: return .benchmarksSetInitialBalls(count: try FfiConverterInt32.read(from: &buf)
+        )
+        
+        case 3: return .benchmarksSetMaxBalls(count: try FfiConverterInt32.read(from: &buf)
+        )
+        
+        case 4: return .benchmarksSetBallSpeed(speed: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 5: return .benchmarksSetBallRadius(radius: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 6: return .benchmarksSetDuplication(count: try FfiConverterInt32.read(from: &buf)
+        )
+        
+        case 7: return .benchmarksSetDuration(seconds: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 8: return .benchmarksSetSeed(seed: try FfiConverterInt64.read(from: &buf)
+        )
+        
+        case 9: return .benchmarksSetBallCollisions(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 10: return .benchmarksSetTrails(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 11: return .benchmarksSetGlow(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 12: return .benchmarksSetWallDuplication(enabled: try FfiConverterBool.read(from: &buf)
+        )
+        
+        case 13: return .benchmarksSetHost(platform: try FfiConverterString.read(from: &buf), device: try FfiConverterString.read(from: &buf), os: try FfiConverterString.read(from: &buf), backend: try FfiConverterString.read(from: &buf), appVersion: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 14: return .benchmarksStart
+        
+        case 15: return .benchmarksStop
+        
+        case 16: return .benchmarksTick(dtMs: try FfiConverterDouble.read(from: &buf), frameMs: try FfiConverterDouble.read(from: &buf)
+        )
+        
+        case 17: return .benchmarksSelectLeft(id: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 18: return .benchmarksSelectRight(id: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 19: return .benchmarksCompare
+        
+        case 20: return .benchmarksClearHistory
+        
+        case 21: return .benchmarksReportMemory(processBytes: try FfiConverterInt64.read(from: &buf)
+        )
+        
+        case 22: return .benchmarksBackground
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: BenchmarkAction, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .benchmarksSelectPreset(id):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(id, into: &buf)
+            
+        
+        case let .benchmarksSetInitialBalls(count):
+            writeInt(&buf, Int32(2))
+            FfiConverterInt32.write(count, into: &buf)
+            
+        
+        case let .benchmarksSetMaxBalls(count):
+            writeInt(&buf, Int32(3))
+            FfiConverterInt32.write(count, into: &buf)
+            
+        
+        case let .benchmarksSetBallSpeed(speed):
+            writeInt(&buf, Int32(4))
+            FfiConverterDouble.write(speed, into: &buf)
+            
+        
+        case let .benchmarksSetBallRadius(radius):
+            writeInt(&buf, Int32(5))
+            FfiConverterDouble.write(radius, into: &buf)
+            
+        
+        case let .benchmarksSetDuplication(count):
+            writeInt(&buf, Int32(6))
+            FfiConverterInt32.write(count, into: &buf)
+            
+        
+        case let .benchmarksSetDuration(seconds):
+            writeInt(&buf, Int32(7))
+            FfiConverterDouble.write(seconds, into: &buf)
+            
+        
+        case let .benchmarksSetSeed(seed):
+            writeInt(&buf, Int32(8))
+            FfiConverterInt64.write(seed, into: &buf)
+            
+        
+        case let .benchmarksSetBallCollisions(enabled):
+            writeInt(&buf, Int32(9))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .benchmarksSetTrails(enabled):
+            writeInt(&buf, Int32(10))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .benchmarksSetGlow(enabled):
+            writeInt(&buf, Int32(11))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .benchmarksSetWallDuplication(enabled):
+            writeInt(&buf, Int32(12))
+            FfiConverterBool.write(enabled, into: &buf)
+            
+        
+        case let .benchmarksSetHost(platform,device,os,backend,appVersion):
+            writeInt(&buf, Int32(13))
+            FfiConverterString.write(platform, into: &buf)
+            FfiConverterString.write(device, into: &buf)
+            FfiConverterString.write(os, into: &buf)
+            FfiConverterString.write(backend, into: &buf)
+            FfiConverterString.write(appVersion, into: &buf)
+            
+        
+        case .benchmarksStart:
+            writeInt(&buf, Int32(14))
+        
+        
+        case .benchmarksStop:
+            writeInt(&buf, Int32(15))
+        
+        
+        case let .benchmarksTick(dtMs,frameMs):
+            writeInt(&buf, Int32(16))
+            FfiConverterDouble.write(dtMs, into: &buf)
+            FfiConverterDouble.write(frameMs, into: &buf)
+            
+        
+        case let .benchmarksSelectLeft(id):
+            writeInt(&buf, Int32(17))
+            FfiConverterString.write(id, into: &buf)
+            
+        
+        case let .benchmarksSelectRight(id):
+            writeInt(&buf, Int32(18))
+            FfiConverterString.write(id, into: &buf)
+            
+        
+        case .benchmarksCompare:
+            writeInt(&buf, Int32(19))
+        
+        
+        case .benchmarksClearHistory:
+            writeInt(&buf, Int32(20))
+        
+        
+        case let .benchmarksReportMemory(processBytes):
+            writeInt(&buf, Int32(21))
+            FfiConverterInt64.write(processBytes, into: &buf)
+            
+        
+        case .benchmarksBackground:
+            writeInt(&buf, Int32(22))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeBenchmarkAction_lift(_ buf: RustBuffer) throws -> BenchmarkAction {
+    return try FfiConverterTypeBenchmarkAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeBenchmarkAction_lower(_ value: BenchmarkAction) -> RustBuffer {
+    return FfiConverterTypeBenchmarkAction.lower(value)
+}
+
+
+
+
+nonisolated public enum BenchmarkEffect: Equatable, Hashable {
+    
+    case persistHistory(json: String
+    )
+    case presentFrame(packed: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+nonisolated extension BenchmarkEffect: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public struct FfiConverterTypeBenchmarkEffect: FfiConverterRustBuffer {
+    typealias SwiftType = BenchmarkEffect
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> BenchmarkEffect {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .persistHistory(json: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 2: return .presentFrame(packed: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: BenchmarkEffect, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .persistHistory(json):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(json, into: &buf)
+            
+        
+        case let .presentFrame(packed):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(packed, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated public func FfiConverterTypeBenchmarkEffect_lift(_ buf: RustBuffer) throws -> BenchmarkEffect {
+    return try FfiConverterTypeBenchmarkEffect.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable nonisolated public func FfiConverterTypeBenchmarkEffect_lower(_ value: BenchmarkEffect) -> RustBuffer {
+    return FfiConverterTypeBenchmarkEffect.lower(value)
 }
 
 
@@ -2684,6 +4106,31 @@ nonisolated fileprivate struct FfiConverterOptionTypePlatformStorage: FfiConvert
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+nonisolated fileprivate struct FfiConverterSequenceTypeBenchmarkRecordView: FfiConverterRustBuffer {
+    typealias SwiftType = [BenchmarkRecordView]
+
+    public static func write(_ value: [BenchmarkRecordView], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeBenchmarkRecordView.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [BenchmarkRecordView] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [BenchmarkRecordView]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeBenchmarkRecordView.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 nonisolated fileprivate struct FfiConverterSequenceTypeLogicHttpHeader: FfiConverterRustBuffer {
     typealias SwiftType = [LogicHttpHeader]
 
@@ -2726,6 +4173,56 @@ nonisolated fileprivate struct FfiConverterSequenceTypeAppearance: FfiConverterR
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeAppearance.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated fileprivate struct FfiConverterSequenceTypeArenaEffect: FfiConverterRustBuffer {
+    typealias SwiftType = [ArenaEffect]
+
+    public static func write(_ value: [ArenaEffect], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeArenaEffect.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ArenaEffect] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ArenaEffect]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeArenaEffect.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+nonisolated fileprivate struct FfiConverterSequenceTypeBenchmarkEffect: FfiConverterRustBuffer {
+    typealias SwiftType = [BenchmarkEffect]
+
+    public static func write(_ value: [BenchmarkEffect], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeBenchmarkEffect.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [BenchmarkEffect] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [BenchmarkEffect]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeBenchmarkEffect.read(from: &buf))
         }
         return seq
     }
@@ -2917,6 +4414,364 @@ nonisolated public func appearanceOptions() -> [Appearance]  {
     )
 })
 }
+nonisolated public func arenaBackground() -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_background(uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaForeground() -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_foreground(uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaLoad(storedConfig: String?) -> ArenaState  {
+    return try!  FfiConverterTypeArenaState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_load(
+        FfiConverterOptionString.lower(storedConfig),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaPause() -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_pause(uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaReduce(state: ArenaState, action: ArenaAction) -> ArenaStep  {
+    return try!  FfiConverterTypeArenaStep_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_reduce(
+        FfiConverterTypeArenaState_lower(state),
+        FfiConverterTypeArenaAction_lower(action),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaReportMemory(processBytes: Int64) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_report_memory(
+        FfiConverterInt64.lower(processBytes),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaReset() -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_reset(uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaResume() -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_resume(uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetArenaSize(width: Double, height: Double) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_arena_size(
+        FfiConverterDouble.lower(width),
+        FfiConverterDouble.lower(height),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetBallCollisions(enabled: Bool) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_ball_collisions(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetBallRadius(radius: Double) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_ball_radius(
+        FfiConverterDouble.lower(radius),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetBallSpeed(speed: Double) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_ball_speed(
+        FfiConverterDouble.lower(speed),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetDuplication(count: Int32) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_duplication(
+        FfiConverterInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetGlow(enabled: Bool) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_glow(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetInitialBalls(count: Int32) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_initial_balls(
+        FfiConverterInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetMaxBalls(count: Int32) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_max_balls(
+        FfiConverterInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetSeed(seed: Int64) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_seed(
+        FfiConverterInt64.lower(seed),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetTrails(enabled: Bool) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_trails(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaSetWallDuplication(enabled: Bool) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_set_wall_duplication(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaStart() -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_start(uniffiCallStatus
+    )
+})
+}
+nonisolated public func arenaTick(dtMs: Double, frameMs: Double) -> ArenaAction  {
+    return try!  FfiConverterTypeArenaAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_arena_tick(
+        FfiConverterDouble.lower(dtMs),
+        FfiConverterDouble.lower(frameMs),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksBackground() -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_background(uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksClearHistory() -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_clear_history(uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksCompare() -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_compare(uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksLoad(storedHistory: String?) -> BenchmarkState  {
+    return try!  FfiConverterTypeBenchmarkState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_load(
+        FfiConverterOptionString.lower(storedHistory),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksReduce(state: BenchmarkState, action: BenchmarkAction) -> BenchmarkStep  {
+    return try!  FfiConverterTypeBenchmarkStep_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_reduce(
+        FfiConverterTypeBenchmarkState_lower(state),
+        FfiConverterTypeBenchmarkAction_lower(action),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksReportMemory(processBytes: Int64) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_report_memory(
+        FfiConverterInt64.lower(processBytes),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSelectLeft(id: String) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_select_left(
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSelectPreset(id: String) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_select_preset(
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSelectRight(id: String) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_select_right(
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetBallCollisions(enabled: Bool) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_ball_collisions(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetBallRadius(radius: Double) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_ball_radius(
+        FfiConverterDouble.lower(radius),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetBallSpeed(speed: Double) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_ball_speed(
+        FfiConverterDouble.lower(speed),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetDuplication(count: Int32) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_duplication(
+        FfiConverterInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetDuration(seconds: Double) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_duration(
+        FfiConverterDouble.lower(seconds),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetGlow(enabled: Bool) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_glow(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetHost(platform: String, device: String, os: String, backend: String, appVersion: String) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_host(
+        FfiConverterString.lower(platform),
+        FfiConverterString.lower(device),
+        FfiConverterString.lower(os),
+        FfiConverterString.lower(backend),
+        FfiConverterString.lower(appVersion),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetInitialBalls(count: Int32) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_initial_balls(
+        FfiConverterInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetMaxBalls(count: Int32) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_max_balls(
+        FfiConverterInt32.lower(count),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetSeed(seed: Int64) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_seed(
+        FfiConverterInt64.lower(seed),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetTrails(enabled: Bool) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_trails(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksSetWallDuplication(enabled: Bool) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_set_wall_duplication(
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksStart() -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_start(uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksStop() -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_stop(uniffiCallStatus
+    )
+})
+}
+nonisolated public func benchmarksTick(dtMs: Double, frameMs: Double) -> BenchmarkAction  {
+    return try!  FfiConverterTypeBenchmarkAction_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_benchmarks_tick(
+        FfiConverterDouble.lower(dtMs),
+        FfiConverterDouble.lower(frameMs),uniffiCallStatus
+    )
+})
+}
 nonisolated public func configureLogicPlugins(plugin: PlatformPlugin?)  {try! rustCall() {
         uniffiCallStatus in
     uniffi_logic_fn_func_configure_logic_plugins(
@@ -2932,6 +4787,21 @@ nonisolated public func configureLogicSdk(config: LogicSdkConfig, http: Platform
         FfiConverterOptionTypePlatformStorage.lower(storage),uniffiCallStatus
     )
 }
+}
+nonisolated public func engineVersion() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_engine_version(uniffiCallStatus
+    )
+})
+}
+nonisolated public func historyViews(history: String) -> [BenchmarkRecordView]  {
+    return try!  FfiConverterSequenceTypeBenchmarkRecordView.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_logic_fn_func_history_views(
+        FfiConverterString.lower(history),uniffiCallStatus
+    )
+})
 }
 nonisolated public func realtimeHandle(eventJson: String, nowMs: Int64) -> String  {
     return try!  FfiConverterString.lift(try! rustCall() {
@@ -3013,10 +4883,151 @@ nonisolated private let initializationResult: InitializationResult = {
     if (uniffi_logic_checksum_func_appearance_options() != 64563) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_logic_checksum_func_arena_background() != 44486) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_foreground() != 39013) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_load() != 18460) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_pause() != 64178) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_reduce() != 39634) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_report_memory() != 61569) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_reset() != 56449) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_resume() != 1086) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_arena_size() != 50585) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_ball_collisions() != 57687) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_ball_radius() != 35854) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_ball_speed() != 10588) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_duplication() != 65334) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_glow() != 26787) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_initial_balls() != 33601) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_max_balls() != 60607) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_seed() != 56893) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_trails() != 19959) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_set_wall_duplication() != 27227) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_start() != 31712) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_arena_tick() != 15311) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_background() != 6685) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_clear_history() != 20652) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_compare() != 59204) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_load() != 3448) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_reduce() != 17187) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_report_memory() != 44767) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_select_left() != 56852) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_select_preset() != 21673) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_select_right() != 19291) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_ball_collisions() != 3807) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_ball_radius() != 30623) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_ball_speed() != 37007) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_duplication() != 14423) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_duration() != 33017) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_glow() != 47474) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_host() != 52257) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_initial_balls() != 60872) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_max_balls() != 47440) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_seed() != 8699) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_trails() != 53118) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_set_wall_duplication() != 48559) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_start() != 9626) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_stop() != 32969) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_benchmarks_tick() != 22143) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_logic_checksum_func_configure_logic_plugins() != 52093) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_logic_checksum_func_configure_logic_sdk() != 2429) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_engine_version() != 55823) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_func_history_views() != 57030) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_logic_checksum_func_realtime_handle() != 6448) {
@@ -3038,6 +5049,18 @@ nonisolated private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_logic_checksum_func_settings_reduce() != 18361) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_method_arenastore_dispatch() != 22391) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_method_arenastore_state() != 64558) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_method_benchmarksstore_dispatch() != 26642) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_method_benchmarksstore_state() != 56867) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_logic_checksum_method_logicerrorobserver_on_error() != 64610) {
@@ -3065,6 +5088,12 @@ nonisolated private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_logic_checksum_method_settingsstore_state() != 34003) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_constructor_arenastore_new() != 52425) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_logic_checksum_constructor_benchmarksstore_new() != 3585) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_logic_checksum_constructor_settingsstore_new() != 32648) {

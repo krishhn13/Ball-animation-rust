@@ -2,7 +2,7 @@
 
 /** The app's name, identifier and version, shared with the iOS and Android apps. */
 export const AppIdentity = {
-  name: "Animation Tester Rust",
+  name: "Ball Multiplication Arena",
   id: "com.example.animationtesterrust",
   version: "1.0.0",
   build: 1,
@@ -14,7 +14,7 @@ export const AppIdentity = {
   userInterfaceStyle: "automatic",
   splashResizeMode: "contain",
   web: {
-    shortName: "Animation Tester Rust",
+    shortName: "Ball Multiplication Arena",
     manifest: false,
   },
 } as const

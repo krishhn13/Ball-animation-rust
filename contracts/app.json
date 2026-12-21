@@ -1,5 +1,5 @@
 {
-  "name": "Animation Tester Rust",
+  "name": "Ball Multiplication Arena",
   "id": "com.example.animationtesterrust",
   "version": "1.0.0",
   "build": 1,
@@ -39,7 +39,7 @@
     "softwareKeyboardLayoutMode": "resize"
   },
   "web": {
-    "name": "Animation Tester Rust",
+    "name": "Ball Multiplication Arena",
     "lang": "en"
   }
 }

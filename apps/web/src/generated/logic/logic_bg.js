@@ -11,6 +11,1420 @@ export const Appearance = Object.freeze({
     Dark: 2, "2": "Dark",
 });
 
+export class ArenaAction {
+    static __wrap(ptr) {
+        const obj = Object.create(ArenaAction.prototype);
+        obj.__wbg_ptr = ptr;
+        ArenaActionFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ArenaActionFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_arenaaction_free(ptr, 0);
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get count() {
+        const ret = wasm.arenaaction_count(this.__wbg_ptr);
+        return ret === Number.MAX_SAFE_INTEGER ? undefined : ret;
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get dt_ms() {
+        const ret = wasm.arenaaction_dt_ms(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {boolean | undefined}
+     */
+    get enabled() {
+        const ret = wasm.arenaaction_enabled(this.__wbg_ptr);
+        return ret === 0xFFFFFF ? undefined : ret !== 0;
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get frame_ms() {
+        const ret = wasm.arenaaction_frame_ms(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get height() {
+        const ret = wasm.arenaaction_height(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {bigint | undefined}
+     */
+    get process_bytes() {
+        const ret = wasm.arenaaction_process_bytes(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get radius() {
+        const ret = wasm.arenaaction_radius(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {bigint | undefined}
+     */
+    get seed() {
+        const ret = wasm.arenaaction_seed(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get speed() {
+        const ret = wasm.arenaaction_speed(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {string}
+     */
+    get tag() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenaaction_tag(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get width() {
+        const ret = wasm.arenaaction_width(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+}
+if (Symbol.dispose) ArenaAction.prototype[Symbol.dispose] = ArenaAction.prototype.free;
+
+export class ArenaEffect {
+    static __wrap(ptr) {
+        const obj = Object.create(ArenaEffect.prototype);
+        obj.__wbg_ptr = ptr;
+        ArenaEffectFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    static __unwrap(jsValue) {
+        if (!(jsValue instanceof ArenaEffect)) {
+            return 0;
+        }
+        return jsValue.__destroy_into_raw();
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ArenaEffectFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_arenaeffect_free(ptr, 0);
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get json() {
+        const ret = wasm.arenaeffect_json(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get packed() {
+        const ret = wasm.arenaeffect_packed(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string}
+     */
+    get tag() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenaeffect_tag(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) ArenaEffect.prototype[Symbol.dispose] = ArenaEffect.prototype.free;
+
+export class ArenaState {
+    static __wrap(ptr) {
+        const obj = Object.create(ArenaState.prototype);
+        obj.__wbg_ptr = ptr;
+        ArenaStateFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ArenaStateFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_arenastate_free(ptr, 0);
+    }
+    /**
+     * @returns {number}
+     */
+    get activeBalls() {
+        const ret = wasm.arenastate_activeBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get arenaHeight() {
+        const ret = wasm.arenastate_arenaHeight(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get arenaWidth() {
+        const ret = wasm.arenastate_arenaWidth(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get avgFrameMs() {
+        const ret = wasm.arenastate_avgFrameMs(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get ballCollisions() {
+        const ret = wasm.arenastate_ballCollisions(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {number}
+     */
+    get ballRadius() {
+        const ret = wasm.arenastate_ballRadius(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get ballSpeed() {
+        const ret = wasm.arenastate_ballSpeed(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get ballsHistory() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenastate_ballsHistory(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {boolean}
+     */
+    get configError() {
+        const ret = wasm.arenastate_configError(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {number}
+     */
+    get duplication() {
+        const ret = wasm.arenastate_duplication(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get fpsHistory() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenastate_fpsHistory(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number}
+     */
+    get fps() {
+        const ret = wasm.arenastate_fps(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get frameHistory() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenastate_frameHistory(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {boolean}
+     */
+    get glow() {
+        const ret = wasm.arenastate_glow(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {number}
+     */
+    get initialBalls() {
+        const ret = wasm.arenastate_initialBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get maxBalls() {
+        const ret = wasm.arenastate_maxBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get maxFps() {
+        const ret = wasm.arenastate_maxFps(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get memoryLabel() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenastate_memoryLabel(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number}
+     */
+    get minFps() {
+        const ret = wasm.arenastate_minFps(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @param {string} status
+     * @param {number} initialBalls
+     * @param {number} ballSpeed
+     * @param {number} ballRadius
+     * @param {number} maxBalls
+     * @param {number} duplication
+     * @param {boolean} trails
+     * @param {boolean} glow
+     * @param {boolean} ballCollisions
+     * @param {boolean} wallDuplication
+     * @param {bigint} seed
+     * @param {number} arenaWidth
+     * @param {number} arenaHeight
+     * @param {number} activeBalls
+     * @param {number} totalCreated
+     * @param {number} wallCollisions
+     * @param {number} fps
+     * @param {number} avgFrameMs
+     * @param {number} p95FrameMs
+     * @param {number} minFps
+     * @param {number} maxFps
+     * @param {number} runtimeMs
+     * @param {string} memoryLabel
+     * @param {boolean} configError
+     * @param {string} fpsHistory
+     * @param {string} ballsHistory
+     * @param {string} frameHistory
+     */
+    constructor(status, initialBalls, ballSpeed, ballRadius, maxBalls, duplication, trails, glow, ballCollisions, wallDuplication, seed, arenaWidth, arenaHeight, activeBalls, totalCreated, wallCollisions, fps, avgFrameMs, p95FrameMs, minFps, maxFps, runtimeMs, memoryLabel, configError, fpsHistory, ballsHistory, frameHistory) {
+        const val6 = +initialBalls;
+        const val7 = +ballSpeed;
+        const val8 = +ballRadius;
+        const val9 = +maxBalls;
+        const val10 = +duplication;
+        const val11 = +trails;
+        const val12 = +glow;
+        const val13 = +ballCollisions;
+        const val14 = +wallDuplication;
+        const val15 = BigInt.asIntN(64, seed);
+        const val16 = +arenaWidth;
+        const val17 = +arenaHeight;
+        const val18 = +activeBalls;
+        const val19 = +totalCreated;
+        const val20 = +wallCollisions;
+        const val21 = +fps;
+        const val22 = +avgFrameMs;
+        const val23 = +p95FrameMs;
+        const val24 = +minFps;
+        const val25 = +maxFps;
+        const val26 = +runtimeMs;
+        const val27 = +configError;
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4;
+        try {
+            ptr0 = passStringToWasm0(status, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(memoryLabel, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(fpsHistory, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = passStringToWasm0(ballsHistory, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+            ptr4 = passStringToWasm0(frameHistory, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len4 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.arenastate_new(ptr0, len0, val6, val7, val8, val9, val10, val11, val12, val13, val14, val15, val16, val17, val18, val19, val20, val21, val22, val23, val24, val25, val26, ptr1, len1, val27, ptr2, len2, ptr3, len3, ptr4, len4);
+        this.__wbg_ptr = ret;
+        ArenaStateFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {number}
+     */
+    get p95FrameMs() {
+        const ret = wasm.arenastate_p95FrameMs(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get runtimeMs() {
+        const ret = wasm.arenastate_runtimeMs(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {bigint}
+     */
+    get seed() {
+        const ret = wasm.arenastate_seed(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get status() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.arenastate_status(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number}
+     */
+    get totalCreated() {
+        const ret = wasm.arenastate_totalCreated(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get trails() {
+        const ret = wasm.arenastate_trails(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {number}
+     */
+    get wallCollisions() {
+        const ret = wasm.arenastate_wallCollisions(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get wallDuplication() {
+        const ret = wasm.arenastate_wallDuplication(this.__wbg_ptr);
+        return ret !== 0;
+    }
+}
+if (Symbol.dispose) ArenaState.prototype[Symbol.dispose] = ArenaState.prototype.free;
+
+export class ArenaStep {
+    static __wrap(ptr) {
+        const obj = Object.create(ArenaStep.prototype);
+        obj.__wbg_ptr = ptr;
+        ArenaStepFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ArenaStepFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_arenastep_free(ptr, 0);
+    }
+    /**
+     * @returns {ArenaEffect[]}
+     */
+    get effects() {
+        const ret = wasm.arenastep_effects(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * @param {ArenaState} state
+     * @param {ArenaEffect[]} effects
+     */
+    constructor(state, effects) {
+        let ptr0, ptr1, len1;
+        try {
+            _assertClass(state, ArenaState);
+            ptr0 = state.__destroy_into_raw();
+            ptr1 = passArrayJsValueToWasm0(effects, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__externref_drop_slice(ptr1, len1); wasm.__wbindgen_free(ptr1, len1 * 4, 4); }
+            if (ptr0) wasm.__wbg_arenastate_free(ptr0, 1);
+            throw e;
+        }
+        const ret = wasm.arenastep_new(ptr0, ptr1, len1);
+        this.__wbg_ptr = ret;
+        ArenaStepFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {ArenaState}
+     */
+    get state() {
+        const ret = wasm.arenastep_state(this.__wbg_ptr);
+        return ArenaState.__wrap(ret);
+    }
+}
+if (Symbol.dispose) ArenaStep.prototype[Symbol.dispose] = ArenaStep.prototype.free;
+
+export class ArenaStore {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ArenaStoreFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_arenastore_free(ptr, 0);
+    }
+    /**
+     * @param {ArenaAction} action
+     * @returns {ArenaEffect[]}
+     */
+    dispatch(action) {
+        _assertClass(action, ArenaAction);
+        var ptr0 = action.__destroy_into_raw();
+        const ret = wasm.arenastore_dispatch(this.__wbg_ptr, ptr0);
+        var v2 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v2;
+    }
+    /**
+     * @param {string | null} [stored_config]
+     */
+    constructor(stored_config) {
+        var ptr0 = isLikeNone(stored_config) ? 0 : passStringToWasm0(stored_config, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        var len0 = WASM_VECTOR_LEN;
+        const ret = wasm.arenastore_new(ptr0, len0);
+        this.__wbg_ptr = ret;
+        ArenaStoreFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {ArenaState}
+     */
+    state() {
+        const ret = wasm.arenastore_state(this.__wbg_ptr);
+        return ArenaState.__wrap(ret);
+    }
+}
+if (Symbol.dispose) ArenaStore.prototype[Symbol.dispose] = ArenaStore.prototype.free;
+
+export class BenchmarkAction {
+    static __wrap(ptr) {
+        const obj = Object.create(BenchmarkAction.prototype);
+        obj.__wbg_ptr = ptr;
+        BenchmarkActionFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BenchmarkActionFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_benchmarkaction_free(ptr, 0);
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get app_version() {
+        const ret = wasm.benchmarkaction_app_version(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get backend() {
+        const ret = wasm.benchmarkaction_backend(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get count() {
+        const ret = wasm.benchmarkaction_count(this.__wbg_ptr);
+        return ret === Number.MAX_SAFE_INTEGER ? undefined : ret;
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get device() {
+        const ret = wasm.benchmarkaction_device(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get dt_ms() {
+        const ret = wasm.benchmarkaction_dt_ms(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {boolean | undefined}
+     */
+    get enabled() {
+        const ret = wasm.benchmarkaction_enabled(this.__wbg_ptr);
+        return ret === 0xFFFFFF ? undefined : ret !== 0;
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get frame_ms() {
+        const ret = wasm.benchmarkaction_frame_ms(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get id() {
+        const ret = wasm.benchmarkaction_id(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get os() {
+        const ret = wasm.benchmarkaction_os(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get platform() {
+        const ret = wasm.benchmarkaction_platform(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {bigint | undefined}
+     */
+    get process_bytes() {
+        const ret = wasm.benchmarkaction_process_bytes(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get radius() {
+        const ret = wasm.benchmarkaction_radius(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get seconds() {
+        const ret = wasm.benchmarkaction_seconds(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {bigint | undefined}
+     */
+    get seed() {
+        const ret = wasm.benchmarkaction_seed(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {number | undefined}
+     */
+    get speed() {
+        const ret = wasm.benchmarkaction_speed(this.__wbg_ptr);
+        return ret[0] === 0 ? undefined : ret[1];
+    }
+    /**
+     * @returns {string}
+     */
+    get tag() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkaction_tag(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) BenchmarkAction.prototype[Symbol.dispose] = BenchmarkAction.prototype.free;
+
+export class BenchmarkEffect {
+    static __wrap(ptr) {
+        const obj = Object.create(BenchmarkEffect.prototype);
+        obj.__wbg_ptr = ptr;
+        BenchmarkEffectFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    static __unwrap(jsValue) {
+        if (!(jsValue instanceof BenchmarkEffect)) {
+            return 0;
+        }
+        return jsValue.__destroy_into_raw();
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BenchmarkEffectFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_benchmarkeffect_free(ptr, 0);
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get json() {
+        const ret = wasm.benchmarkeffect_json(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string | undefined}
+     */
+    get packed() {
+        const ret = wasm.benchmarkeffect_packed(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
+     * @returns {string}
+     */
+    get tag() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkeffect_tag(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) BenchmarkEffect.prototype[Symbol.dispose] = BenchmarkEffect.prototype.free;
+
+export class BenchmarkRecordView {
+    static __wrap(ptr) {
+        const obj = Object.create(BenchmarkRecordView.prototype);
+        obj.__wbg_ptr = ptr;
+        BenchmarkRecordViewFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BenchmarkRecordViewFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_benchmarkrecordview_free(ptr, 0);
+    }
+    /**
+     * @returns {number}
+     */
+    get avgFps() {
+        const ret = wasm.benchmarkrecordview_avgFps(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get durationS() {
+        const ret = wasm.benchmarkrecordview_durationS(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get id() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkrecordview_id(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number}
+     */
+    get initialBalls() {
+        const ret = wasm.benchmarkrecordview_initialBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @param {string} id
+     * @param {string} preset
+     * @param {number} initialBalls
+     * @param {number} peakBalls
+     * @param {number} avgFps
+     * @param {number} p95FrameMs
+     * @param {bigint} seed
+     * @param {number} durationS
+     * @param {string} platform
+     */
+    constructor(id, preset, initialBalls, peakBalls, avgFps, p95FrameMs, seed, durationS, platform) {
+        const val4 = +initialBalls;
+        const val5 = +peakBalls;
+        const val6 = +avgFps;
+        const val7 = +p95FrameMs;
+        const val8 = BigInt.asIntN(64, seed);
+        const val9 = +durationS;
+        let ptr0, len0, ptr1, len1, ptr2, len2;
+        try {
+            ptr0 = passStringToWasm0(id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(preset, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(platform, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.benchmarkrecordview_new(ptr0, len0, ptr1, len1, val4, val5, val6, val7, val8, val9, ptr2, len2);
+        this.__wbg_ptr = ret;
+        BenchmarkRecordViewFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {number}
+     */
+    get p95FrameMs() {
+        const ret = wasm.benchmarkrecordview_p95FrameMs(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get peakBalls() {
+        const ret = wasm.benchmarkrecordview_peakBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get platform() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkrecordview_platform(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {string}
+     */
+    get preset() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkrecordview_preset(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {bigint}
+     */
+    get seed() {
+        const ret = wasm.benchmarkrecordview_seed(this.__wbg_ptr);
+        return ret;
+    }
+}
+if (Symbol.dispose) BenchmarkRecordView.prototype[Symbol.dispose] = BenchmarkRecordView.prototype.free;
+
+export class BenchmarkState {
+    static __wrap(ptr) {
+        const obj = Object.create(BenchmarkState.prototype);
+        obj.__wbg_ptr = ptr;
+        BenchmarkStateFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BenchmarkStateFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_benchmarkstate_free(ptr, 0);
+    }
+    /**
+     * @returns {boolean}
+     */
+    get ballCollisions() {
+        const ret = wasm.benchmarkstate_ballCollisions(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {number}
+     */
+    get ballRadius() {
+        const ret = wasm.benchmarkstate_ballRadius(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get ballSpeed() {
+        const ret = wasm.benchmarkstate_ballSpeed(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get comparable() {
+        const ret = wasm.benchmarkstate_comparable(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {string}
+     */
+    get compareLeft() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_compareLeft(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {string}
+     */
+    get compareRight() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_compareRight(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {boolean}
+     */
+    get configError() {
+        const ret = wasm.benchmarkstate_configError(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {number}
+     */
+    get duplication() {
+        const ret = wasm.benchmarkstate_duplication(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get durationS() {
+        const ret = wasm.benchmarkstate_durationS(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get fpsDelta() {
+        const ret = wasm.benchmarkstate_fpsDelta(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get glow() {
+        const ret = wasm.benchmarkstate_glow(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get historyError() {
+        const ret = wasm.benchmarkstate_historyError(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {string}
+     */
+    get history() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_history(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number}
+     */
+    get initialBalls() {
+        const ret = wasm.benchmarkstate_initialBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get maxBalls() {
+        const ret = wasm.benchmarkstate_maxBalls(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get memoryDelta() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_memoryDelta(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @param {string} status
+     * @param {string} preset
+     * @param {number} initialBalls
+     * @param {number} maxBalls
+     * @param {number} ballSpeed
+     * @param {number} ballRadius
+     * @param {number} duplication
+     * @param {number} durationS
+     * @param {bigint} seed
+     * @param {boolean} ballCollisions
+     * @param {boolean} trails
+     * @param {boolean} glow
+     * @param {boolean} wallDuplication
+     * @param {number} progress
+     * @param {boolean} configError
+     * @param {boolean} historyError
+     * @param {string} reportJson
+     * @param {string} history
+     * @param {string} compareLeft
+     * @param {string} compareRight
+     * @param {boolean} comparable
+     * @param {number} fpsDelta
+     * @param {number} p95Delta
+     * @param {number} peakDelta
+     * @param {number} simDelta
+     * @param {string} memoryDelta
+     */
+    constructor(status, preset, initialBalls, maxBalls, ballSpeed, ballRadius, duplication, durationS, seed, ballCollisions, trails, glow, wallDuplication, progress, configError, historyError, reportJson, history, compareLeft, compareRight, comparable, fpsDelta, p95Delta, peakDelta, simDelta, memoryDelta) {
+        const val8 = +initialBalls;
+        const val9 = +maxBalls;
+        const val10 = +ballSpeed;
+        const val11 = +ballRadius;
+        const val12 = +duplication;
+        const val13 = +durationS;
+        const val14 = BigInt.asIntN(64, seed);
+        const val15 = +ballCollisions;
+        const val16 = +trails;
+        const val17 = +glow;
+        const val18 = +wallDuplication;
+        const val19 = +progress;
+        const val20 = +configError;
+        const val21 = +historyError;
+        const val22 = +comparable;
+        const val23 = +fpsDelta;
+        const val24 = +p95Delta;
+        const val25 = +peakDelta;
+        const val26 = +simDelta;
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5, ptr6, len6;
+        try {
+            ptr0 = passStringToWasm0(status, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(preset, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(reportJson, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = passStringToWasm0(history, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+            ptr4 = passStringToWasm0(compareLeft, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len4 = WASM_VECTOR_LEN;
+            ptr5 = passStringToWasm0(compareRight, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len5 = WASM_VECTOR_LEN;
+            ptr6 = passStringToWasm0(memoryDelta, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len6 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr6) { wasm.__wbindgen_free(ptr6, len6 * 1, 1); }
+            if (ptr5) { wasm.__wbindgen_free(ptr5, len5 * 1, 1); }
+            if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.benchmarkstate_new(ptr0, len0, ptr1, len1, val8, val9, val10, val11, val12, val13, val14, val15, val16, val17, val18, val19, val20, val21, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5, val22, val23, val24, val25, val26, ptr6, len6);
+        this.__wbg_ptr = ret;
+        BenchmarkStateFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {number}
+     */
+    get p95Delta() {
+        const ret = wasm.benchmarkstate_p95Delta(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get peakDelta() {
+        const ret = wasm.benchmarkstate_peakDelta(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get preset() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_preset(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {number}
+     */
+    get progress() {
+        const ret = wasm.benchmarkstate_progress(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get reportJson() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_reportJson(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {bigint}
+     */
+    get seed() {
+        const ret = wasm.benchmarkstate_seed(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {number}
+     */
+    get simDelta() {
+        const ret = wasm.benchmarkstate_simDelta(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * @returns {string}
+     */
+    get status() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.benchmarkstate_status(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @returns {boolean}
+     */
+    get trails() {
+        const ret = wasm.benchmarkstate_trails(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * @returns {boolean}
+     */
+    get wallDuplication() {
+        const ret = wasm.benchmarkstate_wallDuplication(this.__wbg_ptr);
+        return ret !== 0;
+    }
+}
+if (Symbol.dispose) BenchmarkState.prototype[Symbol.dispose] = BenchmarkState.prototype.free;
+
+export class BenchmarkStep {
+    static __wrap(ptr) {
+        const obj = Object.create(BenchmarkStep.prototype);
+        obj.__wbg_ptr = ptr;
+        BenchmarkStepFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BenchmarkStepFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_benchmarkstep_free(ptr, 0);
+    }
+    /**
+     * @returns {BenchmarkEffect[]}
+     */
+    get effects() {
+        const ret = wasm.benchmarkstep_effects(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * @param {BenchmarkState} state
+     * @param {BenchmarkEffect[]} effects
+     */
+    constructor(state, effects) {
+        let ptr0, ptr1, len1;
+        try {
+            _assertClass(state, BenchmarkState);
+            ptr0 = state.__destroy_into_raw();
+            ptr1 = passArrayJsValueToWasm0(effects, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__externref_drop_slice(ptr1, len1); wasm.__wbindgen_free(ptr1, len1 * 4, 4); }
+            if (ptr0) wasm.__wbg_benchmarkstate_free(ptr0, 1);
+            throw e;
+        }
+        const ret = wasm.benchmarkstep_new(ptr0, ptr1, len1);
+        this.__wbg_ptr = ret;
+        BenchmarkStepFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {BenchmarkState}
+     */
+    get state() {
+        const ret = wasm.benchmarkstep_state(this.__wbg_ptr);
+        return BenchmarkState.__wrap(ret);
+    }
+}
+if (Symbol.dispose) BenchmarkStep.prototype[Symbol.dispose] = BenchmarkStep.prototype.free;
+
+export class BenchmarksStore {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BenchmarksStoreFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_benchmarksstore_free(ptr, 0);
+    }
+    /**
+     * @param {BenchmarkAction} action
+     * @returns {BenchmarkEffect[]}
+     */
+    dispatch(action) {
+        _assertClass(action, BenchmarkAction);
+        var ptr0 = action.__destroy_into_raw();
+        const ret = wasm.benchmarksstore_dispatch(this.__wbg_ptr, ptr0);
+        var v2 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v2;
+    }
+    /**
+     * @param {string | null} [stored_history]
+     */
+    constructor(stored_history) {
+        var ptr0 = isLikeNone(stored_history) ? 0 : passStringToWasm0(stored_history, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        var len0 = WASM_VECTOR_LEN;
+        const ret = wasm.benchmarksstore_new(ptr0, len0);
+        this.__wbg_ptr = ret;
+        BenchmarksStoreFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @returns {BenchmarkState}
+     */
+    state() {
+        const ret = wasm.benchmarksstore_state(this.__wbg_ptr);
+        return BenchmarkState.__wrap(ret);
+    }
+}
+if (Symbol.dispose) BenchmarksStore.prototype[Symbol.dispose] = BenchmarksStore.prototype.free;
+
 export class LogicSdkConfig {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -436,12 +1850,496 @@ export function appearanceOptions() {
 }
 
 /**
+ * @returns {ArenaAction}
+ */
+export function arenaBackground() {
+    const ret = wasm.arenaBackground();
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @returns {ArenaAction}
+ */
+export function arenaForeground() {
+    const ret = wasm.arenaForeground();
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {string | null} [stored_config]
+ * @returns {ArenaState}
+ */
+export function arenaLoad(stored_config) {
+    var ptr0 = isLikeNone(stored_config) ? 0 : passStringToWasm0(stored_config, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    var len0 = WASM_VECTOR_LEN;
+    const ret = wasm.arenaLoad(ptr0, len0);
+    return ArenaState.__wrap(ret);
+}
+
+/**
+ * @returns {ArenaAction}
+ */
+export function arenaPause() {
+    const ret = wasm.arenaPause();
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {ArenaState} state
+ * @param {ArenaAction} action
+ * @returns {ArenaStep}
+ */
+export function arenaReduce(state, action) {
+    let ptr0, ptr1;
+    try {
+        _assertClass(state, ArenaState);
+        ptr0 = state.__destroy_into_raw();
+        _assertClass(action, ArenaAction);
+        ptr1 = action.__destroy_into_raw();
+    } catch (e) {
+        if (ptr1) wasm.__wbg_arenaaction_free(ptr1, 1);
+        if (ptr0) wasm.__wbg_arenastate_free(ptr0, 1);
+        throw e;
+    }
+    const ret = wasm.arenaReduce(ptr0, ptr1);
+    return ArenaStep.__wrap(ret);
+}
+
+/**
+ * @param {bigint} process_bytes
+ * @returns {ArenaAction}
+ */
+export function arenaReportMemory(process_bytes) {
+    const ret = wasm.arenaReportMemory(process_bytes);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @returns {ArenaAction}
+ */
+export function arenaReset() {
+    const ret = wasm.arenaReset();
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @returns {ArenaAction}
+ */
+export function arenaResume() {
+    const ret = wasm.arenaResume();
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} width
+ * @param {number} height
+ * @returns {ArenaAction}
+ */
+export function arenaSetArenaSize(width, height) {
+    const ret = wasm.arenaSetArenaSize(width, height);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {ArenaAction}
+ */
+export function arenaSetBallCollisions(enabled) {
+    const ret = wasm.arenaSetBallCollisions(enabled);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} radius
+ * @returns {ArenaAction}
+ */
+export function arenaSetBallRadius(radius) {
+    const ret = wasm.arenaSetBallRadius(radius);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} speed
+ * @returns {ArenaAction}
+ */
+export function arenaSetBallSpeed(speed) {
+    const ret = wasm.arenaSetBallSpeed(speed);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} count
+ * @returns {ArenaAction}
+ */
+export function arenaSetDuplication(count) {
+    const ret = wasm.arenaSetDuplication(count);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {ArenaAction}
+ */
+export function arenaSetGlow(enabled) {
+    const ret = wasm.arenaSetGlow(enabled);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} count
+ * @returns {ArenaAction}
+ */
+export function arenaSetInitialBalls(count) {
+    const ret = wasm.arenaSetInitialBalls(count);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} count
+ * @returns {ArenaAction}
+ */
+export function arenaSetMaxBalls(count) {
+    const ret = wasm.arenaSetMaxBalls(count);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {bigint} seed
+ * @returns {ArenaAction}
+ */
+export function arenaSetSeed(seed) {
+    const ret = wasm.arenaSetSeed(seed);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {ArenaAction}
+ */
+export function arenaSetTrails(enabled) {
+    const ret = wasm.arenaSetTrails(enabled);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {ArenaAction}
+ */
+export function arenaSetWallDuplication(enabled) {
+    const ret = wasm.arenaSetWallDuplication(enabled);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @returns {ArenaAction}
+ */
+export function arenaStart() {
+    const ret = wasm.arenaStart();
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @param {number} dt_ms
+ * @param {number} frame_ms
+ * @returns {ArenaAction}
+ */
+export function arenaTick(dt_ms, frame_ms) {
+    const ret = wasm.arenaTick(dt_ms, frame_ms);
+    return ArenaAction.__wrap(ret);
+}
+
+/**
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksBackground() {
+    const ret = wasm.benchmarksBackground();
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksClearHistory() {
+    const ret = wasm.benchmarksClearHistory();
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksCompare() {
+    const ret = wasm.benchmarksCompare();
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {string | null} [stored_history]
+ * @returns {BenchmarkState}
+ */
+export function benchmarksLoad(stored_history) {
+    var ptr0 = isLikeNone(stored_history) ? 0 : passStringToWasm0(stored_history, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    var len0 = WASM_VECTOR_LEN;
+    const ret = wasm.benchmarksLoad(ptr0, len0);
+    return BenchmarkState.__wrap(ret);
+}
+
+/**
+ * @param {BenchmarkState} state
+ * @param {BenchmarkAction} action
+ * @returns {BenchmarkStep}
+ */
+export function benchmarksReduce(state, action) {
+    let ptr0, ptr1;
+    try {
+        _assertClass(state, BenchmarkState);
+        ptr0 = state.__destroy_into_raw();
+        _assertClass(action, BenchmarkAction);
+        ptr1 = action.__destroy_into_raw();
+    } catch (e) {
+        if (ptr1) wasm.__wbg_benchmarkaction_free(ptr1, 1);
+        if (ptr0) wasm.__wbg_benchmarkstate_free(ptr0, 1);
+        throw e;
+    }
+    const ret = wasm.benchmarksReduce(ptr0, ptr1);
+    return BenchmarkStep.__wrap(ret);
+}
+
+/**
+ * @param {bigint} process_bytes
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksReportMemory(process_bytes) {
+    const ret = wasm.benchmarksReportMemory(process_bytes);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {string} id
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSelectLeft(id) {
+    const ptr0 = passStringToWasm0(id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.benchmarksSelectLeft(ptr0, len0);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {string} id
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSelectPreset(id) {
+    const ptr0 = passStringToWasm0(id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.benchmarksSelectPreset(ptr0, len0);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {string} id
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSelectRight(id) {
+    const ptr0 = passStringToWasm0(id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.benchmarksSelectRight(ptr0, len0);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetBallCollisions(enabled) {
+    const ret = wasm.benchmarksSetBallCollisions(enabled);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} radius
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetBallRadius(radius) {
+    const ret = wasm.benchmarksSetBallRadius(radius);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} speed
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetBallSpeed(speed) {
+    const ret = wasm.benchmarksSetBallSpeed(speed);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} count
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetDuplication(count) {
+    const ret = wasm.benchmarksSetDuplication(count);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} seconds
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetDuration(seconds) {
+    const ret = wasm.benchmarksSetDuration(seconds);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetGlow(enabled) {
+    const ret = wasm.benchmarksSetGlow(enabled);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {string} platform
+ * @param {string} device
+ * @param {string} os
+ * @param {string} backend
+ * @param {string} app_version
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetHost(platform, device, os, backend, app_version) {
+    let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4;
+    try {
+        ptr0 = passStringToWasm0(platform, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passStringToWasm0(device, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len1 = WASM_VECTOR_LEN;
+        ptr2 = passStringToWasm0(os, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len2 = WASM_VECTOR_LEN;
+        ptr3 = passStringToWasm0(backend, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len3 = WASM_VECTOR_LEN;
+        ptr4 = passStringToWasm0(app_version, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len4 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+        if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+        if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.benchmarksSetHost(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} count
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetInitialBalls(count) {
+    const ret = wasm.benchmarksSetInitialBalls(count);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} count
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetMaxBalls(count) {
+    const ret = wasm.benchmarksSetMaxBalls(count);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {bigint} seed
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetSeed(seed) {
+    const ret = wasm.benchmarksSetSeed(seed);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetTrails(enabled) {
+    const ret = wasm.benchmarksSetTrails(enabled);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {boolean} enabled
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksSetWallDuplication(enabled) {
+    const ret = wasm.benchmarksSetWallDuplication(enabled);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksStart() {
+    const ret = wasm.benchmarksStart();
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksStop() {
+    const ret = wasm.benchmarksStop();
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
+ * @param {number} dt_ms
+ * @param {number} frame_ms
+ * @returns {BenchmarkAction}
+ */
+export function benchmarksTick(dt_ms, frame_ms) {
+    const ret = wasm.benchmarksTick(dt_ms, frame_ms);
+    return BenchmarkAction.__wrap(ret);
+}
+
+/**
  * @param {LogicSdkConfig} config
  */
 export function configureLogicSdk(config) {
     _assertClass(config, LogicSdkConfig);
     var ptr0 = config.__destroy_into_raw();
     wasm.configureLogicSdk(ptr0);
+}
+
+/**
+ * @returns {string}
+ */
+export function engineVersion() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.engineVersion();
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
+ * @param {string} history
+ * @returns {BenchmarkRecordView[]}
+ */
+export function historyViews(history) {
+    const ptr0 = passStringToWasm0(history, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.historyViews(ptr0, len0);
+    var v2 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+    return v2;
 }
 
 /**
@@ -558,6 +2456,26 @@ export function __wbg___wbindgen_throw_4c88d8bf264fd984(arg0, arg1) {
 }
 export function __wbg__wbg_cb_unref_09736879a3f67559(arg0) {
     arg0._wbg_cb_unref();
+}
+export function __wbg_arenaeffect_new(arg0) {
+    const ret = ArenaEffect.__wrap(arg0);
+    return ret;
+}
+export function __wbg_arenaeffect_unwrap(arg0) {
+    const ret = ArenaEffect.__unwrap(arg0);
+    return ret;
+}
+export function __wbg_benchmarkeffect_new(arg0) {
+    const ret = BenchmarkEffect.__wrap(arg0);
+    return ret;
+}
+export function __wbg_benchmarkeffect_unwrap(arg0) {
+    const ret = BenchmarkEffect.__unwrap(arg0);
+    return ret;
+}
+export function __wbg_benchmarkrecordview_new(arg0) {
+    const ret = BenchmarkRecordView.__wrap(arg0);
+    return ret;
 }
 export function __wbg_get_2080c49015e35254() { return handleError(function (arg0, arg1) {
     const ret = Reflect.get(arg0, arg1);
@@ -682,6 +2600,39 @@ function wasm_bindgen_0000000000000000___convert__closures_____invoke___wasm_bin
     }
 }
 
+const ArenaActionFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_arenaaction_free(ptr, 1));
+const ArenaEffectFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_arenaeffect_free(ptr, 1));
+const ArenaStateFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_arenastate_free(ptr, 1));
+const ArenaStepFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_arenastep_free(ptr, 1));
+const ArenaStoreFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_arenastore_free(ptr, 1));
+const BenchmarkActionFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_benchmarkaction_free(ptr, 1));
+const BenchmarkEffectFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_benchmarkeffect_free(ptr, 1));
+const BenchmarkRecordViewFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_benchmarkrecordview_free(ptr, 1));
+const BenchmarkStateFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_benchmarkstate_free(ptr, 1));
+const BenchmarkStepFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_benchmarkstep_free(ptr, 1));
+const BenchmarksStoreFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_benchmarksstore_free(ptr, 1));
 const LogicSdkConfigFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_logicsdkconfig_free(ptr, 1));

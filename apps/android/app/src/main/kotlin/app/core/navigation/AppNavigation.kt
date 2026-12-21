@@ -12,22 +12,30 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import app.core.LocalAppContainer
 import app.features.notifications.NotificationRoutes
-import app.features.home.HomeScreen
+import app.features.arena.ArenaScreen
+import app.features.arena.ArenaViewModel
+import app.features.arena.DataStoreArenaRepository
+import app.features.arena.InMemoryArenaRepository
+import app.features.benchmarks.BenchmarksScreen
+import app.features.benchmarks.BenchmarksViewModel
+import app.features.benchmarks.DataStoreBenchmarksRepository
+import app.features.benchmarks.InMemoryBenchmarksRepository
 import app.features.settings.SettingsScreen
 import app.features.settings.SettingsViewModel
+import app.core.animation.BallAnimationRuntime
 
 /** The navigation root: one back stack, starting at Home. */
 @Composable
 fun AppNavigation() {
     val container = LocalAppContainer.current
-    val backStack = rememberNavBackStack(Route.Home)
+    val backStack = rememberNavBackStack(Route.Arena)
     val opened by NotificationRoutes.route.collectAsStateWithLifecycle()
     LaunchedEffect(opened) {
         val route = opened ?: return@LaunchedEffect
         // A tap already opened this app. Show the screen the row points at.
         if (route == "settings") backStack.add(Route.Settings) else {
             backStack.clear()
-            backStack.add(Route.Home)
+            backStack.add(Route.Arena)
         }
         NotificationRoutes.consume()
     }
@@ -40,8 +48,29 @@ fun AppNavigation() {
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider {
-            entry<Route.Home> {
-                HomeScreen(onOpenSettings = { backStack.add(Route.Settings) })
+            entry<Route.Arena> {
+                ArenaScreen(
+                    viewModel = viewModel { ArenaViewModel(container.arenaRepository) },
+                    runtime = when (val repository = container.arenaRepository) {
+                        is DataStoreArenaRepository -> repository.runtime
+                        is InMemoryArenaRepository -> repository.runtime
+                        else -> BallAnimationRuntime()
+                    },
+                    benchmarksViewModel = viewModel { BenchmarksViewModel(container.benchmarksRepository) },
+                    benchmarksRuntime = when (val repository = container.benchmarksRepository) {
+                        is DataStoreBenchmarksRepository -> repository.runtime
+                        is InMemoryBenchmarksRepository -> repository.runtime
+                        else -> BallAnimationRuntime()
+                    },
+                    onOpenSettings = { backStack.add(Route.Settings) },
+                    onOpenBenchmarks = { backStack.add(Route.Benchmarks) },
+                )
+            }
+            entry<Route.Benchmarks> {
+                BenchmarksScreen(
+                    viewModel = viewModel { BenchmarksViewModel(container.benchmarksRepository) },
+                    onBack = { backStack.removeLastOrNull() },
+                )
             }
             entry<Route.Settings> {
                 SettingsScreen(

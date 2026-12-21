@@ -326,6 +326,56 @@ typedef struct UniffiVTableCallbackInterfacePlatformStorage {
 } UniffiVTableCallbackInterfacePlatformStorage;
 
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CLONE_ARENASTORE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CLONE_ARENASTORE
+uint64_t uniffi_logic_fn_clone_arenastore(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FREE_ARENASTORE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FREE_ARENASTORE
+void uniffi_logic_fn_free_arenastore(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CONSTRUCTOR_ARENASTORE_NEW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CONSTRUCTOR_ARENASTORE_NEW
+uint64_t uniffi_logic_fn_constructor_arenastore_new(RustBuffer stored_config, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_ARENASTORE_DISPATCH
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_ARENASTORE_DISPATCH
+RustBuffer uniffi_logic_fn_method_arenastore_dispatch(uint64_t ptr, RustBuffer action, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_ARENASTORE_STATE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_ARENASTORE_STATE
+RustBuffer uniffi_logic_fn_method_arenastore_state(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CLONE_BENCHMARKSSTORE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CLONE_BENCHMARKSSTORE
+uint64_t uniffi_logic_fn_clone_benchmarksstore(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FREE_BENCHMARKSSTORE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FREE_BENCHMARKSSTORE
+void uniffi_logic_fn_free_benchmarksstore(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CONSTRUCTOR_BENCHMARKSSTORE_NEW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CONSTRUCTOR_BENCHMARKSSTORE_NEW
+uint64_t uniffi_logic_fn_constructor_benchmarksstore_new(RustBuffer stored_history, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_BENCHMARKSSTORE_DISPATCH
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_BENCHMARKSSTORE_DISPATCH
+RustBuffer uniffi_logic_fn_method_benchmarksstore_dispatch(uint64_t ptr, RustBuffer action, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_BENCHMARKSSTORE_STATE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_METHOD_BENCHMARKSSTORE_STATE
+RustBuffer uniffi_logic_fn_method_benchmarksstore_state(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CLONE_LOGICERROROBSERVER
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_CLONE_LOGICERROROBSERVER
 uint64_t uniffi_logic_fn_clone_logicerrorobserver(uint64_t handle, RustCallStatus *_Nonnull out_status
@@ -462,6 +512,242 @@ RustBuffer uniffi_logic_fn_func_appearance_options(RustCallStatus *_Nonnull out_
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_BACKGROUND
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_BACKGROUND
+RustBuffer uniffi_logic_fn_func_arena_background(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_FOREGROUND
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_FOREGROUND
+RustBuffer uniffi_logic_fn_func_arena_foreground(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_LOAD
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_LOAD
+RustBuffer uniffi_logic_fn_func_arena_load(RustBuffer stored_config, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_PAUSE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_PAUSE
+RustBuffer uniffi_logic_fn_func_arena_pause(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_REDUCE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_REDUCE
+RustBuffer uniffi_logic_fn_func_arena_reduce(RustBuffer state, RustBuffer action, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_REPORT_MEMORY
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_REPORT_MEMORY
+RustBuffer uniffi_logic_fn_func_arena_report_memory(int64_t process_bytes, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_RESET
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_RESET
+RustBuffer uniffi_logic_fn_func_arena_reset(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_RESUME
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_RESUME
+RustBuffer uniffi_logic_fn_func_arena_resume(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_ARENA_SIZE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_ARENA_SIZE
+RustBuffer uniffi_logic_fn_func_arena_set_arena_size(double width, double height, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_BALL_COLLISIONS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_BALL_COLLISIONS
+RustBuffer uniffi_logic_fn_func_arena_set_ball_collisions(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_BALL_RADIUS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_BALL_RADIUS
+RustBuffer uniffi_logic_fn_func_arena_set_ball_radius(double radius, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_BALL_SPEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_BALL_SPEED
+RustBuffer uniffi_logic_fn_func_arena_set_ball_speed(double speed, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_DUPLICATION
+RustBuffer uniffi_logic_fn_func_arena_set_duplication(int32_t count, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_GLOW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_GLOW
+RustBuffer uniffi_logic_fn_func_arena_set_glow(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_INITIAL_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_INITIAL_BALLS
+RustBuffer uniffi_logic_fn_func_arena_set_initial_balls(int32_t count, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_MAX_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_MAX_BALLS
+RustBuffer uniffi_logic_fn_func_arena_set_max_balls(int32_t count, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_SEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_SEED
+RustBuffer uniffi_logic_fn_func_arena_set_seed(int64_t seed, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_TRAILS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_TRAILS
+RustBuffer uniffi_logic_fn_func_arena_set_trails(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_WALL_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_SET_WALL_DUPLICATION
+RustBuffer uniffi_logic_fn_func_arena_set_wall_duplication(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_START
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_START
+RustBuffer uniffi_logic_fn_func_arena_start(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_TICK
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ARENA_TICK
+RustBuffer uniffi_logic_fn_func_arena_tick(double dt_ms, double frame_ms, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_BACKGROUND
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_BACKGROUND
+RustBuffer uniffi_logic_fn_func_benchmarks_background(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_CLEAR_HISTORY
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_CLEAR_HISTORY
+RustBuffer uniffi_logic_fn_func_benchmarks_clear_history(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_COMPARE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_COMPARE
+RustBuffer uniffi_logic_fn_func_benchmarks_compare(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_LOAD
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_LOAD
+RustBuffer uniffi_logic_fn_func_benchmarks_load(RustBuffer stored_history, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_REDUCE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_REDUCE
+RustBuffer uniffi_logic_fn_func_benchmarks_reduce(RustBuffer state, RustBuffer action, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_REPORT_MEMORY
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_REPORT_MEMORY
+RustBuffer uniffi_logic_fn_func_benchmarks_report_memory(int64_t process_bytes, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SELECT_LEFT
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SELECT_LEFT
+RustBuffer uniffi_logic_fn_func_benchmarks_select_left(RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SELECT_PRESET
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SELECT_PRESET
+RustBuffer uniffi_logic_fn_func_benchmarks_select_preset(RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SELECT_RIGHT
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SELECT_RIGHT
+RustBuffer uniffi_logic_fn_func_benchmarks_select_right(RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_BALL_COLLISIONS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_BALL_COLLISIONS
+RustBuffer uniffi_logic_fn_func_benchmarks_set_ball_collisions(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_BALL_RADIUS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_BALL_RADIUS
+RustBuffer uniffi_logic_fn_func_benchmarks_set_ball_radius(double radius, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_BALL_SPEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_BALL_SPEED
+RustBuffer uniffi_logic_fn_func_benchmarks_set_ball_speed(double speed, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_DUPLICATION
+RustBuffer uniffi_logic_fn_func_benchmarks_set_duplication(int32_t count, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_DURATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_DURATION
+RustBuffer uniffi_logic_fn_func_benchmarks_set_duration(double seconds, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_GLOW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_GLOW
+RustBuffer uniffi_logic_fn_func_benchmarks_set_glow(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_HOST
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_HOST
+RustBuffer uniffi_logic_fn_func_benchmarks_set_host(RustBuffer platform, RustBuffer device, RustBuffer os, RustBuffer backend, RustBuffer app_version, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_INITIAL_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_INITIAL_BALLS
+RustBuffer uniffi_logic_fn_func_benchmarks_set_initial_balls(int32_t count, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_MAX_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_MAX_BALLS
+RustBuffer uniffi_logic_fn_func_benchmarks_set_max_balls(int32_t count, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_SEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_SEED
+RustBuffer uniffi_logic_fn_func_benchmarks_set_seed(int64_t seed, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_TRAILS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_TRAILS
+RustBuffer uniffi_logic_fn_func_benchmarks_set_trails(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_WALL_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_SET_WALL_DUPLICATION
+RustBuffer uniffi_logic_fn_func_benchmarks_set_wall_duplication(int8_t enabled, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_START
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_START
+RustBuffer uniffi_logic_fn_func_benchmarks_start(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_STOP
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_STOP
+RustBuffer uniffi_logic_fn_func_benchmarks_stop(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_TICK
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_BENCHMARKS_TICK
+RustBuffer uniffi_logic_fn_func_benchmarks_tick(double dt_ms, double frame_ms, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_CONFIGURE_LOGIC_PLUGINS
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_CONFIGURE_LOGIC_PLUGINS
 void uniffi_logic_fn_func_configure_logic_plugins(RustBuffer plugin, RustCallStatus *_Nonnull out_status
@@ -470,6 +756,17 @@ void uniffi_logic_fn_func_configure_logic_plugins(RustBuffer plugin, RustCallSta
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_CONFIGURE_LOGIC_SDK
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_CONFIGURE_LOGIC_SDK
 void uniffi_logic_fn_func_configure_logic_sdk(RustBuffer config, RustBuffer http, RustBuffer storage, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ENGINE_VERSION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_ENGINE_VERSION
+RustBuffer uniffi_logic_fn_func_engine_version(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_HISTORY_VIEWS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_HISTORY_VIEWS
+RustBuffer uniffi_logic_fn_func_history_views(RustBuffer history, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_FN_FUNC_REALTIME_HANDLE
@@ -786,6 +1083,276 @@ uint16_t uniffi_logic_checksum_func_appearance_options(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_BACKGROUND
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_BACKGROUND
+uint16_t uniffi_logic_checksum_func_arena_background(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_FOREGROUND
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_FOREGROUND
+uint16_t uniffi_logic_checksum_func_arena_foreground(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_LOAD
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_LOAD
+uint16_t uniffi_logic_checksum_func_arena_load(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_PAUSE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_PAUSE
+uint16_t uniffi_logic_checksum_func_arena_pause(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_REDUCE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_REDUCE
+uint16_t uniffi_logic_checksum_func_arena_reduce(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_REPORT_MEMORY
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_REPORT_MEMORY
+uint16_t uniffi_logic_checksum_func_arena_report_memory(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_RESET
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_RESET
+uint16_t uniffi_logic_checksum_func_arena_reset(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_RESUME
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_RESUME
+uint16_t uniffi_logic_checksum_func_arena_resume(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_ARENA_SIZE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_ARENA_SIZE
+uint16_t uniffi_logic_checksum_func_arena_set_arena_size(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_BALL_COLLISIONS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_BALL_COLLISIONS
+uint16_t uniffi_logic_checksum_func_arena_set_ball_collisions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_BALL_RADIUS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_BALL_RADIUS
+uint16_t uniffi_logic_checksum_func_arena_set_ball_radius(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_BALL_SPEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_BALL_SPEED
+uint16_t uniffi_logic_checksum_func_arena_set_ball_speed(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_DUPLICATION
+uint16_t uniffi_logic_checksum_func_arena_set_duplication(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_GLOW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_GLOW
+uint16_t uniffi_logic_checksum_func_arena_set_glow(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_INITIAL_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_INITIAL_BALLS
+uint16_t uniffi_logic_checksum_func_arena_set_initial_balls(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_MAX_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_MAX_BALLS
+uint16_t uniffi_logic_checksum_func_arena_set_max_balls(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_SEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_SEED
+uint16_t uniffi_logic_checksum_func_arena_set_seed(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_TRAILS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_TRAILS
+uint16_t uniffi_logic_checksum_func_arena_set_trails(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_WALL_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_SET_WALL_DUPLICATION
+uint16_t uniffi_logic_checksum_func_arena_set_wall_duplication(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_START
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_START
+uint16_t uniffi_logic_checksum_func_arena_start(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_TICK
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ARENA_TICK
+uint16_t uniffi_logic_checksum_func_arena_tick(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_BACKGROUND
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_BACKGROUND
+uint16_t uniffi_logic_checksum_func_benchmarks_background(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_CLEAR_HISTORY
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_CLEAR_HISTORY
+uint16_t uniffi_logic_checksum_func_benchmarks_clear_history(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_COMPARE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_COMPARE
+uint16_t uniffi_logic_checksum_func_benchmarks_compare(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_LOAD
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_LOAD
+uint16_t uniffi_logic_checksum_func_benchmarks_load(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_REDUCE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_REDUCE
+uint16_t uniffi_logic_checksum_func_benchmarks_reduce(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_REPORT_MEMORY
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_REPORT_MEMORY
+uint16_t uniffi_logic_checksum_func_benchmarks_report_memory(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SELECT_LEFT
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SELECT_LEFT
+uint16_t uniffi_logic_checksum_func_benchmarks_select_left(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SELECT_PRESET
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SELECT_PRESET
+uint16_t uniffi_logic_checksum_func_benchmarks_select_preset(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SELECT_RIGHT
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SELECT_RIGHT
+uint16_t uniffi_logic_checksum_func_benchmarks_select_right(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_BALL_COLLISIONS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_BALL_COLLISIONS
+uint16_t uniffi_logic_checksum_func_benchmarks_set_ball_collisions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_BALL_RADIUS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_BALL_RADIUS
+uint16_t uniffi_logic_checksum_func_benchmarks_set_ball_radius(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_BALL_SPEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_BALL_SPEED
+uint16_t uniffi_logic_checksum_func_benchmarks_set_ball_speed(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_DUPLICATION
+uint16_t uniffi_logic_checksum_func_benchmarks_set_duplication(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_DURATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_DURATION
+uint16_t uniffi_logic_checksum_func_benchmarks_set_duration(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_GLOW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_GLOW
+uint16_t uniffi_logic_checksum_func_benchmarks_set_glow(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_HOST
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_HOST
+uint16_t uniffi_logic_checksum_func_benchmarks_set_host(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_INITIAL_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_INITIAL_BALLS
+uint16_t uniffi_logic_checksum_func_benchmarks_set_initial_balls(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_MAX_BALLS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_MAX_BALLS
+uint16_t uniffi_logic_checksum_func_benchmarks_set_max_balls(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_SEED
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_SEED
+uint16_t uniffi_logic_checksum_func_benchmarks_set_seed(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_TRAILS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_TRAILS
+uint16_t uniffi_logic_checksum_func_benchmarks_set_trails(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_WALL_DUPLICATION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_SET_WALL_DUPLICATION
+uint16_t uniffi_logic_checksum_func_benchmarks_set_wall_duplication(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_START
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_START
+uint16_t uniffi_logic_checksum_func_benchmarks_start(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_STOP
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_STOP
+uint16_t uniffi_logic_checksum_func_benchmarks_stop(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_TICK
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_BENCHMARKS_TICK
+uint16_t uniffi_logic_checksum_func_benchmarks_tick(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_CONFIGURE_LOGIC_PLUGINS
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_CONFIGURE_LOGIC_PLUGINS
 uint16_t uniffi_logic_checksum_func_configure_logic_plugins(void
@@ -795,6 +1362,18 @@ uint16_t uniffi_logic_checksum_func_configure_logic_plugins(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_CONFIGURE_LOGIC_SDK
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_CONFIGURE_LOGIC_SDK
 uint16_t uniffi_logic_checksum_func_configure_logic_sdk(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ENGINE_VERSION
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_ENGINE_VERSION
+uint16_t uniffi_logic_checksum_func_engine_version(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_HISTORY_VIEWS
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_HISTORY_VIEWS
+uint16_t uniffi_logic_checksum_func_history_views(void
     
 );
 #endif
@@ -837,6 +1416,30 @@ uint16_t uniffi_logic_checksum_func_settings_load(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_SETTINGS_REDUCE
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_FUNC_SETTINGS_REDUCE
 uint16_t uniffi_logic_checksum_func_settings_reduce(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_ARENASTORE_DISPATCH
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_ARENASTORE_DISPATCH
+uint16_t uniffi_logic_checksum_method_arenastore_dispatch(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_ARENASTORE_STATE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_ARENASTORE_STATE
+uint16_t uniffi_logic_checksum_method_arenastore_state(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_BENCHMARKSSTORE_DISPATCH
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_BENCHMARKSSTORE_DISPATCH
+uint16_t uniffi_logic_checksum_method_benchmarksstore_dispatch(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_BENCHMARKSSTORE_STATE
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_BENCHMARKSSTORE_STATE
+uint16_t uniffi_logic_checksum_method_benchmarksstore_state(void
     
 );
 #endif
@@ -891,6 +1494,18 @@ uint16_t uniffi_logic_checksum_method_settingsstore_dispatch(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_SETTINGSSTORE_STATE
 #define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_METHOD_SETTINGSSTORE_STATE
 uint16_t uniffi_logic_checksum_method_settingsstore_state(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_CONSTRUCTOR_ARENASTORE_NEW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_CONSTRUCTOR_ARENASTORE_NEW
+uint16_t uniffi_logic_checksum_constructor_arenastore_new(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_CONSTRUCTOR_BENCHMARKSSTORE_NEW
+#define UNIFFI_FFIDEF_UNIFFI_LOGIC_CHECKSUM_CONSTRUCTOR_BENCHMARKSSTORE_NEW
+uint16_t uniffi_logic_checksum_constructor_benchmarksstore_new(void
     
 );
 #endif

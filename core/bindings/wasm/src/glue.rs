@@ -507,6 +507,735 @@ impl SettingsStep {
     }
 }
 
+#[derive(Clone)]
+#[wasm_bindgen]
+pub struct ArenaState {
+    status: String,
+    initialBalls: i32,
+    ballSpeed: f64,
+    ballRadius: f64,
+    maxBalls: i32,
+    duplication: i32,
+    trails: bool,
+    glow: bool,
+    ballCollisions: bool,
+    wallDuplication: bool,
+    seed: i64,
+    arenaWidth: f64,
+    arenaHeight: f64,
+    activeBalls: i32,
+    totalCreated: i32,
+    wallCollisions: i32,
+    fps: f64,
+    avgFrameMs: f64,
+    p95FrameMs: f64,
+    minFps: f64,
+    maxFps: f64,
+    runtimeMs: f64,
+    memoryLabel: String,
+    configError: bool,
+    fpsHistory: String,
+    ballsHistory: String,
+    frameHistory: String,
+}
+
+#[wasm_bindgen]
+impl ArenaState {
+    #[wasm_bindgen(constructor)]
+    pub fn new(status: String, initialBalls: i32, ballSpeed: f64, ballRadius: f64, maxBalls: i32, duplication: i32, trails: bool, glow: bool, ballCollisions: bool, wallDuplication: bool, seed: i64, arenaWidth: f64, arenaHeight: f64, activeBalls: i32, totalCreated: i32, wallCollisions: i32, fps: f64, avgFrameMs: f64, p95FrameMs: f64, minFps: f64, maxFps: f64, runtimeMs: f64, memoryLabel: String, configError: bool, fpsHistory: String, ballsHistory: String, frameHistory: String) -> ArenaState {
+        Self {
+            status: status,
+            initialBalls: initialBalls,
+            ballSpeed: ballSpeed,
+            ballRadius: ballRadius,
+            maxBalls: maxBalls,
+            duplication: duplication,
+            trails: trails,
+            glow: glow,
+            ballCollisions: ballCollisions,
+            wallDuplication: wallDuplication,
+            seed: seed,
+            arenaWidth: arenaWidth,
+            arenaHeight: arenaHeight,
+            activeBalls: activeBalls,
+            totalCreated: totalCreated,
+            wallCollisions: wallCollisions,
+            fps: fps,
+            avgFrameMs: avgFrameMs,
+            p95FrameMs: p95FrameMs,
+            minFps: minFps,
+            maxFps: maxFps,
+            runtimeMs: runtimeMs,
+            memoryLabel: memoryLabel,
+            configError: configError,
+            fpsHistory: fpsHistory,
+            ballsHistory: ballsHistory,
+            frameHistory: frameHistory,
+        }
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn status(&self) -> String {
+        self.status.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn initialBalls(&self) -> i32 {
+        self.initialBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballSpeed(&self) -> f64 {
+        self.ballSpeed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballRadius(&self) -> f64 {
+        self.ballRadius.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn maxBalls(&self) -> i32 {
+        self.maxBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn duplication(&self) -> i32 {
+        self.duplication.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn trails(&self) -> bool {
+        self.trails.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn glow(&self) -> bool {
+        self.glow.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballCollisions(&self) -> bool {
+        self.ballCollisions.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn wallDuplication(&self) -> bool {
+        self.wallDuplication.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn seed(&self) -> i64 {
+        self.seed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn arenaWidth(&self) -> f64 {
+        self.arenaWidth.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn arenaHeight(&self) -> f64 {
+        self.arenaHeight.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn activeBalls(&self) -> i32 {
+        self.activeBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn totalCreated(&self) -> i32 {
+        self.totalCreated.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn wallCollisions(&self) -> i32 {
+        self.wallCollisions.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn fps(&self) -> f64 {
+        self.fps.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn avgFrameMs(&self) -> f64 {
+        self.avgFrameMs.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn p95FrameMs(&self) -> f64 {
+        self.p95FrameMs.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn minFps(&self) -> f64 {
+        self.minFps.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn maxFps(&self) -> f64 {
+        self.maxFps.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn runtimeMs(&self) -> f64 {
+        self.runtimeMs.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn memoryLabel(&self) -> String {
+        self.memoryLabel.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn configError(&self) -> bool {
+        self.configError.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn fpsHistory(&self) -> String {
+        self.fpsHistory.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballsHistory(&self) -> String {
+        self.ballsHistory.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn frameHistory(&self) -> String {
+        self.frameHistory.clone()
+    }
+
+}
+
+impl ArenaState {
+    fn into_logic(self) -> app::ArenaState {
+        app::ArenaState {
+            status: self.status,
+            initialBalls: self.initialBalls,
+            ballSpeed: self.ballSpeed,
+            ballRadius: self.ballRadius,
+            maxBalls: self.maxBalls,
+            duplication: self.duplication,
+            trails: self.trails,
+            glow: self.glow,
+            ballCollisions: self.ballCollisions,
+            wallDuplication: self.wallDuplication,
+            seed: self.seed,
+            arenaWidth: self.arenaWidth,
+            arenaHeight: self.arenaHeight,
+            activeBalls: self.activeBalls,
+            totalCreated: self.totalCreated,
+            wallCollisions: self.wallCollisions,
+            fps: self.fps,
+            avgFrameMs: self.avgFrameMs,
+            p95FrameMs: self.p95FrameMs,
+            minFps: self.minFps,
+            maxFps: self.maxFps,
+            runtimeMs: self.runtimeMs,
+            memoryLabel: self.memoryLabel,
+            configError: self.configError,
+            fpsHistory: self.fpsHistory,
+            ballsHistory: self.ballsHistory,
+            frameHistory: self.frameHistory,
+        }
+    }
+
+    fn from_logic(value: app::ArenaState) -> Self {
+        Self {
+            status: value.status,
+            initialBalls: value.initialBalls,
+            ballSpeed: value.ballSpeed,
+            ballRadius: value.ballRadius,
+            maxBalls: value.maxBalls,
+            duplication: value.duplication,
+            trails: value.trails,
+            glow: value.glow,
+            ballCollisions: value.ballCollisions,
+            wallDuplication: value.wallDuplication,
+            seed: value.seed,
+            arenaWidth: value.arenaWidth,
+            arenaHeight: value.arenaHeight,
+            activeBalls: value.activeBalls,
+            totalCreated: value.totalCreated,
+            wallCollisions: value.wallCollisions,
+            fps: value.fps,
+            avgFrameMs: value.avgFrameMs,
+            p95FrameMs: value.p95FrameMs,
+            minFps: value.minFps,
+            maxFps: value.maxFps,
+            runtimeMs: value.runtimeMs,
+            memoryLabel: value.memoryLabel,
+            configError: value.configError,
+            fpsHistory: value.fpsHistory,
+            ballsHistory: value.ballsHistory,
+            frameHistory: value.frameHistory,
+        }
+    }
+}
+
+#[derive(Clone)]
+#[wasm_bindgen]
+pub struct ArenaStep {
+    state: ArenaState,
+    effects: Vec<ArenaEffect>,
+}
+
+#[wasm_bindgen]
+impl ArenaStep {
+    #[wasm_bindgen(constructor)]
+    pub fn new(state: ArenaState, effects: Vec<ArenaEffect>) -> ArenaStep {
+        Self {
+            state: state,
+            effects: effects,
+        }
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn state(&self) -> ArenaState {
+        self.state.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn effects(&self) -> Vec<ArenaEffect> {
+        self.effects.clone()
+    }
+
+}
+
+impl ArenaStep {
+    fn into_logic(self) -> app::ArenaStep {
+        app::ArenaStep {
+            state: ArenaState::into_logic(self.state),
+            effects: self.effects.into_iter().map(|value| ArenaEffect::into_logic(value)).collect(),
+        }
+    }
+
+    fn from_logic(value: app::ArenaStep) -> Self {
+        Self {
+            state: ArenaState::from_logic(value.state),
+            effects: value.effects.into_iter().map(|value| ArenaEffect::from_logic(value)).collect(),
+        }
+    }
+}
+
+#[derive(Clone)]
+#[wasm_bindgen]
+pub struct BenchmarkRecordView {
+    id: String,
+    preset: String,
+    initialBalls: i32,
+    peakBalls: i32,
+    avgFps: f64,
+    p95FrameMs: f64,
+    seed: i64,
+    durationS: f64,
+    platform: String,
+}
+
+#[wasm_bindgen]
+impl BenchmarkRecordView {
+    #[wasm_bindgen(constructor)]
+    pub fn new(id: String, preset: String, initialBalls: i32, peakBalls: i32, avgFps: f64, p95FrameMs: f64, seed: i64, durationS: f64, platform: String) -> BenchmarkRecordView {
+        Self {
+            id: id,
+            preset: preset,
+            initialBalls: initialBalls,
+            peakBalls: peakBalls,
+            avgFps: avgFps,
+            p95FrameMs: p95FrameMs,
+            seed: seed,
+            durationS: durationS,
+            platform: platform,
+        }
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn id(&self) -> String {
+        self.id.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn preset(&self) -> String {
+        self.preset.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn initialBalls(&self) -> i32 {
+        self.initialBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn peakBalls(&self) -> i32 {
+        self.peakBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn avgFps(&self) -> f64 {
+        self.avgFps.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn p95FrameMs(&self) -> f64 {
+        self.p95FrameMs.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn seed(&self) -> i64 {
+        self.seed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn durationS(&self) -> f64 {
+        self.durationS.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn platform(&self) -> String {
+        self.platform.clone()
+    }
+
+}
+
+impl BenchmarkRecordView {
+    fn into_logic(self) -> app::BenchmarkRecordView {
+        app::BenchmarkRecordView {
+            id: self.id,
+            preset: self.preset,
+            initialBalls: self.initialBalls,
+            peakBalls: self.peakBalls,
+            avgFps: self.avgFps,
+            p95FrameMs: self.p95FrameMs,
+            seed: self.seed,
+            durationS: self.durationS,
+            platform: self.platform,
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkRecordView) -> Self {
+        Self {
+            id: value.id,
+            preset: value.preset,
+            initialBalls: value.initialBalls,
+            peakBalls: value.peakBalls,
+            avgFps: value.avgFps,
+            p95FrameMs: value.p95FrameMs,
+            seed: value.seed,
+            durationS: value.durationS,
+            platform: value.platform,
+        }
+    }
+}
+
+#[derive(Clone)]
+#[wasm_bindgen]
+pub struct BenchmarkState {
+    status: String,
+    preset: String,
+    initialBalls: i32,
+    maxBalls: i32,
+    ballSpeed: f64,
+    ballRadius: f64,
+    duplication: i32,
+    durationS: f64,
+    seed: i64,
+    ballCollisions: bool,
+    trails: bool,
+    glow: bool,
+    wallDuplication: bool,
+    progress: f64,
+    configError: bool,
+    historyError: bool,
+    reportJson: String,
+    history: String,
+    compareLeft: String,
+    compareRight: String,
+    comparable: bool,
+    fpsDelta: f64,
+    p95Delta: f64,
+    peakDelta: i32,
+    simDelta: f64,
+    memoryDelta: String,
+}
+
+#[wasm_bindgen]
+impl BenchmarkState {
+    #[wasm_bindgen(constructor)]
+    pub fn new(status: String, preset: String, initialBalls: i32, maxBalls: i32, ballSpeed: f64, ballRadius: f64, duplication: i32, durationS: f64, seed: i64, ballCollisions: bool, trails: bool, glow: bool, wallDuplication: bool, progress: f64, configError: bool, historyError: bool, reportJson: String, history: String, compareLeft: String, compareRight: String, comparable: bool, fpsDelta: f64, p95Delta: f64, peakDelta: i32, simDelta: f64, memoryDelta: String) -> BenchmarkState {
+        Self {
+            status: status,
+            preset: preset,
+            initialBalls: initialBalls,
+            maxBalls: maxBalls,
+            ballSpeed: ballSpeed,
+            ballRadius: ballRadius,
+            duplication: duplication,
+            durationS: durationS,
+            seed: seed,
+            ballCollisions: ballCollisions,
+            trails: trails,
+            glow: glow,
+            wallDuplication: wallDuplication,
+            progress: progress,
+            configError: configError,
+            historyError: historyError,
+            reportJson: reportJson,
+            history: history,
+            compareLeft: compareLeft,
+            compareRight: compareRight,
+            comparable: comparable,
+            fpsDelta: fpsDelta,
+            p95Delta: p95Delta,
+            peakDelta: peakDelta,
+            simDelta: simDelta,
+            memoryDelta: memoryDelta,
+        }
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn status(&self) -> String {
+        self.status.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn preset(&self) -> String {
+        self.preset.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn initialBalls(&self) -> i32 {
+        self.initialBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn maxBalls(&self) -> i32 {
+        self.maxBalls.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballSpeed(&self) -> f64 {
+        self.ballSpeed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballRadius(&self) -> f64 {
+        self.ballRadius.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn duplication(&self) -> i32 {
+        self.duplication.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn durationS(&self) -> f64 {
+        self.durationS.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn seed(&self) -> i64 {
+        self.seed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn ballCollisions(&self) -> bool {
+        self.ballCollisions.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn trails(&self) -> bool {
+        self.trails.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn glow(&self) -> bool {
+        self.glow.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn wallDuplication(&self) -> bool {
+        self.wallDuplication.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn progress(&self) -> f64 {
+        self.progress.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn configError(&self) -> bool {
+        self.configError.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn historyError(&self) -> bool {
+        self.historyError.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn reportJson(&self) -> String {
+        self.reportJson.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn history(&self) -> String {
+        self.history.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn compareLeft(&self) -> String {
+        self.compareLeft.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn compareRight(&self) -> String {
+        self.compareRight.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn comparable(&self) -> bool {
+        self.comparable.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn fpsDelta(&self) -> f64 {
+        self.fpsDelta.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn p95Delta(&self) -> f64 {
+        self.p95Delta.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn peakDelta(&self) -> i32 {
+        self.peakDelta.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn simDelta(&self) -> f64 {
+        self.simDelta.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn memoryDelta(&self) -> String {
+        self.memoryDelta.clone()
+    }
+
+}
+
+impl BenchmarkState {
+    fn into_logic(self) -> app::BenchmarkState {
+        app::BenchmarkState {
+            status: self.status,
+            preset: self.preset,
+            initialBalls: self.initialBalls,
+            maxBalls: self.maxBalls,
+            ballSpeed: self.ballSpeed,
+            ballRadius: self.ballRadius,
+            duplication: self.duplication,
+            durationS: self.durationS,
+            seed: self.seed,
+            ballCollisions: self.ballCollisions,
+            trails: self.trails,
+            glow: self.glow,
+            wallDuplication: self.wallDuplication,
+            progress: self.progress,
+            configError: self.configError,
+            historyError: self.historyError,
+            reportJson: self.reportJson,
+            history: self.history,
+            compareLeft: self.compareLeft,
+            compareRight: self.compareRight,
+            comparable: self.comparable,
+            fpsDelta: self.fpsDelta,
+            p95Delta: self.p95Delta,
+            peakDelta: self.peakDelta,
+            simDelta: self.simDelta,
+            memoryDelta: self.memoryDelta,
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkState) -> Self {
+        Self {
+            status: value.status,
+            preset: value.preset,
+            initialBalls: value.initialBalls,
+            maxBalls: value.maxBalls,
+            ballSpeed: value.ballSpeed,
+            ballRadius: value.ballRadius,
+            duplication: value.duplication,
+            durationS: value.durationS,
+            seed: value.seed,
+            ballCollisions: value.ballCollisions,
+            trails: value.trails,
+            glow: value.glow,
+            wallDuplication: value.wallDuplication,
+            progress: value.progress,
+            configError: value.configError,
+            historyError: value.historyError,
+            reportJson: value.reportJson,
+            history: value.history,
+            compareLeft: value.compareLeft,
+            compareRight: value.compareRight,
+            comparable: value.comparable,
+            fpsDelta: value.fpsDelta,
+            p95Delta: value.p95Delta,
+            peakDelta: value.peakDelta,
+            simDelta: value.simDelta,
+            memoryDelta: value.memoryDelta,
+        }
+    }
+}
+
+#[derive(Clone)]
+#[wasm_bindgen]
+pub struct BenchmarkStep {
+    state: BenchmarkState,
+    effects: Vec<BenchmarkEffect>,
+}
+
+#[wasm_bindgen]
+impl BenchmarkStep {
+    #[wasm_bindgen(constructor)]
+    pub fn new(state: BenchmarkState, effects: Vec<BenchmarkEffect>) -> BenchmarkStep {
+        Self {
+            state: state,
+            effects: effects,
+        }
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn state(&self) -> BenchmarkState {
+        self.state.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn effects(&self) -> Vec<BenchmarkEffect> {
+        self.effects.clone()
+    }
+
+}
+
+impl BenchmarkStep {
+    fn into_logic(self) -> app::BenchmarkStep {
+        app::BenchmarkStep {
+            state: BenchmarkState::into_logic(self.state),
+            effects: self.effects.into_iter().map(|value| BenchmarkEffect::into_logic(value)).collect(),
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkStep) -> Self {
+        Self {
+            state: BenchmarkState::from_logic(value.state),
+            effects: value.effects.into_iter().map(|value| BenchmarkEffect::from_logic(value)).collect(),
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 #[wasm_bindgen]
 pub enum Appearance {
@@ -605,6 +1334,430 @@ impl SettingsEffect {
     }
 }
 
+#[derive(Clone, Debug)]
+#[wasm_bindgen]
+pub struct ArenaAction {
+    tag: String,
+    count: Option<i32>,
+    speed: Option<f64>,
+    radius: Option<f64>,
+    enabled: Option<bool>,
+    seed: Option<i64>,
+    width: Option<f64>,
+    height: Option<f64>,
+    dt_ms: Option<f64>,
+    frame_ms: Option<f64>,
+    process_bytes: Option<i64>,
+}
+
+#[wasm_bindgen]
+impl ArenaAction {
+    #[wasm_bindgen(getter)]
+    pub fn tag(&self) -> String {
+        self.tag.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn count(&self) -> Option<i32> {
+        self.count.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn speed(&self) -> Option<f64> {
+        self.speed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn radius(&self) -> Option<f64> {
+        self.radius.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn enabled(&self) -> Option<bool> {
+        self.enabled.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn seed(&self) -> Option<i64> {
+        self.seed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn width(&self) -> Option<f64> {
+        self.width.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn height(&self) -> Option<f64> {
+        self.height.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn dt_ms(&self) -> Option<f64> {
+        self.dt_ms.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn frame_ms(&self) -> Option<f64> {
+        self.frame_ms.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn process_bytes(&self) -> Option<i64> {
+        self.process_bytes.clone()
+    }
+
+}
+
+impl ArenaAction {
+    fn into_logic(self) -> app::ArenaAction {
+        match self.tag.as_str() {
+            "ArenaStart" => app::ArenaAction::ArenaStart,
+            "ArenaPause" => app::ArenaAction::ArenaPause,
+            "ArenaResume" => app::ArenaAction::ArenaResume,
+            "ArenaReset" => app::ArenaAction::ArenaReset,
+            "ArenaSetInitialBalls" => app::ArenaAction::ArenaSetInitialBalls { count: self.count.clone().expect("count") },
+            "ArenaSetBallSpeed" => app::ArenaAction::ArenaSetBallSpeed { speed: self.speed.clone().expect("speed") },
+            "ArenaSetBallRadius" => app::ArenaAction::ArenaSetBallRadius { radius: self.radius.clone().expect("radius") },
+            "ArenaSetMaxBalls" => app::ArenaAction::ArenaSetMaxBalls { count: self.count.clone().expect("count") },
+            "ArenaSetDuplication" => app::ArenaAction::ArenaSetDuplication { count: self.count.clone().expect("count") },
+            "ArenaSetTrails" => app::ArenaAction::ArenaSetTrails { enabled: self.enabled.clone().expect("enabled") },
+            "ArenaSetGlow" => app::ArenaAction::ArenaSetGlow { enabled: self.enabled.clone().expect("enabled") },
+            "ArenaSetBallCollisions" => app::ArenaAction::ArenaSetBallCollisions { enabled: self.enabled.clone().expect("enabled") },
+            "ArenaSetWallDuplication" => app::ArenaAction::ArenaSetWallDuplication { enabled: self.enabled.clone().expect("enabled") },
+            "ArenaSetSeed" => app::ArenaAction::ArenaSetSeed { seed: self.seed.clone().expect("seed") },
+            "ArenaSetArenaSize" => app::ArenaAction::ArenaSetArenaSize { width: self.width.clone().expect("width"), height: self.height.clone().expect("height") },
+            "ArenaTick" => app::ArenaAction::ArenaTick { dt_ms: self.dt_ms.clone().expect("dt_ms"), frame_ms: self.frame_ms.clone().expect("frame_ms") },
+            "ArenaReportMemory" => app::ArenaAction::ArenaReportMemory { process_bytes: self.process_bytes.clone().expect("process_bytes") },
+            "ArenaBackground" => app::ArenaAction::ArenaBackground,
+            "ArenaForeground" => app::ArenaAction::ArenaForeground,
+            other => panic!("unknown ArenaAction variant {other}"),
+        }
+    }
+
+    fn from_logic(value: app::ArenaAction) -> Self {
+        match value {
+            app::ArenaAction::ArenaStart => Self { tag: "ArenaStart".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaPause => Self { tag: "ArenaPause".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaResume => Self { tag: "ArenaResume".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaReset => Self { tag: "ArenaReset".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetInitialBalls { count } => Self { tag: "ArenaSetInitialBalls".into(), count: Some(count), speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetBallSpeed { speed } => Self { tag: "ArenaSetBallSpeed".into(), count: None, speed: Some(speed), radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetBallRadius { radius } => Self { tag: "ArenaSetBallRadius".into(), count: None, speed: None, radius: Some(radius), enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetMaxBalls { count } => Self { tag: "ArenaSetMaxBalls".into(), count: Some(count), speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetDuplication { count } => Self { tag: "ArenaSetDuplication".into(), count: Some(count), speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetTrails { enabled } => Self { tag: "ArenaSetTrails".into(), count: None, speed: None, radius: None, enabled: Some(enabled), seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetGlow { enabled } => Self { tag: "ArenaSetGlow".into(), count: None, speed: None, radius: None, enabled: Some(enabled), seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetBallCollisions { enabled } => Self { tag: "ArenaSetBallCollisions".into(), count: None, speed: None, radius: None, enabled: Some(enabled), seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetWallDuplication { enabled } => Self { tag: "ArenaSetWallDuplication".into(), count: None, speed: None, radius: None, enabled: Some(enabled), seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetSeed { seed } => Self { tag: "ArenaSetSeed".into(), count: None, speed: None, radius: None, enabled: None, seed: Some(seed), width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaSetArenaSize { width, height } => Self { tag: "ArenaSetArenaSize".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: Some(width), height: Some(height), dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaTick { dt_ms, frame_ms } => Self { tag: "ArenaTick".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: Some(dt_ms), frame_ms: Some(frame_ms), process_bytes: None },
+            app::ArenaAction::ArenaReportMemory { process_bytes } => Self { tag: "ArenaReportMemory".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: Some(process_bytes) },
+            app::ArenaAction::ArenaBackground => Self { tag: "ArenaBackground".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::ArenaAction::ArenaForeground => Self { tag: "ArenaForeground".into(), count: None, speed: None, radius: None, enabled: None, seed: None, width: None, height: None, dt_ms: None, frame_ms: None, process_bytes: None },
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+#[wasm_bindgen]
+pub struct ArenaEffect {
+    tag: String,
+    json: Option<String>,
+    packed: Option<String>,
+}
+
+#[wasm_bindgen]
+impl ArenaEffect {
+    #[wasm_bindgen(getter)]
+    pub fn tag(&self) -> String {
+        self.tag.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn json(&self) -> Option<String> {
+        self.json.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn packed(&self) -> Option<String> {
+        self.packed.clone()
+    }
+
+}
+
+impl ArenaEffect {
+    fn into_logic(self) -> app::ArenaEffect {
+        match self.tag.as_str() {
+            "PersistConfig" => app::ArenaEffect::PersistConfig { json: self.json.clone().expect("json") },
+            "PresentFrame" => app::ArenaEffect::PresentFrame { packed: self.packed.clone().expect("packed") },
+            other => panic!("unknown ArenaEffect variant {other}"),
+        }
+    }
+
+    fn from_logic(value: app::ArenaEffect) -> Self {
+        match value {
+            app::ArenaEffect::PersistConfig { json } => Self { tag: "PersistConfig".into(), json: Some(json), packed: None },
+            app::ArenaEffect::PresentFrame { packed } => Self { tag: "PresentFrame".into(), json: None, packed: Some(packed) },
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+#[wasm_bindgen]
+pub struct BenchmarkAction {
+    tag: String,
+    id: Option<String>,
+    count: Option<i32>,
+    speed: Option<f64>,
+    radius: Option<f64>,
+    seconds: Option<f64>,
+    seed: Option<i64>,
+    enabled: Option<bool>,
+    platform: Option<String>,
+    device: Option<String>,
+    os: Option<String>,
+    backend: Option<String>,
+    app_version: Option<String>,
+    dt_ms: Option<f64>,
+    frame_ms: Option<f64>,
+    process_bytes: Option<i64>,
+}
+
+#[wasm_bindgen]
+impl BenchmarkAction {
+    #[wasm_bindgen(getter)]
+    pub fn tag(&self) -> String {
+        self.tag.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn id(&self) -> Option<String> {
+        self.id.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn count(&self) -> Option<i32> {
+        self.count.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn speed(&self) -> Option<f64> {
+        self.speed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn radius(&self) -> Option<f64> {
+        self.radius.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn seconds(&self) -> Option<f64> {
+        self.seconds.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn seed(&self) -> Option<i64> {
+        self.seed.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn enabled(&self) -> Option<bool> {
+        self.enabled.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn platform(&self) -> Option<String> {
+        self.platform.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn device(&self) -> Option<String> {
+        self.device.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn os(&self) -> Option<String> {
+        self.os.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn backend(&self) -> Option<String> {
+        self.backend.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn app_version(&self) -> Option<String> {
+        self.app_version.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn dt_ms(&self) -> Option<f64> {
+        self.dt_ms.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn frame_ms(&self) -> Option<f64> {
+        self.frame_ms.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn process_bytes(&self) -> Option<i64> {
+        self.process_bytes.clone()
+    }
+
+}
+
+impl BenchmarkAction {
+    fn into_logic(self) -> app::BenchmarkAction {
+        match self.tag.as_str() {
+            "BenchmarksSelectPreset" => app::BenchmarkAction::BenchmarksSelectPreset { id: self.id.clone().expect("id") },
+            "BenchmarksSetInitialBalls" => app::BenchmarkAction::BenchmarksSetInitialBalls { count: self.count.clone().expect("count") },
+            "BenchmarksSetMaxBalls" => app::BenchmarkAction::BenchmarksSetMaxBalls { count: self.count.clone().expect("count") },
+            "BenchmarksSetBallSpeed" => app::BenchmarkAction::BenchmarksSetBallSpeed { speed: self.speed.clone().expect("speed") },
+            "BenchmarksSetBallRadius" => app::BenchmarkAction::BenchmarksSetBallRadius { radius: self.radius.clone().expect("radius") },
+            "BenchmarksSetDuplication" => app::BenchmarkAction::BenchmarksSetDuplication { count: self.count.clone().expect("count") },
+            "BenchmarksSetDuration" => app::BenchmarkAction::BenchmarksSetDuration { seconds: self.seconds.clone().expect("seconds") },
+            "BenchmarksSetSeed" => app::BenchmarkAction::BenchmarksSetSeed { seed: self.seed.clone().expect("seed") },
+            "BenchmarksSetBallCollisions" => app::BenchmarkAction::BenchmarksSetBallCollisions { enabled: self.enabled.clone().expect("enabled") },
+            "BenchmarksSetTrails" => app::BenchmarkAction::BenchmarksSetTrails { enabled: self.enabled.clone().expect("enabled") },
+            "BenchmarksSetGlow" => app::BenchmarkAction::BenchmarksSetGlow { enabled: self.enabled.clone().expect("enabled") },
+            "BenchmarksSetWallDuplication" => app::BenchmarkAction::BenchmarksSetWallDuplication { enabled: self.enabled.clone().expect("enabled") },
+            "BenchmarksSetHost" => app::BenchmarkAction::BenchmarksSetHost { platform: self.platform.clone().expect("platform"), device: self.device.clone().expect("device"), os: self.os.clone().expect("os"), backend: self.backend.clone().expect("backend"), app_version: self.app_version.clone().expect("app_version") },
+            "BenchmarksStart" => app::BenchmarkAction::BenchmarksStart,
+            "BenchmarksStop" => app::BenchmarkAction::BenchmarksStop,
+            "BenchmarksTick" => app::BenchmarkAction::BenchmarksTick { dt_ms: self.dt_ms.clone().expect("dt_ms"), frame_ms: self.frame_ms.clone().expect("frame_ms") },
+            "BenchmarksSelectLeft" => app::BenchmarkAction::BenchmarksSelectLeft { id: self.id.clone().expect("id") },
+            "BenchmarksSelectRight" => app::BenchmarkAction::BenchmarksSelectRight { id: self.id.clone().expect("id") },
+            "BenchmarksCompare" => app::BenchmarkAction::BenchmarksCompare,
+            "BenchmarksClearHistory" => app::BenchmarkAction::BenchmarksClearHistory,
+            "BenchmarksReportMemory" => app::BenchmarkAction::BenchmarksReportMemory { process_bytes: self.process_bytes.clone().expect("process_bytes") },
+            "BenchmarksBackground" => app::BenchmarkAction::BenchmarksBackground,
+            other => panic!("unknown BenchmarkAction variant {other}"),
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkAction) -> Self {
+        match value {
+            app::BenchmarkAction::BenchmarksSelectPreset { id } => Self { tag: "BenchmarksSelectPreset".into(), id: Some(id), count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetInitialBalls { count } => Self { tag: "BenchmarksSetInitialBalls".into(), id: None, count: Some(count), speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetMaxBalls { count } => Self { tag: "BenchmarksSetMaxBalls".into(), id: None, count: Some(count), speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetBallSpeed { speed } => Self { tag: "BenchmarksSetBallSpeed".into(), id: None, count: None, speed: Some(speed), radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetBallRadius { radius } => Self { tag: "BenchmarksSetBallRadius".into(), id: None, count: None, speed: None, radius: Some(radius), seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetDuplication { count } => Self { tag: "BenchmarksSetDuplication".into(), id: None, count: Some(count), speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetDuration { seconds } => Self { tag: "BenchmarksSetDuration".into(), id: None, count: None, speed: None, radius: None, seconds: Some(seconds), seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetSeed { seed } => Self { tag: "BenchmarksSetSeed".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: Some(seed), enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetBallCollisions { enabled } => Self { tag: "BenchmarksSetBallCollisions".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: Some(enabled), platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetTrails { enabled } => Self { tag: "BenchmarksSetTrails".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: Some(enabled), platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetGlow { enabled } => Self { tag: "BenchmarksSetGlow".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: Some(enabled), platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetWallDuplication { enabled } => Self { tag: "BenchmarksSetWallDuplication".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: Some(enabled), platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSetHost { platform, device, os, backend, app_version } => Self { tag: "BenchmarksSetHost".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: Some(platform), device: Some(device), os: Some(os), backend: Some(backend), app_version: Some(app_version), dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksStart => Self { tag: "BenchmarksStart".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksStop => Self { tag: "BenchmarksStop".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksTick { dt_ms, frame_ms } => Self { tag: "BenchmarksTick".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: Some(dt_ms), frame_ms: Some(frame_ms), process_bytes: None },
+            app::BenchmarkAction::BenchmarksSelectLeft { id } => Self { tag: "BenchmarksSelectLeft".into(), id: Some(id), count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksSelectRight { id } => Self { tag: "BenchmarksSelectRight".into(), id: Some(id), count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksCompare => Self { tag: "BenchmarksCompare".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksClearHistory => Self { tag: "BenchmarksClearHistory".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+            app::BenchmarkAction::BenchmarksReportMemory { process_bytes } => Self { tag: "BenchmarksReportMemory".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: Some(process_bytes) },
+            app::BenchmarkAction::BenchmarksBackground => Self { tag: "BenchmarksBackground".into(), id: None, count: None, speed: None, radius: None, seconds: None, seed: None, enabled: None, platform: None, device: None, os: None, backend: None, app_version: None, dt_ms: None, frame_ms: None, process_bytes: None },
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+#[wasm_bindgen]
+pub struct BenchmarkEffect {
+    tag: String,
+    json: Option<String>,
+    packed: Option<String>,
+}
+
+#[wasm_bindgen]
+impl BenchmarkEffect {
+    #[wasm_bindgen(getter)]
+    pub fn tag(&self) -> String {
+        self.tag.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn json(&self) -> Option<String> {
+        self.json.clone()
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn packed(&self) -> Option<String> {
+        self.packed.clone()
+    }
+
+}
+
+impl BenchmarkEffect {
+    fn into_logic(self) -> app::BenchmarkEffect {
+        match self.tag.as_str() {
+            "PersistHistory" => app::BenchmarkEffect::PersistHistory { json: self.json.clone().expect("json") },
+            "PresentFrame" => app::BenchmarkEffect::PresentFrame { packed: self.packed.clone().expect("packed") },
+            other => panic!("unknown BenchmarkEffect variant {other}"),
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkEffect) -> Self {
+        match value {
+            app::BenchmarkEffect::PersistHistory { json } => Self { tag: "PersistHistory".into(), json: Some(json), packed: None },
+            app::BenchmarkEffect::PresentFrame { packed } => Self { tag: "PresentFrame".into(), json: None, packed: Some(packed) },
+        }
+    }
+}
+
+#[wasm_bindgen]
+pub struct ArenaStore {
+    inner: app::ArenaStore,
+}
+
+#[wasm_bindgen]
+impl ArenaStore {
+    #[wasm_bindgen(constructor)]
+    pub fn new(stored_config: Option<String>) -> ArenaStore {
+        Self { inner: app::ArenaStore::new(stored_config.map(|value| value)) }
+    }
+
+    #[wasm_bindgen(js_name = state)]
+    pub fn state(&self) -> ArenaState {
+        ArenaState::from_logic(self.inner.state())
+    }
+
+    #[wasm_bindgen(js_name = dispatch)]
+    pub fn dispatch(&mut self, action: ArenaAction) -> Vec<ArenaEffect> {
+        self.inner.dispatch(ArenaAction::into_logic(action)).into_iter().map(|value| ArenaEffect::from_logic(value)).collect()
+    }
+
+}
+
+#[wasm_bindgen]
+pub struct BenchmarksStore {
+    inner: app::BenchmarksStore,
+}
+
+#[wasm_bindgen]
+impl BenchmarksStore {
+    #[wasm_bindgen(constructor)]
+    pub fn new(stored_history: Option<String>) -> BenchmarksStore {
+        Self { inner: app::BenchmarksStore::new(stored_history.map(|value| value)) }
+    }
+
+    #[wasm_bindgen(js_name = state)]
+    pub fn state(&self) -> BenchmarkState {
+        BenchmarkState::from_logic(self.inner.state())
+    }
+
+    #[wasm_bindgen(js_name = dispatch)]
+    pub fn dispatch(&mut self, action: BenchmarkAction) -> Vec<BenchmarkEffect> {
+        self.inner.dispatch(BenchmarkAction::into_logic(action)).into_iter().map(|value| BenchmarkEffect::from_logic(value)).collect()
+    }
+
+}
+
 #[wasm_bindgen]
 pub struct SettingsStore {
     inner: app::SettingsStore,
@@ -657,5 +1810,240 @@ pub fn settings_load(stored: Option<String>) -> SettingsState {
 #[wasm_bindgen(js_name = settingsReduce)]
 pub fn settings_reduce(state: SettingsState, action: SettingsAction) -> SettingsStep {
     SettingsStep::from_logic(app::settings_reduce(SettingsState::into_logic(state), SettingsAction::into_logic(action)))
+}
+
+#[wasm_bindgen(js_name = arenaBackground)]
+pub fn arena_background() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_background())
+}
+
+#[wasm_bindgen(js_name = arenaForeground)]
+pub fn arena_foreground() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_foreground())
+}
+
+#[wasm_bindgen(js_name = arenaLoad)]
+pub fn arena_load(stored_config: Option<String>) -> ArenaState {
+    ArenaState::from_logic(app::arena_load(stored_config.map(|value| value)))
+}
+
+#[wasm_bindgen(js_name = arenaPause)]
+pub fn arena_pause() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_pause())
+}
+
+#[wasm_bindgen(js_name = arenaReduce)]
+pub fn arena_reduce(state: ArenaState, action: ArenaAction) -> ArenaStep {
+    ArenaStep::from_logic(app::arena_reduce(ArenaState::into_logic(state), ArenaAction::into_logic(action)))
+}
+
+#[wasm_bindgen(js_name = arenaReportMemory)]
+pub fn arena_report_memory(process_bytes: i64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_report_memory(process_bytes))
+}
+
+#[wasm_bindgen(js_name = arenaReset)]
+pub fn arena_reset() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_reset())
+}
+
+#[wasm_bindgen(js_name = arenaResume)]
+pub fn arena_resume() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_resume())
+}
+
+#[wasm_bindgen(js_name = arenaSetArenaSize)]
+pub fn arena_set_arena_size(width: f64, height: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_arena_size(width, height))
+}
+
+#[wasm_bindgen(js_name = arenaSetBallCollisions)]
+pub fn arena_set_ball_collisions(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_ball_collisions(enabled))
+}
+
+#[wasm_bindgen(js_name = arenaSetBallRadius)]
+pub fn arena_set_ball_radius(radius: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_ball_radius(radius))
+}
+
+#[wasm_bindgen(js_name = arenaSetBallSpeed)]
+pub fn arena_set_ball_speed(speed: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_ball_speed(speed))
+}
+
+#[wasm_bindgen(js_name = arenaSetDuplication)]
+pub fn arena_set_duplication(count: i32) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_duplication(count))
+}
+
+#[wasm_bindgen(js_name = arenaSetGlow)]
+pub fn arena_set_glow(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_glow(enabled))
+}
+
+#[wasm_bindgen(js_name = arenaSetInitialBalls)]
+pub fn arena_set_initial_balls(count: i32) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_initial_balls(count))
+}
+
+#[wasm_bindgen(js_name = arenaSetMaxBalls)]
+pub fn arena_set_max_balls(count: i32) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_max_balls(count))
+}
+
+#[wasm_bindgen(js_name = arenaSetSeed)]
+pub fn arena_set_seed(seed: i64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_seed(seed))
+}
+
+#[wasm_bindgen(js_name = arenaSetTrails)]
+pub fn arena_set_trails(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_trails(enabled))
+}
+
+#[wasm_bindgen(js_name = arenaSetWallDuplication)]
+pub fn arena_set_wall_duplication(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_wall_duplication(enabled))
+}
+
+#[wasm_bindgen(js_name = arenaStart)]
+pub fn arena_start() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_start())
+}
+
+#[wasm_bindgen(js_name = arenaTick)]
+pub fn arena_tick(dt_ms: f64, frame_ms: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_tick(dt_ms, frame_ms))
+}
+
+#[wasm_bindgen(js_name = benchmarksBackground)]
+pub fn benchmarks_background() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_background())
+}
+
+#[wasm_bindgen(js_name = benchmarksClearHistory)]
+pub fn benchmarks_clear_history() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_clear_history())
+}
+
+#[wasm_bindgen(js_name = benchmarksCompare)]
+pub fn benchmarks_compare() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_compare())
+}
+
+#[wasm_bindgen(js_name = benchmarksLoad)]
+pub fn benchmarks_load(stored_history: Option<String>) -> BenchmarkState {
+    BenchmarkState::from_logic(app::benchmarks_load(stored_history.map(|value| value)))
+}
+
+#[wasm_bindgen(js_name = benchmarksReduce)]
+pub fn benchmarks_reduce(state: BenchmarkState, action: BenchmarkAction) -> BenchmarkStep {
+    BenchmarkStep::from_logic(app::benchmarks_reduce(BenchmarkState::into_logic(state), BenchmarkAction::into_logic(action)))
+}
+
+#[wasm_bindgen(js_name = benchmarksReportMemory)]
+pub fn benchmarks_report_memory(process_bytes: i64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_report_memory(process_bytes))
+}
+
+#[wasm_bindgen(js_name = benchmarksSelectLeft)]
+pub fn benchmarks_select_left(id: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_select_left(id))
+}
+
+#[wasm_bindgen(js_name = benchmarksSelectPreset)]
+pub fn benchmarks_select_preset(id: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_select_preset(id))
+}
+
+#[wasm_bindgen(js_name = benchmarksSelectRight)]
+pub fn benchmarks_select_right(id: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_select_right(id))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetBallCollisions)]
+pub fn benchmarks_set_ball_collisions(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_ball_collisions(enabled))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetBallRadius)]
+pub fn benchmarks_set_ball_radius(radius: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_ball_radius(radius))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetBallSpeed)]
+pub fn benchmarks_set_ball_speed(speed: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_ball_speed(speed))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetDuplication)]
+pub fn benchmarks_set_duplication(count: i32) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_duplication(count))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetDuration)]
+pub fn benchmarks_set_duration(seconds: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_duration(seconds))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetGlow)]
+pub fn benchmarks_set_glow(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_glow(enabled))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetHost)]
+pub fn benchmarks_set_host(platform: String, device: String, os: String, backend: String, app_version: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_host(platform, device, os, backend, app_version))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetInitialBalls)]
+pub fn benchmarks_set_initial_balls(count: i32) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_initial_balls(count))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetMaxBalls)]
+pub fn benchmarks_set_max_balls(count: i32) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_max_balls(count))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetSeed)]
+pub fn benchmarks_set_seed(seed: i64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_seed(seed))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetTrails)]
+pub fn benchmarks_set_trails(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_trails(enabled))
+}
+
+#[wasm_bindgen(js_name = benchmarksSetWallDuplication)]
+pub fn benchmarks_set_wall_duplication(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_wall_duplication(enabled))
+}
+
+#[wasm_bindgen(js_name = benchmarksStart)]
+pub fn benchmarks_start() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_start())
+}
+
+#[wasm_bindgen(js_name = benchmarksStop)]
+pub fn benchmarks_stop() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_stop())
+}
+
+#[wasm_bindgen(js_name = benchmarksTick)]
+pub fn benchmarks_tick(dt_ms: f64, frame_ms: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_tick(dt_ms, frame_ms))
+}
+
+#[wasm_bindgen(js_name = engineVersion)]
+pub fn engine_version() -> String {
+    app::engine_version()
+}
+
+#[wasm_bindgen(js_name = historyViews)]
+pub fn history_views(history: String) -> Vec<BenchmarkRecordView> {
+    app::history_views(&(history)).into_iter().map(|value| BenchmarkRecordView::from_logic(value)).collect()
 }
 

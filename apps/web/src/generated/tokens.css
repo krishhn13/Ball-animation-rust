@@ -38,17 +38,33 @@
  * Dark values apply when <html> has the "dark" class (see AppearanceEffect).
  */
 @theme {
-  --color-background: #ffffff;
-  --color-on-background: #0f172a;
-  --color-surface: #f4f5f8;
-  --color-on-surface: #0f172a;
-  --color-surface-variant: #e9ebf1;
-  --color-on-surface-variant: #566074;
-  --color-primary: #4f46e5;
+  --color-background: #f4f7fb;
+  --color-on-background: #0b1220;
+  --color-surface: #ffffff;
+  --color-on-surface: #0b1220;
+  --color-surface-variant: #e6edf7;
+  --color-on-surface-variant: #4a5870;
+  --color-primary: #0e7490;
   --color-on-primary: #ffffff;
-  --color-outline: #d8dce5;
+  --color-accent: #be185d;
+  --color-on-accent: #ffffff;
+  --color-arena: #0f172a;
+  --color-on-arena: #e2e8f0;
+  --color-success: #047857;
+  --color-on-success: #ffffff;
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-outline: #c9d4e5;
   --color-error: #dc2626;
   --color-on-error: #ffffff;
+  --color-ball0: #0891b2;
+  --color-ball1: #db2777;
+  --color-ball2: #7c3aed;
+  --color-ball3: #059669;
+  --color-ball4: #d97706;
+  --color-ball5: #2563eb;
+  --color-ball6: #e11d48;
+  --color-ball7: #0f766e;
 
   /* shadcn/ui names, mapped onto the tokens above */
   --color-foreground: var(--color-on-background);
@@ -61,7 +77,6 @@
   --color-secondary-foreground: var(--color-on-surface);
   --color-muted: var(--color-surface-variant);
   --color-muted-foreground: var(--color-on-surface-variant);
-  --color-accent: var(--color-surface-variant);
   --color-accent-foreground: var(--color-on-surface);
   --color-destructive: var(--color-error);
   --color-destructive-foreground: var(--color-on-error);
@@ -146,15 +161,31 @@
 
 .dark {
   color-scheme: dark;
-  --color-background: #0b0d12;
-  --color-on-background: #e6e8ee;
-  --color-surface: #161a23;
-  --color-on-surface: #e6e8ee;
-  --color-surface-variant: #222735;
-  --color-on-surface-variant: #a3abbd;
-  --color-primary: #a5b4fc;
-  --color-on-primary: #1e1b4b;
-  --color-outline: #2d3343;
+  --color-background: #070b14;
+  --color-on-background: #e8eef8;
+  --color-surface: #10182a;
+  --color-on-surface: #e8eef8;
+  --color-surface-variant: #1a2438;
+  --color-on-surface-variant: #9aabc4;
+  --color-primary: #22d3ee;
+  --color-on-primary: #083344;
+  --color-accent: #f472b6;
+  --color-on-accent: #500724;
+  --color-arena: #050814;
+  --color-on-arena: #cbd5e1;
+  --color-success: #34d399;
+  --color-on-success: #022c22;
+  --color-warning: #fbbf24;
+  --color-on-warning: #451a03;
+  --color-outline: #2a3650;
   --color-error: #f87171;
   --color-on-error: #450a0a;
+  --color-ball0: #22d3ee;
+  --color-ball1: #f472b6;
+  --color-ball2: #a78bfa;
+  --color-ball3: #34d399;
+  --color-ball4: #fbbf24;
+  --color-ball5: #60a5fa;
+  --color-ball6: #fb7185;
+  --color-ball7: #2dd4bf;
 }

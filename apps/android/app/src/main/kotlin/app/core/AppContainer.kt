@@ -3,6 +3,12 @@ package app.core
 import android.content.Context
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.datastore.preferences.preferencesDataStore
+import app.features.arena.ArenaRepository
+import app.features.arena.DataStoreArenaRepository
+import app.features.arena.InMemoryArenaRepository
+import app.features.benchmarks.BenchmarksRepository
+import app.features.benchmarks.DataStoreBenchmarksRepository
+import app.features.benchmarks.InMemoryBenchmarksRepository
 import app.features.notifications.DataStoreNotificationsRepository
 import app.features.notifications.InMemoryNotificationsRepository
 import app.features.notifications.NotificationsRepository
@@ -13,16 +19,14 @@ import app.features.settings.SettingsRepository
 
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 internal val Context.notificationsDataStore by preferencesDataStore(name = "notifications")
+private val Context.arenaDataStore by preferencesDataStore(name = "arena")
+private val Context.benchmarksDataStore by preferencesDataStore(name = "benchmarks")
 
-/**
- * The app's dependencies, created once at launch. Composables read it from [LocalAppContainer].
- * Swap an implementation here (for example, a backend-backed repository) without touching screens.
- * Notifications start local. To use a server, keep this local repository for the device preference
- * and pass a RemoteNotificationsRepository around your gateway.
- */
 class AppContainer(
     val settingsRepository: SettingsRepository,
     val notificationsRepository: NotificationsRepository,
+    val arenaRepository: ArenaRepository,
+    val benchmarksRepository: BenchmarksRepository,
 ) {
     companion object {
         fun live(context: Context): AppContainer {
@@ -33,15 +37,18 @@ class AppContainer(
             return AppContainer(
                 settingsRepository = DataStoreSettingsRepository(context.applicationContext.settingsDataStore),
                 notificationsRepository = notifications,
+                arenaRepository = DataStoreArenaRepository(context.applicationContext.arenaDataStore),
+                benchmarksRepository = DataStoreBenchmarksRepository(context.applicationContext.benchmarksDataStore),
             )
         }
 
-        /** In-memory dependencies, for previews and tests. */
         fun preview(): AppContainer {
             LogicSdk.configurePreview()
             return AppContainer(
                 settingsRepository = InMemorySettingsRepository(),
                 notificationsRepository = InMemoryNotificationsRepository(),
+                arenaRepository = InMemoryArenaRepository(),
+                benchmarksRepository = InMemoryBenchmarksRepository(),
             )
         }
     }

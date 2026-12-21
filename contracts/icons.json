@@ -4,5 +4,9 @@
   "home": "house",
   "settings": "settings",
   "menu": "menu",
-  "close": "x"
+  "close": "x",
+  "benchmarks": "gauge",
+  "play": "play",
+  "pause": "pause",
+  "reset": "rotate-ccw"
 }

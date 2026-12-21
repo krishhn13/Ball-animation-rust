@@ -7,3 +7,6 @@
 html {
   font-family: var(--font-sans);
 }
+
+/* ArenaRenderer reads --color-ball0 through --color-ball7; emit the unused utilities so the tokens stay on :root. */
+@source inline("bg-ball0 bg-ball1 bg-ball2 bg-ball3 bg-ball4 bg-ball5 bg-ball6 bg-ball7");

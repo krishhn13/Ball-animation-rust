@@ -8,14 +8,87 @@ type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }
 
 const messages: Record<Locale, Record<string, string | Plural>> = {
   "en": {
+    "arena.activeBalls": "Active balls",
+    "arena.avgFrame": "Average frame time",
+    "arena.ballCollisions": "Ball collisions",
+    "arena.ballRadius": "Ball radius",
+    "arena.ballSpeed": "Ball speed",
+    "arena.ballsGraph": "Active balls over time",
+    "arena.controls": "Controls",
+    "arena.dashboard": "Performance",
+    "arena.decrease": "Decrease",
+    "arena.duplication": "Duplication multiplier",
+    "arena.errorConfig": "That value is outside the allowed range.",
+    "arena.fps": "FPS",
+    "arena.fpsGraph": "FPS over time",
+    "arena.frameGraph": "Frame time over time",
+    "arena.glow": "Ball glow",
+    "arena.graphs": "Live graphs",
+    "arena.increase": "Increase",
+    "arena.initialBalls": "Initial balls",
+    "arena.maxBalls": "Maximum balls",
+    "arena.maxFps": "Maximum FPS",
+    "arena.memory": "Memory usage",
+    "arena.memoryEstimate": "Estimated",
+    "arena.memoryUnavailable": "Unavailable",
+    "arena.minFps": "Minimum FPS",
+    "arena.openBenchmarks": "Benchmarks",
+    "arena.openSettings": "Settings",
+    "arena.p95Frame": "p95 frame time",
+    "arena.pause": "Pause",
+    "arena.playfield": "Ball arena playfield",
+    "arena.reset": "Reset",
+    "arena.resume": "Resume",
+    "arena.runtime": "Runtime",
+    "arena.seed": "Random seed",
+    "arena.start": "Start",
+    "arena.statusIdle": "Idle",
+    "arena.statusPaused": "Paused",
+    "arena.statusRunning": "Running",
+    "arena.totalCreated": "Total created",
+    "arena.trails": "Ball trails",
+    "arena.wallCollisions": "Wall collisions",
+    "arena.wallDuplication": "Wall duplication",
+    "benchmarks.avgSim": "Average simulation time",
+    "benchmarks.backend": "Rendering backend",
+    "benchmarks.clear": "Clear history",
+    "benchmarks.clearCancel": "Keep history",
+    "benchmarks.clearConfirm": "Clear all benchmark history?",
+    "benchmarks.compare": "Compare selected runs",
+    "benchmarks.custom": "Custom scenario",
+    "benchmarks.device": "Device",
+    "benchmarks.duration": "Duration (seconds)",
+    "benchmarks.empty": "No benchmark runs yet.",
+    "benchmarks.engine": "Engine version",
+    "benchmarks.errorHistory": "Benchmark history could not be read.",
+    "benchmarks.extreme": "Extreme",
+    "benchmarks.finalBalls": "Final balls",
+    "benchmarks.heavy": "Heavy",
+    "benchmarks.history": "History",
+    "benchmarks.improvement": "Improvement",
+    "benchmarks.light": "Light",
+    "benchmarks.medium": "Medium",
+    "benchmarks.notComparable": "These runs are not comparable because their configuration, seed, duration, or timestep differs.",
+    "benchmarks.os": "Operating system",
+    "benchmarks.p99Frame": "p99 frame time",
+    "benchmarks.peakBalls": "Peak balls",
+    "benchmarks.platform": "Platform",
+    "benchmarks.presets": "Presets",
+    "benchmarks.progress": "Progress",
+    "benchmarks.regression": "Regression",
+    "benchmarks.report": "Latest report",
+    "benchmarks.run": "Run",
+    "benchmarks.stop": "Stop",
+    "benchmarks.stress": "Stress",
+    "benchmarks.title": "Benchmarks",
     "common.back": "Back",
+    "common.cancel": "Cancel",
+    "common.ok": "OK",
     "devError.dismiss": "Dismiss",
     "devError.inLocation": "in {at}",
-    "home.openSettings": "Settings",
-    "home.welcomeBody": "This app is built natively for iOS, Android and the web from one shared spec. Describe what you want to build to your coding agent, and it will build it for all three.",
-    "home.welcomeTitle": "You're all set",
+    "nav.benchmarks": "Benchmarks",
     "nav.closeMenu": "Close menu",
-    "nav.home": "Home",
+    "nav.home": "Arena",
     "nav.openMenu": "Open menu",
     "settings.about.title": "About",
     "settings.about.version": "Version {version} ({build:int})",
@@ -50,9 +123,309 @@ function fill(template: string, args: Record<string, string | number>): string {
 
 /** User-facing copy. Keys and placeholders match the iOS and Android apps. */
 export const strings = {
+  /** Active balls */
+  get arenaActiveBalls() {
+    return text("arena.activeBalls")
+  },
+  /** Average frame time */
+  get arenaAvgFrame() {
+    return text("arena.avgFrame")
+  },
+  /** Ball collisions */
+  get arenaBallCollisions() {
+    return text("arena.ballCollisions")
+  },
+  /** Ball radius */
+  get arenaBallRadius() {
+    return text("arena.ballRadius")
+  },
+  /** Ball speed */
+  get arenaBallSpeed() {
+    return text("arena.ballSpeed")
+  },
+  /** Active balls over time */
+  get arenaBallsGraph() {
+    return text("arena.ballsGraph")
+  },
+  /** Controls */
+  get arenaControls() {
+    return text("arena.controls")
+  },
+  /** Performance */
+  get arenaDashboard() {
+    return text("arena.dashboard")
+  },
+  /** Decrease */
+  get arenaDecrease() {
+    return text("arena.decrease")
+  },
+  /** Duplication multiplier */
+  get arenaDuplication() {
+    return text("arena.duplication")
+  },
+  /** That value is outside the allowed range. */
+  get arenaErrorConfig() {
+    return text("arena.errorConfig")
+  },
+  /** FPS */
+  get arenaFps() {
+    return text("arena.fps")
+  },
+  /** FPS over time */
+  get arenaFpsGraph() {
+    return text("arena.fpsGraph")
+  },
+  /** Frame time over time */
+  get arenaFrameGraph() {
+    return text("arena.frameGraph")
+  },
+  /** Ball glow */
+  get arenaGlow() {
+    return text("arena.glow")
+  },
+  /** Live graphs */
+  get arenaGraphs() {
+    return text("arena.graphs")
+  },
+  /** Increase */
+  get arenaIncrease() {
+    return text("arena.increase")
+  },
+  /** Initial balls */
+  get arenaInitialBalls() {
+    return text("arena.initialBalls")
+  },
+  /** Maximum balls */
+  get arenaMaxBalls() {
+    return text("arena.maxBalls")
+  },
+  /** Maximum FPS */
+  get arenaMaxFps() {
+    return text("arena.maxFps")
+  },
+  /** Memory usage */
+  get arenaMemory() {
+    return text("arena.memory")
+  },
+  /** Estimated */
+  get arenaMemoryEstimate() {
+    return text("arena.memoryEstimate")
+  },
+  /** Unavailable */
+  get arenaMemoryUnavailable() {
+    return text("arena.memoryUnavailable")
+  },
+  /** Minimum FPS */
+  get arenaMinFps() {
+    return text("arena.minFps")
+  },
+  /** Benchmarks */
+  get arenaOpenBenchmarks() {
+    return text("arena.openBenchmarks")
+  },
+  /** Settings */
+  get arenaOpenSettings() {
+    return text("arena.openSettings")
+  },
+  /** p95 frame time */
+  get arenaP95Frame() {
+    return text("arena.p95Frame")
+  },
+  /** Pause */
+  get arenaPause() {
+    return text("arena.pause")
+  },
+  /** Ball arena playfield */
+  get arenaPlayfield() {
+    return text("arena.playfield")
+  },
+  /** Reset */
+  get arenaReset() {
+    return text("arena.reset")
+  },
+  /** Resume */
+  get arenaResume() {
+    return text("arena.resume")
+  },
+  /** Runtime */
+  get arenaRuntime() {
+    return text("arena.runtime")
+  },
+  /** Random seed */
+  get arenaSeed() {
+    return text("arena.seed")
+  },
+  /** Start */
+  get arenaStart() {
+    return text("arena.start")
+  },
+  /** Idle */
+  get arenaStatusIdle() {
+    return text("arena.statusIdle")
+  },
+  /** Paused */
+  get arenaStatusPaused() {
+    return text("arena.statusPaused")
+  },
+  /** Running */
+  get arenaStatusRunning() {
+    return text("arena.statusRunning")
+  },
+  /** Total created */
+  get arenaTotalCreated() {
+    return text("arena.totalCreated")
+  },
+  /** Ball trails */
+  get arenaTrails() {
+    return text("arena.trails")
+  },
+  /** Wall collisions */
+  get arenaWallCollisions() {
+    return text("arena.wallCollisions")
+  },
+  /** Wall duplication */
+  get arenaWallDuplication() {
+    return text("arena.wallDuplication")
+  },
+  /** Average simulation time */
+  get benchmarksAvgSim() {
+    return text("benchmarks.avgSim")
+  },
+  /** Rendering backend */
+  get benchmarksBackend() {
+    return text("benchmarks.backend")
+  },
+  /** Clear history */
+  get benchmarksClear() {
+    return text("benchmarks.clear")
+  },
+  /** Keep history */
+  get benchmarksClearCancel() {
+    return text("benchmarks.clearCancel")
+  },
+  /** Clear all benchmark history? */
+  get benchmarksClearConfirm() {
+    return text("benchmarks.clearConfirm")
+  },
+  /** Compare selected runs */
+  get benchmarksCompare() {
+    return text("benchmarks.compare")
+  },
+  /** Custom scenario */
+  get benchmarksCustom() {
+    return text("benchmarks.custom")
+  },
+  /** Device */
+  get benchmarksDevice() {
+    return text("benchmarks.device")
+  },
+  /** Duration (seconds) */
+  get benchmarksDuration() {
+    return text("benchmarks.duration")
+  },
+  /** No benchmark runs yet. */
+  get benchmarksEmpty() {
+    return text("benchmarks.empty")
+  },
+  /** Engine version */
+  get benchmarksEngine() {
+    return text("benchmarks.engine")
+  },
+  /** Benchmark history could not be read. */
+  get benchmarksErrorHistory() {
+    return text("benchmarks.errorHistory")
+  },
+  /** Extreme */
+  get benchmarksExtreme() {
+    return text("benchmarks.extreme")
+  },
+  /** Final balls */
+  get benchmarksFinalBalls() {
+    return text("benchmarks.finalBalls")
+  },
+  /** Heavy */
+  get benchmarksHeavy() {
+    return text("benchmarks.heavy")
+  },
+  /** History */
+  get benchmarksHistory() {
+    return text("benchmarks.history")
+  },
+  /** Improvement */
+  get benchmarksImprovement() {
+    return text("benchmarks.improvement")
+  },
+  /** Light */
+  get benchmarksLight() {
+    return text("benchmarks.light")
+  },
+  /** Medium */
+  get benchmarksMedium() {
+    return text("benchmarks.medium")
+  },
+  /** These runs are not comparable because their configuration, seed, duration, or timestep differs. */
+  get benchmarksNotComparable() {
+    return text("benchmarks.notComparable")
+  },
+  /** Operating system */
+  get benchmarksOs() {
+    return text("benchmarks.os")
+  },
+  /** p99 frame time */
+  get benchmarksP99Frame() {
+    return text("benchmarks.p99Frame")
+  },
+  /** Peak balls */
+  get benchmarksPeakBalls() {
+    return text("benchmarks.peakBalls")
+  },
+  /** Platform */
+  get benchmarksPlatform() {
+    return text("benchmarks.platform")
+  },
+  /** Presets */
+  get benchmarksPresets() {
+    return text("benchmarks.presets")
+  },
+  /** Progress */
+  get benchmarksProgress() {
+    return text("benchmarks.progress")
+  },
+  /** Regression */
+  get benchmarksRegression() {
+    return text("benchmarks.regression")
+  },
+  /** Latest report */
+  get benchmarksReport() {
+    return text("benchmarks.report")
+  },
+  /** Run */
+  get benchmarksRun() {
+    return text("benchmarks.run")
+  },
+  /** Stop */
+  get benchmarksStop() {
+    return text("benchmarks.stop")
+  },
+  /** Stress */
+  get benchmarksStress() {
+    return text("benchmarks.stress")
+  },
+  /** Benchmarks */
+  get benchmarksTitle() {
+    return text("benchmarks.title")
+  },
   /** Back */
   get commonBack() {
     return text("common.back")
+  },
+  /** Cancel */
+  get commonCancel() {
+    return text("common.cancel")
+  },
+  /** OK */
+  get commonOk() {
+    return text("common.ok")
   },
   /** Dismiss */
   get devErrorDismiss() {
@@ -60,23 +433,15 @@ export const strings = {
   },
   /** in {at} */
   devErrorInLocation: (args: { at: string }) => text("devError.inLocation", args),
-  /** Settings */
-  get homeOpenSettings() {
-    return text("home.openSettings")
-  },
-  /** This app is built natively for iOS, Android and the web from one shared spec. Describe what you want to build to your coding agent, and it will build it for all three. */
-  get homeWelcomeBody() {
-    return text("home.welcomeBody")
-  },
-  /** You're all set */
-  get homeWelcomeTitle() {
-    return text("home.welcomeTitle")
+  /** Benchmarks */
+  get navBenchmarks() {
+    return text("nav.benchmarks")
   },
   /** Close menu */
   get navCloseMenu() {
     return text("nav.closeMenu")
   },
-  /** Home */
+  /** Arena */
   get navHome() {
     return text("nav.home")
   },

@@ -8,6 +8,8 @@ import { describe, expect, test } from 'vitest'
 import type { AppContainer } from '#/core/AppContainer'
 import { InMemoryNotificationsRepository } from '#/features/notifications/InMemoryNotificationsRepository'
 import { InMemorySettingsRepository } from './InMemorySettingsRepository'
+import { InMemoryArenaRepository } from '#/features/arena/ArenaRepository'
+import { InMemoryBenchmarksRepository } from '#/features/benchmarks/BenchmarksRepository'
 import { SettingsScreen } from './SettingsScreen'
 import { settingsStoredQuery } from '#/features/settings/settingsViewModel'
 
@@ -25,7 +27,7 @@ async function settingsRouter(stored: string | null, { loadStoredFirst = false }
   const router = createRouter({
     routeTree: rootRoute.addChildren([settingsRoute]),
     history: createMemoryHistory({ initialEntries: ['/settings'] }),
-    context: { queryClient, container: { settingsRepository, notificationsRepository: new InMemoryNotificationsRepository() } },
+    context: { queryClient, container: { settingsRepository, notificationsRepository: new InMemoryNotificationsRepository(), arenaRepository: new InMemoryArenaRepository(), benchmarksRepository: new InMemoryBenchmarksRepository() } },
   })
   await router.load()
   // In a browser the stored value can be ready before the page finishes hydrating.

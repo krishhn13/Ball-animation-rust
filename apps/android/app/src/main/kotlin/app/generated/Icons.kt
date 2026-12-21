@@ -10,12 +10,20 @@ import app.R
 object AppIcons {
     val back: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_back)
+    val benchmarks: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_benchmarks)
     val close: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_close)
     val home: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_home)
     val menu: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_menu)
+    val pause: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_pause)
+    val play: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_play)
+    val reset: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_reset)
     val settings: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.generated_icon_settings)
 }

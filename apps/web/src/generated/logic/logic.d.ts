@@ -8,6 +8,175 @@ export enum Appearance {
     Dark = 2,
 }
 
+export class ArenaAction {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    readonly count: number | undefined;
+    readonly dt_ms: number | undefined;
+    readonly enabled: boolean | undefined;
+    readonly frame_ms: number | undefined;
+    readonly height: number | undefined;
+    readonly process_bytes: bigint | undefined;
+    readonly radius: number | undefined;
+    readonly seed: bigint | undefined;
+    readonly speed: number | undefined;
+    readonly tag: string;
+    readonly width: number | undefined;
+}
+
+export class ArenaEffect {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    readonly json: string | undefined;
+    readonly packed: string | undefined;
+    readonly tag: string;
+}
+
+export class ArenaState {
+    free(): void;
+    [Symbol.dispose](): void;
+    constructor(status: string, initialBalls: number, ballSpeed: number, ballRadius: number, maxBalls: number, duplication: number, trails: boolean, glow: boolean, ballCollisions: boolean, wallDuplication: boolean, seed: bigint, arenaWidth: number, arenaHeight: number, activeBalls: number, totalCreated: number, wallCollisions: number, fps: number, avgFrameMs: number, p95FrameMs: number, minFps: number, maxFps: number, runtimeMs: number, memoryLabel: string, configError: boolean, fpsHistory: string, ballsHistory: string, frameHistory: string);
+    readonly activeBalls: number;
+    readonly arenaHeight: number;
+    readonly arenaWidth: number;
+    readonly avgFrameMs: number;
+    readonly ballCollisions: boolean;
+    readonly ballRadius: number;
+    readonly ballSpeed: number;
+    readonly ballsHistory: string;
+    readonly configError: boolean;
+    readonly duplication: number;
+    readonly fpsHistory: string;
+    readonly fps: number;
+    readonly frameHistory: string;
+    readonly glow: boolean;
+    readonly initialBalls: number;
+    readonly maxBalls: number;
+    readonly maxFps: number;
+    readonly memoryLabel: string;
+    readonly minFps: number;
+    readonly p95FrameMs: number;
+    readonly runtimeMs: number;
+    readonly seed: bigint;
+    readonly status: string;
+    readonly totalCreated: number;
+    readonly trails: boolean;
+    readonly wallCollisions: number;
+    readonly wallDuplication: boolean;
+}
+
+export class ArenaStep {
+    free(): void;
+    [Symbol.dispose](): void;
+    constructor(state: ArenaState, effects: ArenaEffect[]);
+    readonly effects: ArenaEffect[];
+    readonly state: ArenaState;
+}
+
+export class ArenaStore {
+    free(): void;
+    [Symbol.dispose](): void;
+    dispatch(action: ArenaAction): ArenaEffect[];
+    constructor(stored_config?: string | null);
+    state(): ArenaState;
+}
+
+export class BenchmarkAction {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    readonly app_version: string | undefined;
+    readonly backend: string | undefined;
+    readonly count: number | undefined;
+    readonly device: string | undefined;
+    readonly dt_ms: number | undefined;
+    readonly enabled: boolean | undefined;
+    readonly frame_ms: number | undefined;
+    readonly id: string | undefined;
+    readonly os: string | undefined;
+    readonly platform: string | undefined;
+    readonly process_bytes: bigint | undefined;
+    readonly radius: number | undefined;
+    readonly seconds: number | undefined;
+    readonly seed: bigint | undefined;
+    readonly speed: number | undefined;
+    readonly tag: string;
+}
+
+export class BenchmarkEffect {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    readonly json: string | undefined;
+    readonly packed: string | undefined;
+    readonly tag: string;
+}
+
+export class BenchmarkRecordView {
+    free(): void;
+    [Symbol.dispose](): void;
+    constructor(id: string, preset: string, initialBalls: number, peakBalls: number, avgFps: number, p95FrameMs: number, seed: bigint, durationS: number, platform: string);
+    readonly avgFps: number;
+    readonly durationS: number;
+    readonly id: string;
+    readonly initialBalls: number;
+    readonly p95FrameMs: number;
+    readonly peakBalls: number;
+    readonly platform: string;
+    readonly preset: string;
+    readonly seed: bigint;
+}
+
+export class BenchmarkState {
+    free(): void;
+    [Symbol.dispose](): void;
+    constructor(status: string, preset: string, initialBalls: number, maxBalls: number, ballSpeed: number, ballRadius: number, duplication: number, durationS: number, seed: bigint, ballCollisions: boolean, trails: boolean, glow: boolean, wallDuplication: boolean, progress: number, configError: boolean, historyError: boolean, reportJson: string, history: string, compareLeft: string, compareRight: string, comparable: boolean, fpsDelta: number, p95Delta: number, peakDelta: number, simDelta: number, memoryDelta: string);
+    readonly ballCollisions: boolean;
+    readonly ballRadius: number;
+    readonly ballSpeed: number;
+    readonly comparable: boolean;
+    readonly compareLeft: string;
+    readonly compareRight: string;
+    readonly configError: boolean;
+    readonly duplication: number;
+    readonly durationS: number;
+    readonly fpsDelta: number;
+    readonly glow: boolean;
+    readonly historyError: boolean;
+    readonly history: string;
+    readonly initialBalls: number;
+    readonly maxBalls: number;
+    readonly memoryDelta: string;
+    readonly p95Delta: number;
+    readonly peakDelta: number;
+    readonly preset: string;
+    readonly progress: number;
+    readonly reportJson: string;
+    readonly seed: bigint;
+    readonly simDelta: number;
+    readonly status: string;
+    readonly trails: boolean;
+    readonly wallDuplication: boolean;
+}
+
+export class BenchmarkStep {
+    free(): void;
+    [Symbol.dispose](): void;
+    constructor(state: BenchmarkState, effects: BenchmarkEffect[]);
+    readonly effects: BenchmarkEffect[];
+    readonly state: BenchmarkState;
+}
+
+export class BenchmarksStore {
+    free(): void;
+    [Symbol.dispose](): void;
+    dispatch(action: BenchmarkAction): BenchmarkEffect[];
+    constructor(stored_history?: string | null);
+    state(): BenchmarkState;
+}
+
 export class LogicSdkConfig {
     free(): void;
     [Symbol.dispose](): void;
@@ -73,7 +242,101 @@ export function appearanceIsDark(appearance: Appearance, system_is_dark: boolean
 
 export function appearanceOptions(): Appearance[];
 
+export function arenaBackground(): ArenaAction;
+
+export function arenaForeground(): ArenaAction;
+
+export function arenaLoad(stored_config?: string | null): ArenaState;
+
+export function arenaPause(): ArenaAction;
+
+export function arenaReduce(state: ArenaState, action: ArenaAction): ArenaStep;
+
+export function arenaReportMemory(process_bytes: bigint): ArenaAction;
+
+export function arenaReset(): ArenaAction;
+
+export function arenaResume(): ArenaAction;
+
+export function arenaSetArenaSize(width: number, height: number): ArenaAction;
+
+export function arenaSetBallCollisions(enabled: boolean): ArenaAction;
+
+export function arenaSetBallRadius(radius: number): ArenaAction;
+
+export function arenaSetBallSpeed(speed: number): ArenaAction;
+
+export function arenaSetDuplication(count: number): ArenaAction;
+
+export function arenaSetGlow(enabled: boolean): ArenaAction;
+
+export function arenaSetInitialBalls(count: number): ArenaAction;
+
+export function arenaSetMaxBalls(count: number): ArenaAction;
+
+export function arenaSetSeed(seed: bigint): ArenaAction;
+
+export function arenaSetTrails(enabled: boolean): ArenaAction;
+
+export function arenaSetWallDuplication(enabled: boolean): ArenaAction;
+
+export function arenaStart(): ArenaAction;
+
+export function arenaTick(dt_ms: number, frame_ms: number): ArenaAction;
+
+export function benchmarksBackground(): BenchmarkAction;
+
+export function benchmarksClearHistory(): BenchmarkAction;
+
+export function benchmarksCompare(): BenchmarkAction;
+
+export function benchmarksLoad(stored_history?: string | null): BenchmarkState;
+
+export function benchmarksReduce(state: BenchmarkState, action: BenchmarkAction): BenchmarkStep;
+
+export function benchmarksReportMemory(process_bytes: bigint): BenchmarkAction;
+
+export function benchmarksSelectLeft(id: string): BenchmarkAction;
+
+export function benchmarksSelectPreset(id: string): BenchmarkAction;
+
+export function benchmarksSelectRight(id: string): BenchmarkAction;
+
+export function benchmarksSetBallCollisions(enabled: boolean): BenchmarkAction;
+
+export function benchmarksSetBallRadius(radius: number): BenchmarkAction;
+
+export function benchmarksSetBallSpeed(speed: number): BenchmarkAction;
+
+export function benchmarksSetDuplication(count: number): BenchmarkAction;
+
+export function benchmarksSetDuration(seconds: number): BenchmarkAction;
+
+export function benchmarksSetGlow(enabled: boolean): BenchmarkAction;
+
+export function benchmarksSetHost(platform: string, device: string, os: string, backend: string, app_version: string): BenchmarkAction;
+
+export function benchmarksSetInitialBalls(count: number): BenchmarkAction;
+
+export function benchmarksSetMaxBalls(count: number): BenchmarkAction;
+
+export function benchmarksSetSeed(seed: bigint): BenchmarkAction;
+
+export function benchmarksSetTrails(enabled: boolean): BenchmarkAction;
+
+export function benchmarksSetWallDuplication(enabled: boolean): BenchmarkAction;
+
+export function benchmarksStart(): BenchmarkAction;
+
+export function benchmarksStop(): BenchmarkAction;
+
+export function benchmarksTick(dt_ms: number, frame_ms: number): BenchmarkAction;
+
 export function configureLogicSdk(config: LogicSdkConfig): void;
+
+export function engineVersion(): string;
+
+export function historyViews(history: string): BenchmarkRecordView[];
 
 export function realtimeHandle(event_json: string, now_ms: number): string;
 

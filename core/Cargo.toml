@@ -5,6 +5,7 @@ members = [
     "crates/platform",
     "crates/services",
     "crates/modules/settings",
+    "crates/modules/ball_arena",
     "crates/app",
     "bindings/ffi",
     "bindings/wasm",

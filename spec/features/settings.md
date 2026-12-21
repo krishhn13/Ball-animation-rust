@@ -15,7 +15,7 @@ Lets the user choose the app's appearance, turn notifications on or off, and see
 
 ## Screens and states
 
-**Settings**, opened from Home.
+**Settings**, opened from Arena.
 
 - Section `settings.appearance.title` with three choices: System, Light and Dark. The current choice is selected.
 - Section `settings.notifications.title` with `settings.notifications.body` and a switch. The switch is off until the user turns it on.

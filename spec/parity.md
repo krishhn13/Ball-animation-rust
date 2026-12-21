@@ -10,18 +10,42 @@ test drives the real UI (iOS UI tests, Android Compose tests, web tests that ren
 
 | Feature | iOS | Android | Web |
 |---|---|---|---|
-| [Home](features/home.md) | ✅ done · 3/3 tested | ✅ done · 3/3 tested | ✅ done · 3/3 tested |
+| [Arena](features/arena.md) | ✅ done · 11/11 tested | ✅ done · 11/11 tested | ✅ done · 11/11 tested |
+| [Benchmarks](features/benchmarks.md) | ✅ done · 10/10 tested | ✅ done · 10/10 tested | ✅ done · 10/10 tested |
 | [Settings](features/settings.md) | ✅ done · 6/6 tested | ✅ done · 6/6 tested | ✅ done · 6/6 tested |
 
 ## Acceptance criteria coverage
 
-### Home
+### Arena
 
 | Criterion | iOS | Android | Web |
 |---|---|---|---|
-| AC-home-1: Home shows the app name as its title. | ✅ | ✅ | ✅ |
-| AC-home-2: Home shows the welcome card's title and text. | ✅ | ✅ | ✅ |
-| AC-home-3 (ui): Home has an entry point that opens Settings. | ✅ | ✅ | ✅ |
+| AC-arena-1: Arena shows the app name as its title. | ✅ | ✅ | ✅ |
+| AC-arena-2: Arena starts idle with the default configuration. | ✅ | ✅ | ✅ |
+| AC-arena-3: Start runs the simulation and ball count stays at least the initial count. | ✅ | ✅ | ✅ |
+| AC-arena-4: Pause stops simulation time; Resume continues it. | ✅ | ✅ | ✅ |
+| AC-arena-5: Reset restores the initial ball count and clears collision totals. | ✅ | ✅ | ✅ |
+| AC-arena-6: An invalid maximum ball count is rejected and the previous maximum stays. | ✅ | ✅ | ✅ |
+| AC-arena-7: Wall duplication increases the ball count after a wall hit when the multiplier is at least 1. | ✅ | ✅ | ✅ |
+| AC-arena-8: The dashboard shows active balls, FPS, and runtime while running. | ✅ | ✅ | ✅ |
+| AC-arena-9 (ui): Arena has an entry point that opens Settings. | ✅ | ✅ | ✅ |
+| AC-arena-10 (ui): Arena has an entry point that opens Benchmarks. | ✅ | ✅ | ✅ |
+| AC-arena-11 (ui): Start, Pause, Resume, and Reset are visible controls. | ✅ | ✅ | ✅ |
+
+### Benchmarks
+
+| Criterion | iOS | Android | Web |
+|---|---|---|---|
+| AC-benchmarks-1: Benchmarks lists the five presets with their initial ball counts. | ✅ | ✅ | ✅ |
+| AC-benchmarks-2: Starting Light runs to completion and adds a history row. | ✅ | ✅ | ✅ |
+| AC-benchmarks-3: Stop ends an active run and keeps a report. | ✅ | ✅ | ✅ |
+| AC-benchmarks-4: An invalid duration is rejected. | ✅ | ✅ | ✅ |
+| AC-benchmarks-5: History is still present after the store is recreated from the saved JSON. | ✅ | ✅ | ✅ |
+| AC-benchmarks-6: Comparing two matching runs shows FPS and p95 differences. | ✅ | ✅ | ✅ |
+| AC-benchmarks-7: Comparing runs with different seeds shows that they are not comparable. | ✅ | ✅ | ✅ |
+| AC-benchmarks-8: Clear history removes stored runs. | ✅ | ✅ | ✅ |
+| AC-benchmarks-9 (ui): Benchmarks shows the preset list and the Run control. | ✅ | ✅ | ✅ |
+| AC-benchmarks-10: Empty history shows the empty message. | ✅ | ✅ | ✅ |
 
 ### Settings
 

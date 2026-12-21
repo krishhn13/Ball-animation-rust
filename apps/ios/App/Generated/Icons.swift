@@ -5,8 +5,12 @@ import SwiftUI
 /// Icons, drawn from Icons.xcassets as template images. Use with `Image(AppIcon.settings)`.
 nonisolated enum AppIcon {
     static let back = ImageResource(name: "icon/back", bundle: .main)
+    static let benchmarks = ImageResource(name: "icon/benchmarks", bundle: .main)
     static let close = ImageResource(name: "icon/close", bundle: .main)
     static let home = ImageResource(name: "icon/home", bundle: .main)
     static let menu = ImageResource(name: "icon/menu", bundle: .main)
+    static let pause = ImageResource(name: "icon/pause", bundle: .main)
+    static let play = ImageResource(name: "icon/play", bundle: .main)
+    static let reset = ImageResource(name: "icon/reset", bundle: .main)
     static let settings = ImageResource(name: "icon/settings", bundle: .main)
 }

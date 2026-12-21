@@ -19,7 +19,7 @@ const iconButtonClass =
  * List each destination once: the header row on a wide window, this same array in the left drawer below `md`.
  * Do not add a sidebar, a bottom bar, or a second copy of these links.
  */
-const destinations: { to: string; label: string }[] = []
+const destinations: { to: string; label: string }[] = [{ to: '/benchmarks', label: strings.navBenchmarks }]
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
@@ -59,20 +59,20 @@ export function SiteHeader() {
             <AppIcons.menu aria-hidden className="size-icon-md" />
           </button>
         ) : null}
-        <Link to="/" className="text-title">
+        <Link to="/" className="min-w-0 whitespace-normal break-words text-title">
           {AppIdentity.name}
         </Link>
         <div className="ms-auto hidden items-center md:flex">
           {destinations.map((item) => (
-            <Link key={item.to} to={item.to} className={navLinkClass}>
+            <Link key={item.to} to={item.to} className={navLinkClass} data-testid={item.to === '/benchmarks' ? 'arena.openBenchmarks' : undefined}>
               {item.label}
             </Link>
           ))}
         </div>
         <Link
           to="/settings"
-          aria-label={strings.homeOpenSettings}
-          data-testid="home.openSettings"
+          aria-label={strings.arenaOpenSettings}
+          data-testid="arena.openSettings"
           className={`${iconButtonClass} max-md:ms-auto`}
         >
           <AppIcons.settings aria-hidden className="size-icon-md" />

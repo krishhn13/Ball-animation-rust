@@ -38,6 +38,7 @@
 //! async methods stay on the app side.
 
 pub use settings::*;
+pub use ball_arena::*;
 
 pub mod sdk {
     pub use services::*;

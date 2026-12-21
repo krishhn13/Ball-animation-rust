@@ -2,6 +2,28 @@
 
 A dated log of product and technical decisions, and of assumptions made along the way. Newest first.
 
+## 2026-12-21: Colored balls, trails, and padded buttons
+
+Balls are colored by `id % 8` so the opening set is already multicolored. Trails default on. Arena buttons use token padding and spacing. Preset runs stay on the Arena home screen.
+
+## 2026-12-21: Preset benchmarks run on Arena
+
+Stress and the other presets run from the Arena home screen, on the same playfield. The Benchmarks screen keeps history and comparison. A finished run's latest report is restored from the newest stored history row, because the web store is recreated after history is saved.
+
+## 2026-12-21: Arena text stays fully visible
+
+The app name, transport labels, and graph samples were silent in the first Arena spec, and the apps clipped them. The title wraps when it does not fit. Transport labels stay one line and wrap as a group. Each graph shows a sparkline and the latest sample. The idle snapshot is presented before Start so the playfield is not blank.
+
+## 2026-12-21: Ball Multiplication Arena
+
+The product is a cross-platform animation performance benchmark. Arena replaces Home as the start screen. Benchmarks is a second screen. Settings stays.
+
+Rust in `core/crates/modules/ball_arena` owns simulation, collisions, duplication, metrics, and benchmark math. Geeknative stores may export only `new`, `state`, and `dispatch`, so `ArenaStore` keeps the engine privately. Published state stays small. Packed rendering frames travel as a `PresentFrame` effect. The generated view model forwards that effect to the repository, and the repository hands the buffer to the animation runtime.
+
+Defaults: 100 initial balls, speed 180, radius 6, maximum 10,000, duplication 1, wall duplication on, ball collisions off, trails on, glow off, seed 1, benchmark duration 10 s, fixed step 1/120 s, at most 8 substeps per Tick. Percentiles use nearest-rank on 120 frame samples. Two benchmark runs are comparable only when configuration, seed, duration, and timestep match.
+
+The custom animation framework lives in each app: a snapshot interpolator plus Metal, Compose canvas, and WebGL backends. Physics stays in Rust.
+
 ## 2026-12-02: Settings state lives in Rust
 
 What the user sees does not change. `settings_load` and `settings_reduce` in `core/crates/modules/settings` own the appearance choice: the default for a missing or unknown stored value, the next choice after a tap, and the id to persist. Each view model calls those functions and performs the effects. Repositories store the raw string under `settings.appearance` and do not interpret it. Copy, the version line, and applying the choice to UIKit, the system night mode, or the document stay in the apps. The web document script that runs before the Rust module loads still matches `appearance_is_dark`, because the module is not available before the first paint.

@@ -3,8 +3,233 @@ import Foundation
 
 /// User-facing copy. Keys and placeholders match the Android and web apps.
 nonisolated enum Strings {
+    /// Active balls
+    static var arenaActiveBalls: String { NSLocalizedString("arena.activeBalls", comment: "") }
+
+    /// Average frame time
+    static var arenaAvgFrame: String { NSLocalizedString("arena.avgFrame", comment: "") }
+
+    /// Ball collisions
+    static var arenaBallCollisions: String { NSLocalizedString("arena.ballCollisions", comment: "") }
+
+    /// Ball radius
+    static var arenaBallRadius: String { NSLocalizedString("arena.ballRadius", comment: "") }
+
+    /// Ball speed
+    static var arenaBallSpeed: String { NSLocalizedString("arena.ballSpeed", comment: "") }
+
+    /// Active balls over time
+    static var arenaBallsGraph: String { NSLocalizedString("arena.ballsGraph", comment: "") }
+
+    /// Controls
+    static var arenaControls: String { NSLocalizedString("arena.controls", comment: "") }
+
+    /// Performance
+    static var arenaDashboard: String { NSLocalizedString("arena.dashboard", comment: "") }
+
+    /// Decrease
+    static var arenaDecrease: String { NSLocalizedString("arena.decrease", comment: "") }
+
+    /// Duplication multiplier
+    static var arenaDuplication: String { NSLocalizedString("arena.duplication", comment: "") }
+
+    /// That value is outside the allowed range.
+    static var arenaErrorConfig: String { NSLocalizedString("arena.errorConfig", comment: "") }
+
+    /// FPS
+    static var arenaFps: String { NSLocalizedString("arena.fps", comment: "") }
+
+    /// FPS over time
+    static var arenaFpsGraph: String { NSLocalizedString("arena.fpsGraph", comment: "") }
+
+    /// Frame time over time
+    static var arenaFrameGraph: String { NSLocalizedString("arena.frameGraph", comment: "") }
+
+    /// Ball glow
+    static var arenaGlow: String { NSLocalizedString("arena.glow", comment: "") }
+
+    /// Live graphs
+    static var arenaGraphs: String { NSLocalizedString("arena.graphs", comment: "") }
+
+    /// Increase
+    static var arenaIncrease: String { NSLocalizedString("arena.increase", comment: "") }
+
+    /// Initial balls
+    static var arenaInitialBalls: String { NSLocalizedString("arena.initialBalls", comment: "") }
+
+    /// Maximum balls
+    static var arenaMaxBalls: String { NSLocalizedString("arena.maxBalls", comment: "") }
+
+    /// Maximum FPS
+    static var arenaMaxFps: String { NSLocalizedString("arena.maxFps", comment: "") }
+
+    /// Memory usage
+    static var arenaMemory: String { NSLocalizedString("arena.memory", comment: "") }
+
+    /// Estimated
+    static var arenaMemoryEstimate: String { NSLocalizedString("arena.memoryEstimate", comment: "") }
+
+    /// Unavailable
+    static var arenaMemoryUnavailable: String { NSLocalizedString("arena.memoryUnavailable", comment: "") }
+
+    /// Minimum FPS
+    static var arenaMinFps: String { NSLocalizedString("arena.minFps", comment: "") }
+
+    /// Benchmarks
+    static var arenaOpenBenchmarks: String { NSLocalizedString("arena.openBenchmarks", comment: "") }
+
+    /// Settings
+    static var arenaOpenSettings: String { NSLocalizedString("arena.openSettings", comment: "") }
+
+    /// p95 frame time
+    static var arenaP95Frame: String { NSLocalizedString("arena.p95Frame", comment: "") }
+
+    /// Pause
+    static var arenaPause: String { NSLocalizedString("arena.pause", comment: "") }
+
+    /// Ball arena playfield
+    static var arenaPlayfield: String { NSLocalizedString("arena.playfield", comment: "") }
+
+    /// Reset
+    static var arenaReset: String { NSLocalizedString("arena.reset", comment: "") }
+
+    /// Resume
+    static var arenaResume: String { NSLocalizedString("arena.resume", comment: "") }
+
+    /// Runtime
+    static var arenaRuntime: String { NSLocalizedString("arena.runtime", comment: "") }
+
+    /// Random seed
+    static var arenaSeed: String { NSLocalizedString("arena.seed", comment: "") }
+
+    /// Start
+    static var arenaStart: String { NSLocalizedString("arena.start", comment: "") }
+
+    /// Idle
+    static var arenaStatusIdle: String { NSLocalizedString("arena.statusIdle", comment: "") }
+
+    /// Paused
+    static var arenaStatusPaused: String { NSLocalizedString("arena.statusPaused", comment: "") }
+
+    /// Running
+    static var arenaStatusRunning: String { NSLocalizedString("arena.statusRunning", comment: "") }
+
+    /// Total created
+    static var arenaTotalCreated: String { NSLocalizedString("arena.totalCreated", comment: "") }
+
+    /// Ball trails
+    static var arenaTrails: String { NSLocalizedString("arena.trails", comment: "") }
+
+    /// Wall collisions
+    static var arenaWallCollisions: String { NSLocalizedString("arena.wallCollisions", comment: "") }
+
+    /// Wall duplication
+    static var arenaWallDuplication: String { NSLocalizedString("arena.wallDuplication", comment: "") }
+
+    /// Average simulation time
+    static var benchmarksAvgSim: String { NSLocalizedString("benchmarks.avgSim", comment: "") }
+
+    /// Rendering backend
+    static var benchmarksBackend: String { NSLocalizedString("benchmarks.backend", comment: "") }
+
+    /// Clear history
+    static var benchmarksClear: String { NSLocalizedString("benchmarks.clear", comment: "") }
+
+    /// Keep history
+    static var benchmarksClearCancel: String { NSLocalizedString("benchmarks.clearCancel", comment: "") }
+
+    /// Clear all benchmark history?
+    static var benchmarksClearConfirm: String { NSLocalizedString("benchmarks.clearConfirm", comment: "") }
+
+    /// Compare selected runs
+    static var benchmarksCompare: String { NSLocalizedString("benchmarks.compare", comment: "") }
+
+    /// Custom scenario
+    static var benchmarksCustom: String { NSLocalizedString("benchmarks.custom", comment: "") }
+
+    /// Device
+    static var benchmarksDevice: String { NSLocalizedString("benchmarks.device", comment: "") }
+
+    /// Duration (seconds)
+    static var benchmarksDuration: String { NSLocalizedString("benchmarks.duration", comment: "") }
+
+    /// No benchmark runs yet.
+    static var benchmarksEmpty: String { NSLocalizedString("benchmarks.empty", comment: "") }
+
+    /// Engine version
+    static var benchmarksEngine: String { NSLocalizedString("benchmarks.engine", comment: "") }
+
+    /// Benchmark history could not be read.
+    static var benchmarksErrorHistory: String { NSLocalizedString("benchmarks.errorHistory", comment: "") }
+
+    /// Extreme
+    static var benchmarksExtreme: String { NSLocalizedString("benchmarks.extreme", comment: "") }
+
+    /// Final balls
+    static var benchmarksFinalBalls: String { NSLocalizedString("benchmarks.finalBalls", comment: "") }
+
+    /// Heavy
+    static var benchmarksHeavy: String { NSLocalizedString("benchmarks.heavy", comment: "") }
+
+    /// History
+    static var benchmarksHistory: String { NSLocalizedString("benchmarks.history", comment: "") }
+
+    /// Improvement
+    static var benchmarksImprovement: String { NSLocalizedString("benchmarks.improvement", comment: "") }
+
+    /// Light
+    static var benchmarksLight: String { NSLocalizedString("benchmarks.light", comment: "") }
+
+    /// Medium
+    static var benchmarksMedium: String { NSLocalizedString("benchmarks.medium", comment: "") }
+
+    /// These runs are not comparable because their configuration, seed, duration, or timestep differs.
+    static var benchmarksNotComparable: String { NSLocalizedString("benchmarks.notComparable", comment: "") }
+
+    /// Operating system
+    static var benchmarksOs: String { NSLocalizedString("benchmarks.os", comment: "") }
+
+    /// p99 frame time
+    static var benchmarksP99Frame: String { NSLocalizedString("benchmarks.p99Frame", comment: "") }
+
+    /// Peak balls
+    static var benchmarksPeakBalls: String { NSLocalizedString("benchmarks.peakBalls", comment: "") }
+
+    /// Platform
+    static var benchmarksPlatform: String { NSLocalizedString("benchmarks.platform", comment: "") }
+
+    /// Presets
+    static var benchmarksPresets: String { NSLocalizedString("benchmarks.presets", comment: "") }
+
+    /// Progress
+    static var benchmarksProgress: String { NSLocalizedString("benchmarks.progress", comment: "") }
+
+    /// Regression
+    static var benchmarksRegression: String { NSLocalizedString("benchmarks.regression", comment: "") }
+
+    /// Latest report
+    static var benchmarksReport: String { NSLocalizedString("benchmarks.report", comment: "") }
+
+    /// Run
+    static var benchmarksRun: String { NSLocalizedString("benchmarks.run", comment: "") }
+
+    /// Stop
+    static var benchmarksStop: String { NSLocalizedString("benchmarks.stop", comment: "") }
+
+    /// Stress
+    static var benchmarksStress: String { NSLocalizedString("benchmarks.stress", comment: "") }
+
+    /// Benchmarks
+    static var benchmarksTitle: String { NSLocalizedString("benchmarks.title", comment: "") }
+
     /// Back
     static var commonBack: String { NSLocalizedString("common.back", comment: "") }
+
+    /// Cancel
+    static var commonCancel: String { NSLocalizedString("common.cancel", comment: "") }
+
+    /// OK
+    static var commonOk: String { NSLocalizedString("common.ok", comment: "") }
 
     /// Dismiss
     static var devErrorDismiss: String { NSLocalizedString("devError.dismiss", comment: "") }
@@ -14,19 +239,13 @@ nonisolated enum Strings {
         String.localizedStringWithFormat(NSLocalizedString("devError.inLocation", comment: ""), at)
     }
 
-    /// Settings
-    static var homeOpenSettings: String { NSLocalizedString("home.openSettings", comment: "") }
-
-    /// This app is built natively for iOS, Android and the web from one shared spec. Describe what you want to build to your coding agent, and it will build it for all three.
-    static var homeWelcomeBody: String { NSLocalizedString("home.welcomeBody", comment: "") }
-
-    /// You're all set
-    static var homeWelcomeTitle: String { NSLocalizedString("home.welcomeTitle", comment: "") }
+    /// Benchmarks
+    static var navBenchmarks: String { NSLocalizedString("nav.benchmarks", comment: "") }
 
     /// Close menu
     static var navCloseMenu: String { NSLocalizedString("nav.closeMenu", comment: "") }
 
-    /// Home
+    /// Arena
     static var navHome: String { NSLocalizedString("nav.home", comment: "") }
 
     /// Open menu

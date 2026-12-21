@@ -8,7 +8,7 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            HomeScreen()
+            ArenaScreen()
                 .navigationDestination(for: Route.self) { route in
                     switch route {
                     case .settings:
@@ -16,6 +16,8 @@ struct RootView: View {
                             viewModel: SettingsViewModel(repository: container.settingsRepository),
                             notificationsRepository: container.notificationsRepository
                         )
+                    case .benchmarks:
+                        BenchmarksScreen(viewModel: BenchmarksViewModel(repository: container.benchmarksRepository))
                     }
                 }
         }
@@ -24,7 +26,7 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .notificationOpened)) { note in
             // A tap already opened this app. Show the screen the row points at.
-            path = (note.object as? String) == "settings" ? [.settings] : []
+            path = (note.object as? String) == "settings" ? [.settings] : (note.object as? String) == "benchmarks" ? [.benchmarks] : []
         }
         .overlay(alignment: .bottom) { DevErrorOverlay() }
     }

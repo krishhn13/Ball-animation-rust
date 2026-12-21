@@ -30,6 +30,12 @@ export const AppIcons = {
       <path d="M19 12H5" />
     </Icon>
   ),
+  benchmarks: (props: IconProps) => (
+    <Icon box={24} line={2} {...props}>
+      <path d="m12 14 4-4" />
+      <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+    </Icon>
+  ),
   close: (props: IconProps) => (
     <Icon box={24} line={2} {...props}>
       <path d="M18 6 6 18" />
@@ -47,6 +53,23 @@ export const AppIcons = {
       <path d="M4 5h16" />
       <path d="M4 12h16" />
       <path d="M4 19h16" />
+    </Icon>
+  ),
+  pause: (props: IconProps) => (
+    <Icon box={24} line={2} {...props}>
+      <path d="M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z" />
+      <path d="M6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z" />
+    </Icon>
+  ),
+  play: (props: IconProps) => (
+    <Icon box={24} line={2} {...props}>
+      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+    </Icon>
+  ),
+  reset: (props: IconProps) => (
+    <Icon box={24} line={2} {...props}>
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
     </Icon>
   ),
   settings: (props: IconProps) => (

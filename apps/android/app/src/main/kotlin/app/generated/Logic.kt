@@ -855,9 +855,103 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_logic_checksum_func_appearance_options(
     ): Int
+    external fun uniffi_logic_checksum_func_arena_background(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_foreground(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_load(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_pause(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_reduce(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_report_memory(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_reset(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_resume(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_arena_size(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_ball_collisions(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_ball_radius(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_ball_speed(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_duplication(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_glow(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_initial_balls(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_max_balls(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_seed(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_trails(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_set_wall_duplication(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_start(
+    ): Int
+    external fun uniffi_logic_checksum_func_arena_tick(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_background(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_clear_history(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_compare(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_load(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_reduce(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_report_memory(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_select_left(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_select_preset(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_select_right(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_ball_collisions(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_ball_radius(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_ball_speed(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_duplication(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_duration(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_glow(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_host(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_initial_balls(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_max_balls(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_seed(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_trails(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_set_wall_duplication(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_start(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_stop(
+    ): Int
+    external fun uniffi_logic_checksum_func_benchmarks_tick(
+    ): Int
     external fun uniffi_logic_checksum_func_configure_logic_plugins(
     ): Int
     external fun uniffi_logic_checksum_func_configure_logic_sdk(
+    ): Int
+    external fun uniffi_logic_checksum_func_engine_version(
+    ): Int
+    external fun uniffi_logic_checksum_func_history_views(
     ): Int
     external fun uniffi_logic_checksum_func_realtime_handle(
     ): Int
@@ -872,6 +966,14 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_logic_checksum_func_settings_load(
     ): Int
     external fun uniffi_logic_checksum_func_settings_reduce(
+    ): Int
+    external fun uniffi_logic_checksum_method_arenastore_dispatch(
+    ): Int
+    external fun uniffi_logic_checksum_method_arenastore_state(
+    ): Int
+    external fun uniffi_logic_checksum_method_benchmarksstore_dispatch(
+    ): Int
+    external fun uniffi_logic_checksum_method_benchmarksstore_state(
     ): Int
     external fun uniffi_logic_checksum_method_logicerrorobserver_on_error(
     ): Int
@@ -890,6 +992,10 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_logic_checksum_method_settingsstore_dispatch(
     ): Int
     external fun uniffi_logic_checksum_method_settingsstore_state(
+    ): Int
+    external fun uniffi_logic_checksum_constructor_arenastore_new(
+    ): Int
+    external fun uniffi_logic_checksum_constructor_benchmarksstore_new(
     ): Int
     external fun uniffi_logic_checksum_constructor_settingsstore_new(
     ): Int
@@ -918,6 +1024,26 @@ internal object UniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_logic_fn_clone_arenastore(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_logic_fn_free_arenastore(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_logic_fn_constructor_arenastore_new(`storedConfig`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_logic_fn_method_arenastore_dispatch(`ptr`: Long,`action`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_method_arenastore_state(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_clone_benchmarksstore(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_logic_fn_free_benchmarksstore(`handle`: Long,uniffi_out_err: Pointer, 
+    ): Unit
+    external fun uniffi_logic_fn_constructor_benchmarksstore_new(`storedHistory`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Long
+    external fun uniffi_logic_fn_method_benchmarksstore_dispatch(`ptr`: Long,`action`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_method_benchmarksstore_state(`ptr`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
     external fun uniffi_logic_fn_clone_logicerrorobserver(`handle`: Long,uniffi_out_err: Pointer, 
     ): Long
     external fun uniffi_logic_fn_free_logicerrorobserver(`handle`: Long,uniffi_out_err: Pointer, 
@@ -972,10 +1098,104 @@ internal object UniffiLib {
     ): Byte
     external fun uniffi_logic_fn_func_appearance_options(uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_background(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_foreground(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_load(`storedConfig`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_pause(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_reduce(`state`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_report_memory(`processBytes`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_reset(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_resume(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_arena_size(`width`: Double,`height`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_ball_collisions(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_ball_radius(`radius`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_ball_speed(`speed`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_duplication(`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_glow(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_initial_balls(`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_max_balls(`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_seed(`seed`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_trails(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_set_wall_duplication(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_start(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_arena_tick(`dtMs`: Double,`frameMs`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_background(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_clear_history(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_compare(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_load(`storedHistory`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_reduce(`state`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_report_memory(`processBytes`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_select_left(`id`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_select_preset(`id`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_select_right(`id`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_ball_collisions(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_ball_radius(`radius`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_ball_speed(`speed`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_duplication(`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_duration(`seconds`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_glow(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_host(`platform`: RustBuffer.ByValue,`device`: RustBuffer.ByValue,`os`: RustBuffer.ByValue,`backend`: RustBuffer.ByValue,`appVersion`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_initial_balls(`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_max_balls(`count`: Int,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_seed(`seed`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_trails(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_set_wall_duplication(`enabled`: Byte,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_start(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_stop(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_benchmarks_tick(`dtMs`: Double,`frameMs`: Double,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
     external fun uniffi_logic_fn_func_configure_logic_plugins(`plugin`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): Unit
     external fun uniffi_logic_fn_func_configure_logic_sdk(`config`: RustBuffer.ByValue,`http`: RustBuffer.ByValue,`storage`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): Unit
+    external fun uniffi_logic_fn_func_engine_version(uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_logic_fn_func_history_views(`history`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
     external fun uniffi_logic_fn_func_realtime_handle(`eventJson`: RustBuffer.ByValue,`nowMs`: Long,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun uniffi_logic_fn_func_realtime_take_events(uniffi_out_err: Pointer, 
@@ -1118,10 +1338,151 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_logic_checksum_func_appearance_options() and 0xFFFF) != 64563) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_logic_checksum_func_arena_background() and 0xFFFF) != 44486) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_foreground() and 0xFFFF) != 39013) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_load() and 0xFFFF) != 18460) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_pause() and 0xFFFF) != 64178) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_reduce() and 0xFFFF) != 39634) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_report_memory() and 0xFFFF) != 61569) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_reset() and 0xFFFF) != 56449) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_resume() and 0xFFFF) != 1086) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_arena_size() and 0xFFFF) != 50585) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_ball_collisions() and 0xFFFF) != 57687) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_ball_radius() and 0xFFFF) != 35854) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_ball_speed() and 0xFFFF) != 10588) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_duplication() and 0xFFFF) != 65334) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_glow() and 0xFFFF) != 26787) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_initial_balls() and 0xFFFF) != 33601) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_max_balls() and 0xFFFF) != 60607) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_seed() and 0xFFFF) != 56893) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_trails() and 0xFFFF) != 19959) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_set_wall_duplication() and 0xFFFF) != 27227) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_start() and 0xFFFF) != 31712) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_arena_tick() and 0xFFFF) != 15311) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_background() and 0xFFFF) != 6685) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_clear_history() and 0xFFFF) != 20652) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_compare() and 0xFFFF) != 59204) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_load() and 0xFFFF) != 3448) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_reduce() and 0xFFFF) != 17187) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_report_memory() and 0xFFFF) != 44767) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_select_left() and 0xFFFF) != 56852) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_select_preset() and 0xFFFF) != 21673) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_select_right() and 0xFFFF) != 19291) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_ball_collisions() and 0xFFFF) != 3807) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_ball_radius() and 0xFFFF) != 30623) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_ball_speed() and 0xFFFF) != 37007) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_duplication() and 0xFFFF) != 14423) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_duration() and 0xFFFF) != 33017) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_glow() and 0xFFFF) != 47474) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_host() and 0xFFFF) != 52257) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_initial_balls() and 0xFFFF) != 60872) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_max_balls() and 0xFFFF) != 47440) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_seed() and 0xFFFF) != 8699) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_trails() and 0xFFFF) != 53118) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_set_wall_duplication() and 0xFFFF) != 48559) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_start() and 0xFFFF) != 9626) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_stop() and 0xFFFF) != 32969) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_benchmarks_tick() and 0xFFFF) != 22143) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_logic_checksum_func_configure_logic_plugins() and 0xFFFF) != 52093) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_func_configure_logic_sdk() and 0xFFFF) != 2429) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_engine_version() and 0xFFFF) != 55823) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_history_views() and 0xFFFF) != 57030) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_func_realtime_handle() and 0xFFFF) != 6448) {
@@ -1143,6 +1504,18 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_func_settings_reduce() and 0xFFFF) != 18361) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_method_arenastore_dispatch() and 0xFFFF) != 22391) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_method_arenastore_state() and 0xFFFF) != 64558) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_method_benchmarksstore_dispatch() and 0xFFFF) != 26642) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_method_benchmarksstore_state() and 0xFFFF) != 56867) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_method_logicerrorobserver_on_error() and 0xFFFF) != 64610) {
@@ -1170,6 +1543,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_method_settingsstore_state() and 0xFFFF) != 34003) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_constructor_arenastore_new() and 0xFFFF) != 52425) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_constructor_benchmarksstore_new() and 0xFFFF) != 3585) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_constructor_settingsstore_new() and 0xFFFF) != 32648) {
@@ -1549,6 +1928,29 @@ public object FfiConverterLong: FfiConverter<Long, Long> {
 /**
  * @suppress
  */
+public object FfiConverterDouble: FfiConverter<Double, Double> {
+    override fun lift(value: Double): Double {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Double {
+        return buf.getDouble()
+    }
+
+    override fun lower(value: Double): Double {
+        return value
+    }
+
+    override fun allocationSize(value: Double) = 8UL
+
+    override fun write(value: Double, buf: ByteBuffer) {
+        buf.putDouble(value)
+    }
+}
+
+/**
+ * @suppress
+ */
 public object FfiConverterBoolean: FfiConverter<Boolean, Byte> {
     override fun lift(value: Byte): Boolean {
         return value.toInt() != 0
@@ -1623,6 +2025,576 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
         val byteBuf = toUtf8(value)
         buf.putInt(byteBuf.limit())
         buf.put(byteBuf)
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+public interface ArenaStoreInterface {
+    
+    fun `dispatch`(`action`: ArenaAction): List<ArenaEffect>
+    
+    fun `state`(): ArenaState
+    
+    companion object
+}
+
+open class ArenaStore: Disposable, AutoCloseable, ArenaStoreInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+    constructor(`storedConfig`: kotlin.String?) :
+        this(UniffiWithHandle, 
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_constructor_arenastore_new(
+    
+        
+        FfiConverterOptionalString.lower(`storedConfig`),_status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_logic_fn_free_arenastore(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_logic_fn_clone_arenastore(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    override fun `dispatch`(`action`: ArenaAction): List<ArenaEffect> {
+            return FfiConverterSequenceTypeArenaEffect.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_method_arenastore_dispatch(
+        it,
+        
+        FfiConverterTypeArenaAction.lower(`action`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `state`(): ArenaState {
+            return FfiConverterTypeArenaState.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_method_arenastore_state(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeArenaStore: FfiConverter<ArenaStore, Long> {
+    override fun lower(value: ArenaStore): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): ArenaStore {
+        return ArenaStore(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): ArenaStore {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: ArenaStore) = 8UL
+
+    override fun write(value: ArenaStore, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+public interface BenchmarksStoreInterface {
+    
+    fun `dispatch`(`action`: BenchmarkAction): List<BenchmarkEffect>
+    
+    fun `state`(): BenchmarkState
+    
+    companion object
+}
+
+open class BenchmarksStore: Disposable, AutoCloseable, BenchmarksStoreInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+    constructor(`storedHistory`: kotlin.String?) :
+        this(UniffiWithHandle, 
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_constructor_benchmarksstore_new(
+    
+        
+        FfiConverterOptionalString.lower(`storedHistory`),_status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_logic_fn_free_benchmarksstore(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_logic_fn_clone_benchmarksstore(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+    override fun `dispatch`(`action`: BenchmarkAction): List<BenchmarkEffect> {
+            return FfiConverterSequenceTypeBenchmarkEffect.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_method_benchmarksstore_dispatch(
+        it,
+        
+        FfiConverterTypeBenchmarkAction.lower(`action`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `state`(): BenchmarkState {
+            return FfiConverterTypeBenchmarkState.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_method_benchmarksstore_state(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeBenchmarksStore: FfiConverter<BenchmarksStore, Long> {
+    override fun lower(value: BenchmarksStore): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): BenchmarksStore {
+        return BenchmarksStore(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): BenchmarksStore {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: BenchmarksStore) = 8UL
+
+    override fun write(value: BenchmarksStore, buf: ByteBuffer) {
+        buf.putLong(lower(value))
     }
 }
 
@@ -3448,6 +4420,476 @@ public object FfiConverterTypeSettingsStore: FfiConverter<SettingsStore, Long> {
 
 
 
+data class ArenaState (
+    var `status`: kotlin.String
+    , 
+    var `initialBalls`: kotlin.Int
+    , 
+    var `ballSpeed`: kotlin.Double
+    , 
+    var `ballRadius`: kotlin.Double
+    , 
+    var `maxBalls`: kotlin.Int
+    , 
+    var `duplication`: kotlin.Int
+    , 
+    var `trails`: kotlin.Boolean
+    , 
+    var `glow`: kotlin.Boolean
+    , 
+    var `ballCollisions`: kotlin.Boolean
+    , 
+    var `wallDuplication`: kotlin.Boolean
+    , 
+    var `seed`: kotlin.Long
+    , 
+    var `arenaWidth`: kotlin.Double
+    , 
+    var `arenaHeight`: kotlin.Double
+    , 
+    var `activeBalls`: kotlin.Int
+    , 
+    var `totalCreated`: kotlin.Int
+    , 
+    var `wallCollisions`: kotlin.Int
+    , 
+    var `fps`: kotlin.Double
+    , 
+    var `avgFrameMs`: kotlin.Double
+    , 
+    var `p95FrameMs`: kotlin.Double
+    , 
+    var `minFps`: kotlin.Double
+    , 
+    var `maxFps`: kotlin.Double
+    , 
+    var `runtimeMs`: kotlin.Double
+    , 
+    var `memoryLabel`: kotlin.String
+    , 
+    var `configError`: kotlin.Boolean
+    , 
+    var `fpsHistory`: kotlin.String
+    , 
+    var `ballsHistory`: kotlin.String
+    , 
+    var `frameHistory`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeArenaState: FfiConverterRustBuffer<ArenaState> {
+    override fun read(buf: ByteBuffer): ArenaState {
+        return ArenaState(
+            FfiConverterString.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterLong.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ArenaState) = (
+            FfiConverterString.allocationSize(value.`status`) +
+            FfiConverterInt.allocationSize(value.`initialBalls`) +
+            FfiConverterDouble.allocationSize(value.`ballSpeed`) +
+            FfiConverterDouble.allocationSize(value.`ballRadius`) +
+            FfiConverterInt.allocationSize(value.`maxBalls`) +
+            FfiConverterInt.allocationSize(value.`duplication`) +
+            FfiConverterBoolean.allocationSize(value.`trails`) +
+            FfiConverterBoolean.allocationSize(value.`glow`) +
+            FfiConverterBoolean.allocationSize(value.`ballCollisions`) +
+            FfiConverterBoolean.allocationSize(value.`wallDuplication`) +
+            FfiConverterLong.allocationSize(value.`seed`) +
+            FfiConverterDouble.allocationSize(value.`arenaWidth`) +
+            FfiConverterDouble.allocationSize(value.`arenaHeight`) +
+            FfiConverterInt.allocationSize(value.`activeBalls`) +
+            FfiConverterInt.allocationSize(value.`totalCreated`) +
+            FfiConverterInt.allocationSize(value.`wallCollisions`) +
+            FfiConverterDouble.allocationSize(value.`fps`) +
+            FfiConverterDouble.allocationSize(value.`avgFrameMs`) +
+            FfiConverterDouble.allocationSize(value.`p95FrameMs`) +
+            FfiConverterDouble.allocationSize(value.`minFps`) +
+            FfiConverterDouble.allocationSize(value.`maxFps`) +
+            FfiConverterDouble.allocationSize(value.`runtimeMs`) +
+            FfiConverterString.allocationSize(value.`memoryLabel`) +
+            FfiConverterBoolean.allocationSize(value.`configError`) +
+            FfiConverterString.allocationSize(value.`fpsHistory`) +
+            FfiConverterString.allocationSize(value.`ballsHistory`) +
+            FfiConverterString.allocationSize(value.`frameHistory`)
+    )
+
+    override fun write(value: ArenaState, buf: ByteBuffer) {
+            FfiConverterString.write(value.`status`, buf)
+            FfiConverterInt.write(value.`initialBalls`, buf)
+            FfiConverterDouble.write(value.`ballSpeed`, buf)
+            FfiConverterDouble.write(value.`ballRadius`, buf)
+            FfiConverterInt.write(value.`maxBalls`, buf)
+            FfiConverterInt.write(value.`duplication`, buf)
+            FfiConverterBoolean.write(value.`trails`, buf)
+            FfiConverterBoolean.write(value.`glow`, buf)
+            FfiConverterBoolean.write(value.`ballCollisions`, buf)
+            FfiConverterBoolean.write(value.`wallDuplication`, buf)
+            FfiConverterLong.write(value.`seed`, buf)
+            FfiConverterDouble.write(value.`arenaWidth`, buf)
+            FfiConverterDouble.write(value.`arenaHeight`, buf)
+            FfiConverterInt.write(value.`activeBalls`, buf)
+            FfiConverterInt.write(value.`totalCreated`, buf)
+            FfiConverterInt.write(value.`wallCollisions`, buf)
+            FfiConverterDouble.write(value.`fps`, buf)
+            FfiConverterDouble.write(value.`avgFrameMs`, buf)
+            FfiConverterDouble.write(value.`p95FrameMs`, buf)
+            FfiConverterDouble.write(value.`minFps`, buf)
+            FfiConverterDouble.write(value.`maxFps`, buf)
+            FfiConverterDouble.write(value.`runtimeMs`, buf)
+            FfiConverterString.write(value.`memoryLabel`, buf)
+            FfiConverterBoolean.write(value.`configError`, buf)
+            FfiConverterString.write(value.`fpsHistory`, buf)
+            FfiConverterString.write(value.`ballsHistory`, buf)
+            FfiConverterString.write(value.`frameHistory`, buf)
+    }
+}
+
+
+
+data class ArenaStep (
+    var `state`: ArenaState
+    , 
+    var `effects`: List<ArenaEffect>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeArenaStep: FfiConverterRustBuffer<ArenaStep> {
+    override fun read(buf: ByteBuffer): ArenaStep {
+        return ArenaStep(
+            FfiConverterTypeArenaState.read(buf),
+            FfiConverterSequenceTypeArenaEffect.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ArenaStep) = (
+            FfiConverterTypeArenaState.allocationSize(value.`state`) +
+            FfiConverterSequenceTypeArenaEffect.allocationSize(value.`effects`)
+    )
+
+    override fun write(value: ArenaStep, buf: ByteBuffer) {
+            FfiConverterTypeArenaState.write(value.`state`, buf)
+            FfiConverterSequenceTypeArenaEffect.write(value.`effects`, buf)
+    }
+}
+
+
+
+data class BenchmarkRecordView (
+    var `id`: kotlin.String
+    , 
+    var `preset`: kotlin.String
+    , 
+    var `initialBalls`: kotlin.Int
+    , 
+    var `peakBalls`: kotlin.Int
+    , 
+    var `avgFps`: kotlin.Double
+    , 
+    var `p95FrameMs`: kotlin.Double
+    , 
+    var `seed`: kotlin.Long
+    , 
+    var `durationS`: kotlin.Double
+    , 
+    var `platform`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeBenchmarkRecordView: FfiConverterRustBuffer<BenchmarkRecordView> {
+    override fun read(buf: ByteBuffer): BenchmarkRecordView {
+        return BenchmarkRecordView(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterLong.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: BenchmarkRecordView) = (
+            FfiConverterString.allocationSize(value.`id`) +
+            FfiConverterString.allocationSize(value.`preset`) +
+            FfiConverterInt.allocationSize(value.`initialBalls`) +
+            FfiConverterInt.allocationSize(value.`peakBalls`) +
+            FfiConverterDouble.allocationSize(value.`avgFps`) +
+            FfiConverterDouble.allocationSize(value.`p95FrameMs`) +
+            FfiConverterLong.allocationSize(value.`seed`) +
+            FfiConverterDouble.allocationSize(value.`durationS`) +
+            FfiConverterString.allocationSize(value.`platform`)
+    )
+
+    override fun write(value: BenchmarkRecordView, buf: ByteBuffer) {
+            FfiConverterString.write(value.`id`, buf)
+            FfiConverterString.write(value.`preset`, buf)
+            FfiConverterInt.write(value.`initialBalls`, buf)
+            FfiConverterInt.write(value.`peakBalls`, buf)
+            FfiConverterDouble.write(value.`avgFps`, buf)
+            FfiConverterDouble.write(value.`p95FrameMs`, buf)
+            FfiConverterLong.write(value.`seed`, buf)
+            FfiConverterDouble.write(value.`durationS`, buf)
+            FfiConverterString.write(value.`platform`, buf)
+    }
+}
+
+
+
+data class BenchmarkState (
+    var `status`: kotlin.String
+    , 
+    var `preset`: kotlin.String
+    , 
+    var `initialBalls`: kotlin.Int
+    , 
+    var `maxBalls`: kotlin.Int
+    , 
+    var `ballSpeed`: kotlin.Double
+    , 
+    var `ballRadius`: kotlin.Double
+    , 
+    var `duplication`: kotlin.Int
+    , 
+    var `durationS`: kotlin.Double
+    , 
+    var `seed`: kotlin.Long
+    , 
+    var `ballCollisions`: kotlin.Boolean
+    , 
+    var `trails`: kotlin.Boolean
+    , 
+    var `glow`: kotlin.Boolean
+    , 
+    var `wallDuplication`: kotlin.Boolean
+    , 
+    var `progress`: kotlin.Double
+    , 
+    var `configError`: kotlin.Boolean
+    , 
+    var `historyError`: kotlin.Boolean
+    , 
+    var `reportJson`: kotlin.String
+    , 
+    var `history`: kotlin.String
+    , 
+    var `compareLeft`: kotlin.String
+    , 
+    var `compareRight`: kotlin.String
+    , 
+    var `comparable`: kotlin.Boolean
+    , 
+    var `fpsDelta`: kotlin.Double
+    , 
+    var `p95Delta`: kotlin.Double
+    , 
+    var `peakDelta`: kotlin.Int
+    , 
+    var `simDelta`: kotlin.Double
+    , 
+    var `memoryDelta`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeBenchmarkState: FfiConverterRustBuffer<BenchmarkState> {
+    override fun read(buf: ByteBuffer): BenchmarkState {
+        return BenchmarkState(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterLong.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: BenchmarkState) = (
+            FfiConverterString.allocationSize(value.`status`) +
+            FfiConverterString.allocationSize(value.`preset`) +
+            FfiConverterInt.allocationSize(value.`initialBalls`) +
+            FfiConverterInt.allocationSize(value.`maxBalls`) +
+            FfiConverterDouble.allocationSize(value.`ballSpeed`) +
+            FfiConverterDouble.allocationSize(value.`ballRadius`) +
+            FfiConverterInt.allocationSize(value.`duplication`) +
+            FfiConverterDouble.allocationSize(value.`durationS`) +
+            FfiConverterLong.allocationSize(value.`seed`) +
+            FfiConverterBoolean.allocationSize(value.`ballCollisions`) +
+            FfiConverterBoolean.allocationSize(value.`trails`) +
+            FfiConverterBoolean.allocationSize(value.`glow`) +
+            FfiConverterBoolean.allocationSize(value.`wallDuplication`) +
+            FfiConverterDouble.allocationSize(value.`progress`) +
+            FfiConverterBoolean.allocationSize(value.`configError`) +
+            FfiConverterBoolean.allocationSize(value.`historyError`) +
+            FfiConverterString.allocationSize(value.`reportJson`) +
+            FfiConverterString.allocationSize(value.`history`) +
+            FfiConverterString.allocationSize(value.`compareLeft`) +
+            FfiConverterString.allocationSize(value.`compareRight`) +
+            FfiConverterBoolean.allocationSize(value.`comparable`) +
+            FfiConverterDouble.allocationSize(value.`fpsDelta`) +
+            FfiConverterDouble.allocationSize(value.`p95Delta`) +
+            FfiConverterInt.allocationSize(value.`peakDelta`) +
+            FfiConverterDouble.allocationSize(value.`simDelta`) +
+            FfiConverterString.allocationSize(value.`memoryDelta`)
+    )
+
+    override fun write(value: BenchmarkState, buf: ByteBuffer) {
+            FfiConverterString.write(value.`status`, buf)
+            FfiConverterString.write(value.`preset`, buf)
+            FfiConverterInt.write(value.`initialBalls`, buf)
+            FfiConverterInt.write(value.`maxBalls`, buf)
+            FfiConverterDouble.write(value.`ballSpeed`, buf)
+            FfiConverterDouble.write(value.`ballRadius`, buf)
+            FfiConverterInt.write(value.`duplication`, buf)
+            FfiConverterDouble.write(value.`durationS`, buf)
+            FfiConverterLong.write(value.`seed`, buf)
+            FfiConverterBoolean.write(value.`ballCollisions`, buf)
+            FfiConverterBoolean.write(value.`trails`, buf)
+            FfiConverterBoolean.write(value.`glow`, buf)
+            FfiConverterBoolean.write(value.`wallDuplication`, buf)
+            FfiConverterDouble.write(value.`progress`, buf)
+            FfiConverterBoolean.write(value.`configError`, buf)
+            FfiConverterBoolean.write(value.`historyError`, buf)
+            FfiConverterString.write(value.`reportJson`, buf)
+            FfiConverterString.write(value.`history`, buf)
+            FfiConverterString.write(value.`compareLeft`, buf)
+            FfiConverterString.write(value.`compareRight`, buf)
+            FfiConverterBoolean.write(value.`comparable`, buf)
+            FfiConverterDouble.write(value.`fpsDelta`, buf)
+            FfiConverterDouble.write(value.`p95Delta`, buf)
+            FfiConverterInt.write(value.`peakDelta`, buf)
+            FfiConverterDouble.write(value.`simDelta`, buf)
+            FfiConverterString.write(value.`memoryDelta`, buf)
+    }
+}
+
+
+
+data class BenchmarkStep (
+    var `state`: BenchmarkState
+    , 
+    var `effects`: List<BenchmarkEffect>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeBenchmarkStep: FfiConverterRustBuffer<BenchmarkStep> {
+    override fun read(buf: ByteBuffer): BenchmarkStep {
+        return BenchmarkStep(
+            FfiConverterTypeBenchmarkState.read(buf),
+            FfiConverterSequenceTypeBenchmarkEffect.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: BenchmarkStep) = (
+            FfiConverterTypeBenchmarkState.allocationSize(value.`state`) +
+            FfiConverterSequenceTypeBenchmarkEffect.allocationSize(value.`effects`)
+    )
+
+    override fun write(value: BenchmarkStep, buf: ByteBuffer) {
+            FfiConverterTypeBenchmarkState.write(value.`state`, buf)
+            FfiConverterSequenceTypeBenchmarkEffect.write(value.`effects`, buf)
+    }
+}
+
+
+
 data class LogicHttpHeader (
     var `name`: kotlin.String
     , 
@@ -3724,6 +5166,1144 @@ public object FfiConverterTypeAppearance: FfiConverterRustBuffer<Appearance> {
 
     override fun write(value: Appearance, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+sealed class ArenaAction {
+    
+    object ArenaStart : ArenaAction()
+    
+    
+    object ArenaPause : ArenaAction()
+    
+    
+    object ArenaResume : ArenaAction()
+    
+    
+    object ArenaReset : ArenaAction()
+    
+    
+    data class ArenaSetInitialBalls(
+        val `count`: kotlin.Int) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetBallSpeed(
+        val `speed`: kotlin.Double) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetBallRadius(
+        val `radius`: kotlin.Double) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetMaxBalls(
+        val `count`: kotlin.Int) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetDuplication(
+        val `count`: kotlin.Int) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetTrails(
+        val `enabled`: kotlin.Boolean) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetGlow(
+        val `enabled`: kotlin.Boolean) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetBallCollisions(
+        val `enabled`: kotlin.Boolean) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetWallDuplication(
+        val `enabled`: kotlin.Boolean) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetSeed(
+        val `seed`: kotlin.Long) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaSetArenaSize(
+        val `width`: kotlin.Double, 
+        val `height`: kotlin.Double) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaTick(
+        val `dtMs`: kotlin.Double, 
+        val `frameMs`: kotlin.Double) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class ArenaReportMemory(
+        val `processBytes`: kotlin.Long) : ArenaAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object ArenaBackground : ArenaAction()
+    
+    
+    object ArenaForeground : ArenaAction()
+    
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeArenaAction : FfiConverterRustBuffer<ArenaAction>{
+    override fun read(buf: ByteBuffer): ArenaAction {
+        return when(buf.getInt()) {
+            1 -> ArenaAction.ArenaStart
+            2 -> ArenaAction.ArenaPause
+            3 -> ArenaAction.ArenaResume
+            4 -> ArenaAction.ArenaReset
+            5 -> ArenaAction.ArenaSetInitialBalls(
+                FfiConverterInt.read(buf),
+                )
+            6 -> ArenaAction.ArenaSetBallSpeed(
+                FfiConverterDouble.read(buf),
+                )
+            7 -> ArenaAction.ArenaSetBallRadius(
+                FfiConverterDouble.read(buf),
+                )
+            8 -> ArenaAction.ArenaSetMaxBalls(
+                FfiConverterInt.read(buf),
+                )
+            9 -> ArenaAction.ArenaSetDuplication(
+                FfiConverterInt.read(buf),
+                )
+            10 -> ArenaAction.ArenaSetTrails(
+                FfiConverterBoolean.read(buf),
+                )
+            11 -> ArenaAction.ArenaSetGlow(
+                FfiConverterBoolean.read(buf),
+                )
+            12 -> ArenaAction.ArenaSetBallCollisions(
+                FfiConverterBoolean.read(buf),
+                )
+            13 -> ArenaAction.ArenaSetWallDuplication(
+                FfiConverterBoolean.read(buf),
+                )
+            14 -> ArenaAction.ArenaSetSeed(
+                FfiConverterLong.read(buf),
+                )
+            15 -> ArenaAction.ArenaSetArenaSize(
+                FfiConverterDouble.read(buf),
+                FfiConverterDouble.read(buf),
+                )
+            16 -> ArenaAction.ArenaTick(
+                FfiConverterDouble.read(buf),
+                FfiConverterDouble.read(buf),
+                )
+            17 -> ArenaAction.ArenaReportMemory(
+                FfiConverterLong.read(buf),
+                )
+            18 -> ArenaAction.ArenaBackground
+            19 -> ArenaAction.ArenaForeground
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: ArenaAction): ULong = when(value) {
+        is ArenaAction.ArenaStart -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is ArenaAction.ArenaPause -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is ArenaAction.ArenaResume -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is ArenaAction.ArenaReset -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is ArenaAction.ArenaSetInitialBalls -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterInt.allocationSize(value.`count`)
+            )
+        }
+        is ArenaAction.ArenaSetBallSpeed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`speed`)
+            )
+        }
+        is ArenaAction.ArenaSetBallRadius -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`radius`)
+            )
+        }
+        is ArenaAction.ArenaSetMaxBalls -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterInt.allocationSize(value.`count`)
+            )
+        }
+        is ArenaAction.ArenaSetDuplication -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterInt.allocationSize(value.`count`)
+            )
+        }
+        is ArenaAction.ArenaSetTrails -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is ArenaAction.ArenaSetGlow -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is ArenaAction.ArenaSetBallCollisions -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is ArenaAction.ArenaSetWallDuplication -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is ArenaAction.ArenaSetSeed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterLong.allocationSize(value.`seed`)
+            )
+        }
+        is ArenaAction.ArenaSetArenaSize -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`width`)
+                + FfiConverterDouble.allocationSize(value.`height`)
+            )
+        }
+        is ArenaAction.ArenaTick -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`dtMs`)
+                + FfiConverterDouble.allocationSize(value.`frameMs`)
+            )
+        }
+        is ArenaAction.ArenaReportMemory -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterLong.allocationSize(value.`processBytes`)
+            )
+        }
+        is ArenaAction.ArenaBackground -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is ArenaAction.ArenaForeground -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+    }
+
+    override fun write(value: ArenaAction, buf: ByteBuffer) {
+        when(value) {
+            is ArenaAction.ArenaStart -> {
+                buf.putInt(1)
+                Unit
+            }
+            is ArenaAction.ArenaPause -> {
+                buf.putInt(2)
+                Unit
+            }
+            is ArenaAction.ArenaResume -> {
+                buf.putInt(3)
+                Unit
+            }
+            is ArenaAction.ArenaReset -> {
+                buf.putInt(4)
+                Unit
+            }
+            is ArenaAction.ArenaSetInitialBalls -> {
+                buf.putInt(5)
+                FfiConverterInt.write(value.`count`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetBallSpeed -> {
+                buf.putInt(6)
+                FfiConverterDouble.write(value.`speed`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetBallRadius -> {
+                buf.putInt(7)
+                FfiConverterDouble.write(value.`radius`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetMaxBalls -> {
+                buf.putInt(8)
+                FfiConverterInt.write(value.`count`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetDuplication -> {
+                buf.putInt(9)
+                FfiConverterInt.write(value.`count`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetTrails -> {
+                buf.putInt(10)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetGlow -> {
+                buf.putInt(11)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetBallCollisions -> {
+                buf.putInt(12)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetWallDuplication -> {
+                buf.putInt(13)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetSeed -> {
+                buf.putInt(14)
+                FfiConverterLong.write(value.`seed`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaSetArenaSize -> {
+                buf.putInt(15)
+                FfiConverterDouble.write(value.`width`, buf)
+                FfiConverterDouble.write(value.`height`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaTick -> {
+                buf.putInt(16)
+                FfiConverterDouble.write(value.`dtMs`, buf)
+                FfiConverterDouble.write(value.`frameMs`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaReportMemory -> {
+                buf.putInt(17)
+                FfiConverterLong.write(value.`processBytes`, buf)
+                Unit
+            }
+            is ArenaAction.ArenaBackground -> {
+                buf.putInt(18)
+                Unit
+            }
+            is ArenaAction.ArenaForeground -> {
+                buf.putInt(19)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+sealed class ArenaEffect {
+    
+    data class PersistConfig(
+        val `json`: kotlin.String) : ArenaEffect()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class PresentFrame(
+        val `packed`: kotlin.String) : ArenaEffect()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeArenaEffect : FfiConverterRustBuffer<ArenaEffect>{
+    override fun read(buf: ByteBuffer): ArenaEffect {
+        return when(buf.getInt()) {
+            1 -> ArenaEffect.PersistConfig(
+                FfiConverterString.read(buf),
+                )
+            2 -> ArenaEffect.PresentFrame(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: ArenaEffect): ULong = when(value) {
+        is ArenaEffect.PersistConfig -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`json`)
+            )
+        }
+        is ArenaEffect.PresentFrame -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`packed`)
+            )
+        }
+    }
+
+    override fun write(value: ArenaEffect, buf: ByteBuffer) {
+        when(value) {
+            is ArenaEffect.PersistConfig -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`json`, buf)
+                Unit
+            }
+            is ArenaEffect.PresentFrame -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`packed`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+sealed class BenchmarkAction {
+    
+    data class BenchmarksSelectPreset(
+        val `id`: kotlin.String) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetInitialBalls(
+        val `count`: kotlin.Int) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetMaxBalls(
+        val `count`: kotlin.Int) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetBallSpeed(
+        val `speed`: kotlin.Double) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetBallRadius(
+        val `radius`: kotlin.Double) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetDuplication(
+        val `count`: kotlin.Int) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetDuration(
+        val `seconds`: kotlin.Double) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetSeed(
+        val `seed`: kotlin.Long) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetBallCollisions(
+        val `enabled`: kotlin.Boolean) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetTrails(
+        val `enabled`: kotlin.Boolean) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetGlow(
+        val `enabled`: kotlin.Boolean) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetWallDuplication(
+        val `enabled`: kotlin.Boolean) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSetHost(
+        val `platform`: kotlin.String, 
+        val `device`: kotlin.String, 
+        val `os`: kotlin.String, 
+        val `backend`: kotlin.String, 
+        val `appVersion`: kotlin.String) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object BenchmarksStart : BenchmarkAction()
+    
+    
+    object BenchmarksStop : BenchmarkAction()
+    
+    
+    data class BenchmarksTick(
+        val `dtMs`: kotlin.Double, 
+        val `frameMs`: kotlin.Double) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSelectLeft(
+        val `id`: kotlin.String) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class BenchmarksSelectRight(
+        val `id`: kotlin.String) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object BenchmarksCompare : BenchmarkAction()
+    
+    
+    object BenchmarksClearHistory : BenchmarkAction()
+    
+    
+    data class BenchmarksReportMemory(
+        val `processBytes`: kotlin.Long) : BenchmarkAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object BenchmarksBackground : BenchmarkAction()
+    
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeBenchmarkAction : FfiConverterRustBuffer<BenchmarkAction>{
+    override fun read(buf: ByteBuffer): BenchmarkAction {
+        return when(buf.getInt()) {
+            1 -> BenchmarkAction.BenchmarksSelectPreset(
+                FfiConverterString.read(buf),
+                )
+            2 -> BenchmarkAction.BenchmarksSetInitialBalls(
+                FfiConverterInt.read(buf),
+                )
+            3 -> BenchmarkAction.BenchmarksSetMaxBalls(
+                FfiConverterInt.read(buf),
+                )
+            4 -> BenchmarkAction.BenchmarksSetBallSpeed(
+                FfiConverterDouble.read(buf),
+                )
+            5 -> BenchmarkAction.BenchmarksSetBallRadius(
+                FfiConverterDouble.read(buf),
+                )
+            6 -> BenchmarkAction.BenchmarksSetDuplication(
+                FfiConverterInt.read(buf),
+                )
+            7 -> BenchmarkAction.BenchmarksSetDuration(
+                FfiConverterDouble.read(buf),
+                )
+            8 -> BenchmarkAction.BenchmarksSetSeed(
+                FfiConverterLong.read(buf),
+                )
+            9 -> BenchmarkAction.BenchmarksSetBallCollisions(
+                FfiConverterBoolean.read(buf),
+                )
+            10 -> BenchmarkAction.BenchmarksSetTrails(
+                FfiConverterBoolean.read(buf),
+                )
+            11 -> BenchmarkAction.BenchmarksSetGlow(
+                FfiConverterBoolean.read(buf),
+                )
+            12 -> BenchmarkAction.BenchmarksSetWallDuplication(
+                FfiConverterBoolean.read(buf),
+                )
+            13 -> BenchmarkAction.BenchmarksSetHost(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                )
+            14 -> BenchmarkAction.BenchmarksStart
+            15 -> BenchmarkAction.BenchmarksStop
+            16 -> BenchmarkAction.BenchmarksTick(
+                FfiConverterDouble.read(buf),
+                FfiConverterDouble.read(buf),
+                )
+            17 -> BenchmarkAction.BenchmarksSelectLeft(
+                FfiConverterString.read(buf),
+                )
+            18 -> BenchmarkAction.BenchmarksSelectRight(
+                FfiConverterString.read(buf),
+                )
+            19 -> BenchmarkAction.BenchmarksCompare
+            20 -> BenchmarkAction.BenchmarksClearHistory
+            21 -> BenchmarkAction.BenchmarksReportMemory(
+                FfiConverterLong.read(buf),
+                )
+            22 -> BenchmarkAction.BenchmarksBackground
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: BenchmarkAction): ULong = when(value) {
+        is BenchmarkAction.BenchmarksSelectPreset -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`id`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetInitialBalls -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterInt.allocationSize(value.`count`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetMaxBalls -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterInt.allocationSize(value.`count`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetBallSpeed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`speed`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetBallRadius -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`radius`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetDuplication -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterInt.allocationSize(value.`count`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetDuration -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`seconds`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetSeed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterLong.allocationSize(value.`seed`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetBallCollisions -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetTrails -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetGlow -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetWallDuplication -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`enabled`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSetHost -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`platform`)
+                + FfiConverterString.allocationSize(value.`device`)
+                + FfiConverterString.allocationSize(value.`os`)
+                + FfiConverterString.allocationSize(value.`backend`)
+                + FfiConverterString.allocationSize(value.`appVersion`)
+            )
+        }
+        is BenchmarkAction.BenchmarksStart -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is BenchmarkAction.BenchmarksStop -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is BenchmarkAction.BenchmarksTick -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterDouble.allocationSize(value.`dtMs`)
+                + FfiConverterDouble.allocationSize(value.`frameMs`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSelectLeft -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`id`)
+            )
+        }
+        is BenchmarkAction.BenchmarksSelectRight -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`id`)
+            )
+        }
+        is BenchmarkAction.BenchmarksCompare -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is BenchmarkAction.BenchmarksClearHistory -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is BenchmarkAction.BenchmarksReportMemory -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterLong.allocationSize(value.`processBytes`)
+            )
+        }
+        is BenchmarkAction.BenchmarksBackground -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+    }
+
+    override fun write(value: BenchmarkAction, buf: ByteBuffer) {
+        when(value) {
+            is BenchmarkAction.BenchmarksSelectPreset -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`id`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetInitialBalls -> {
+                buf.putInt(2)
+                FfiConverterInt.write(value.`count`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetMaxBalls -> {
+                buf.putInt(3)
+                FfiConverterInt.write(value.`count`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetBallSpeed -> {
+                buf.putInt(4)
+                FfiConverterDouble.write(value.`speed`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetBallRadius -> {
+                buf.putInt(5)
+                FfiConverterDouble.write(value.`radius`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetDuplication -> {
+                buf.putInt(6)
+                FfiConverterInt.write(value.`count`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetDuration -> {
+                buf.putInt(7)
+                FfiConverterDouble.write(value.`seconds`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetSeed -> {
+                buf.putInt(8)
+                FfiConverterLong.write(value.`seed`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetBallCollisions -> {
+                buf.putInt(9)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetTrails -> {
+                buf.putInt(10)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetGlow -> {
+                buf.putInt(11)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetWallDuplication -> {
+                buf.putInt(12)
+                FfiConverterBoolean.write(value.`enabled`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSetHost -> {
+                buf.putInt(13)
+                FfiConverterString.write(value.`platform`, buf)
+                FfiConverterString.write(value.`device`, buf)
+                FfiConverterString.write(value.`os`, buf)
+                FfiConverterString.write(value.`backend`, buf)
+                FfiConverterString.write(value.`appVersion`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksStart -> {
+                buf.putInt(14)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksStop -> {
+                buf.putInt(15)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksTick -> {
+                buf.putInt(16)
+                FfiConverterDouble.write(value.`dtMs`, buf)
+                FfiConverterDouble.write(value.`frameMs`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSelectLeft -> {
+                buf.putInt(17)
+                FfiConverterString.write(value.`id`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksSelectRight -> {
+                buf.putInt(18)
+                FfiConverterString.write(value.`id`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksCompare -> {
+                buf.putInt(19)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksClearHistory -> {
+                buf.putInt(20)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksReportMemory -> {
+                buf.putInt(21)
+                FfiConverterLong.write(value.`processBytes`, buf)
+                Unit
+            }
+            is BenchmarkAction.BenchmarksBackground -> {
+                buf.putInt(22)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+sealed class BenchmarkEffect {
+    
+    data class PersistHistory(
+        val `json`: kotlin.String) : BenchmarkEffect()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class PresentFrame(
+        val `packed`: kotlin.String) : BenchmarkEffect()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeBenchmarkEffect : FfiConverterRustBuffer<BenchmarkEffect>{
+    override fun read(buf: ByteBuffer): BenchmarkEffect {
+        return when(buf.getInt()) {
+            1 -> BenchmarkEffect.PersistHistory(
+                FfiConverterString.read(buf),
+                )
+            2 -> BenchmarkEffect.PresentFrame(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: BenchmarkEffect): ULong = when(value) {
+        is BenchmarkEffect.PersistHistory -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`json`)
+            )
+        }
+        is BenchmarkEffect.PresentFrame -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`packed`)
+            )
+        }
+    }
+
+    override fun write(value: BenchmarkEffect, buf: ByteBuffer) {
+        when(value) {
+            is BenchmarkEffect.PersistHistory -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`json`, buf)
+                Unit
+            }
+            is BenchmarkEffect.PresentFrame -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`packed`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
     }
 }
 
@@ -4278,6 +6858,34 @@ public object FfiConverterOptionalTypePlatformStorage: FfiConverterRustBuffer<Pl
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeBenchmarkRecordView: FfiConverterRustBuffer<List<BenchmarkRecordView>> {
+    override fun read(buf: ByteBuffer): List<BenchmarkRecordView> {
+        val len = buf.getInt()
+        return List<BenchmarkRecordView>(len) {
+            FfiConverterTypeBenchmarkRecordView.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<BenchmarkRecordView>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeBenchmarkRecordView.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<BenchmarkRecordView>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeBenchmarkRecordView.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeLogicHttpHeader: FfiConverterRustBuffer<List<LogicHttpHeader>> {
     override fun read(buf: ByteBuffer): List<LogicHttpHeader> {
         val len = buf.getInt()
@@ -4324,6 +6932,62 @@ public object FfiConverterSequenceTypeAppearance: FfiConverterRustBuffer<List<Ap
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeAppearance.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeArenaEffect: FfiConverterRustBuffer<List<ArenaEffect>> {
+    override fun read(buf: ByteBuffer): List<ArenaEffect> {
+        val len = buf.getInt()
+        return List<ArenaEffect>(len) {
+            FfiConverterTypeArenaEffect.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ArenaEffect>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeArenaEffect.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ArenaEffect>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeArenaEffect.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeBenchmarkEffect: FfiConverterRustBuffer<List<BenchmarkEffect>> {
+    override fun read(buf: ByteBuffer): List<BenchmarkEffect> {
+        val len = buf.getInt()
+        return List<BenchmarkEffect>(len) {
+            FfiConverterTypeBenchmarkEffect.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<BenchmarkEffect>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeBenchmarkEffect.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<BenchmarkEffect>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeBenchmarkEffect.write(it, buf)
         }
     }
 }
@@ -4395,6 +7059,499 @@ public object FfiConverterSequenceTypeSettingsEffect: FfiConverterRustBuffer<Lis
     )
     }
     
+ fun `arenaBackground`(): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_background(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `arenaForeground`(): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_foreground(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `arenaLoad`(`storedConfig`: kotlin.String?): ArenaState {
+            return FfiConverterTypeArenaState.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_load(
+    
+        
+        FfiConverterOptionalString.lower(`storedConfig`),_status)
+}
+    )
+    }
+    
+ fun `arenaPause`(): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_pause(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `arenaReduce`(`state`: ArenaState, `action`: ArenaAction): ArenaStep {
+            return FfiConverterTypeArenaStep.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_reduce(
+    
+        
+        FfiConverterTypeArenaState.lower(`state`),
+        FfiConverterTypeArenaAction.lower(`action`),_status)
+}
+    )
+    }
+    
+ fun `arenaReportMemory`(`processBytes`: kotlin.Long): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_report_memory(
+    
+        
+        FfiConverterLong.lower(`processBytes`),_status)
+}
+    )
+    }
+    
+ fun `arenaReset`(): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_reset(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `arenaResume`(): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_resume(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `arenaSetArenaSize`(`width`: kotlin.Double, `height`: kotlin.Double): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_arena_size(
+    
+        
+        FfiConverterDouble.lower(`width`),
+        FfiConverterDouble.lower(`height`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetBallCollisions`(`enabled`: kotlin.Boolean): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_ball_collisions(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetBallRadius`(`radius`: kotlin.Double): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_ball_radius(
+    
+        
+        FfiConverterDouble.lower(`radius`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetBallSpeed`(`speed`: kotlin.Double): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_ball_speed(
+    
+        
+        FfiConverterDouble.lower(`speed`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetDuplication`(`count`: kotlin.Int): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_duplication(
+    
+        
+        FfiConverterInt.lower(`count`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetGlow`(`enabled`: kotlin.Boolean): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_glow(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetInitialBalls`(`count`: kotlin.Int): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_initial_balls(
+    
+        
+        FfiConverterInt.lower(`count`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetMaxBalls`(`count`: kotlin.Int): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_max_balls(
+    
+        
+        FfiConverterInt.lower(`count`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetSeed`(`seed`: kotlin.Long): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_seed(
+    
+        
+        FfiConverterLong.lower(`seed`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetTrails`(`enabled`: kotlin.Boolean): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_trails(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `arenaSetWallDuplication`(`enabled`: kotlin.Boolean): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_set_wall_duplication(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `arenaStart`(): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_start(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `arenaTick`(`dtMs`: kotlin.Double, `frameMs`: kotlin.Double): ArenaAction {
+            return FfiConverterTypeArenaAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_arena_tick(
+    
+        
+        FfiConverterDouble.lower(`dtMs`),
+        FfiConverterDouble.lower(`frameMs`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksBackground`(): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_background(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `benchmarksClearHistory`(): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_clear_history(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `benchmarksCompare`(): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_compare(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `benchmarksLoad`(`storedHistory`: kotlin.String?): BenchmarkState {
+            return FfiConverterTypeBenchmarkState.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_load(
+    
+        
+        FfiConverterOptionalString.lower(`storedHistory`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksReduce`(`state`: BenchmarkState, `action`: BenchmarkAction): BenchmarkStep {
+            return FfiConverterTypeBenchmarkStep.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_reduce(
+    
+        
+        FfiConverterTypeBenchmarkState.lower(`state`),
+        FfiConverterTypeBenchmarkAction.lower(`action`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksReportMemory`(`processBytes`: kotlin.Long): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_report_memory(
+    
+        
+        FfiConverterLong.lower(`processBytes`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSelectLeft`(`id`: kotlin.String): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_select_left(
+    
+        
+        FfiConverterString.lower(`id`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSelectPreset`(`id`: kotlin.String): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_select_preset(
+    
+        
+        FfiConverterString.lower(`id`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSelectRight`(`id`: kotlin.String): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_select_right(
+    
+        
+        FfiConverterString.lower(`id`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetBallCollisions`(`enabled`: kotlin.Boolean): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_ball_collisions(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetBallRadius`(`radius`: kotlin.Double): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_ball_radius(
+    
+        
+        FfiConverterDouble.lower(`radius`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetBallSpeed`(`speed`: kotlin.Double): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_ball_speed(
+    
+        
+        FfiConverterDouble.lower(`speed`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetDuplication`(`count`: kotlin.Int): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_duplication(
+    
+        
+        FfiConverterInt.lower(`count`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetDuration`(`seconds`: kotlin.Double): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_duration(
+    
+        
+        FfiConverterDouble.lower(`seconds`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetGlow`(`enabled`: kotlin.Boolean): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_glow(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetHost`(`platform`: kotlin.String, `device`: kotlin.String, `os`: kotlin.String, `backend`: kotlin.String, `appVersion`: kotlin.String): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_host(
+    
+        
+        FfiConverterString.lower(`platform`),
+        FfiConverterString.lower(`device`),
+        FfiConverterString.lower(`os`),
+        FfiConverterString.lower(`backend`),
+        FfiConverterString.lower(`appVersion`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetInitialBalls`(`count`: kotlin.Int): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_initial_balls(
+    
+        
+        FfiConverterInt.lower(`count`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetMaxBalls`(`count`: kotlin.Int): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_max_balls(
+    
+        
+        FfiConverterInt.lower(`count`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetSeed`(`seed`: kotlin.Long): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_seed(
+    
+        
+        FfiConverterLong.lower(`seed`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetTrails`(`enabled`: kotlin.Boolean): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_trails(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksSetWallDuplication`(`enabled`: kotlin.Boolean): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_set_wall_duplication(
+    
+        
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    )
+    }
+    
+ fun `benchmarksStart`(): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_start(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `benchmarksStop`(): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_stop(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `benchmarksTick`(`dtMs`: kotlin.Double, `frameMs`: kotlin.Double): BenchmarkAction {
+            return FfiConverterTypeBenchmarkAction.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_benchmarks_tick(
+    
+        
+        FfiConverterDouble.lower(`dtMs`),
+        FfiConverterDouble.lower(`frameMs`),_status)
+}
+    )
+    }
+    
  fun `configureLogicPlugins`(`plugin`: PlatformPlugin?)
         = 
     uniffiRustCall() { _status ->
@@ -4416,6 +7573,27 @@ public object FfiConverterSequenceTypeSettingsEffect: FfiConverterRustBuffer<Lis
         FfiConverterOptionalTypePlatformStorage.lower(`storage`),_status)
 }
     
+    
+ fun `engineVersion`(): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_engine_version(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `historyViews`(`history`: kotlin.String): List<BenchmarkRecordView> {
+            return FfiConverterSequenceTypeBenchmarkRecordView.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_history_views(
+    
+        
+        FfiConverterString.lower(`history`),_status)
+}
+    )
+    }
     
  fun `realtimeHandle`(`eventJson`: kotlin.String, `nowMs`: kotlin.Long): kotlin.String {
             return FfiConverterString.lift(

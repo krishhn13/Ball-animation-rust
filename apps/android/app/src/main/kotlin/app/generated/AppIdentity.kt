@@ -3,7 +3,7 @@ package app.generated
 
 /** The app's name, identifier and version, shared with the iOS and web apps. */
 object AppIdentity {
-    const val NAME = "Animation Tester Rust"
+    const val NAME = "Ball Multiplication Arena"
     const val ID = "com.example.animationtesterrust"
     const val VERSION = "1.0.0"
     const val BUILD = 1

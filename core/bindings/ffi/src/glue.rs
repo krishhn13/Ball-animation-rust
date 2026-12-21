@@ -305,6 +305,284 @@ impl SettingsStep {
     }
 }
 
+#[derive(uniffi::Record)]
+pub struct ArenaState {
+    pub status: String,
+    pub initialBalls: i32,
+    pub ballSpeed: f64,
+    pub ballRadius: f64,
+    pub maxBalls: i32,
+    pub duplication: i32,
+    pub trails: bool,
+    pub glow: bool,
+    pub ballCollisions: bool,
+    pub wallDuplication: bool,
+    pub seed: i64,
+    pub arenaWidth: f64,
+    pub arenaHeight: f64,
+    pub activeBalls: i32,
+    pub totalCreated: i32,
+    pub wallCollisions: i32,
+    pub fps: f64,
+    pub avgFrameMs: f64,
+    pub p95FrameMs: f64,
+    pub minFps: f64,
+    pub maxFps: f64,
+    pub runtimeMs: f64,
+    pub memoryLabel: String,
+    pub configError: bool,
+    pub fpsHistory: String,
+    pub ballsHistory: String,
+    pub frameHistory: String,
+}
+
+impl ArenaState {
+    fn into_logic(self) -> app::ArenaState {
+        app::ArenaState {
+            status: self.status,
+            initialBalls: self.initialBalls,
+            ballSpeed: self.ballSpeed,
+            ballRadius: self.ballRadius,
+            maxBalls: self.maxBalls,
+            duplication: self.duplication,
+            trails: self.trails,
+            glow: self.glow,
+            ballCollisions: self.ballCollisions,
+            wallDuplication: self.wallDuplication,
+            seed: self.seed,
+            arenaWidth: self.arenaWidth,
+            arenaHeight: self.arenaHeight,
+            activeBalls: self.activeBalls,
+            totalCreated: self.totalCreated,
+            wallCollisions: self.wallCollisions,
+            fps: self.fps,
+            avgFrameMs: self.avgFrameMs,
+            p95FrameMs: self.p95FrameMs,
+            minFps: self.minFps,
+            maxFps: self.maxFps,
+            runtimeMs: self.runtimeMs,
+            memoryLabel: self.memoryLabel,
+            configError: self.configError,
+            fpsHistory: self.fpsHistory,
+            ballsHistory: self.ballsHistory,
+            frameHistory: self.frameHistory,
+        }
+    }
+
+    fn from_logic(value: app::ArenaState) -> Self {
+        Self {
+            status: value.status,
+            initialBalls: value.initialBalls,
+            ballSpeed: value.ballSpeed,
+            ballRadius: value.ballRadius,
+            maxBalls: value.maxBalls,
+            duplication: value.duplication,
+            trails: value.trails,
+            glow: value.glow,
+            ballCollisions: value.ballCollisions,
+            wallDuplication: value.wallDuplication,
+            seed: value.seed,
+            arenaWidth: value.arenaWidth,
+            arenaHeight: value.arenaHeight,
+            activeBalls: value.activeBalls,
+            totalCreated: value.totalCreated,
+            wallCollisions: value.wallCollisions,
+            fps: value.fps,
+            avgFrameMs: value.avgFrameMs,
+            p95FrameMs: value.p95FrameMs,
+            minFps: value.minFps,
+            maxFps: value.maxFps,
+            runtimeMs: value.runtimeMs,
+            memoryLabel: value.memoryLabel,
+            configError: value.configError,
+            fpsHistory: value.fpsHistory,
+            ballsHistory: value.ballsHistory,
+            frameHistory: value.frameHistory,
+        }
+    }
+}
+
+#[derive(uniffi::Record)]
+pub struct ArenaStep {
+    pub state: ArenaState,
+    pub effects: Vec<ArenaEffect>,
+}
+
+impl ArenaStep {
+    fn into_logic(self) -> app::ArenaStep {
+        app::ArenaStep {
+            state: ArenaState::into_logic(self.state),
+            effects: self.effects.into_iter().map(|value| ArenaEffect::into_logic(value)).collect(),
+        }
+    }
+
+    fn from_logic(value: app::ArenaStep) -> Self {
+        Self {
+            state: ArenaState::from_logic(value.state),
+            effects: value.effects.into_iter().map(|value| ArenaEffect::from_logic(value)).collect(),
+        }
+    }
+}
+
+#[derive(uniffi::Record)]
+pub struct BenchmarkRecordView {
+    pub id: String,
+    pub preset: String,
+    pub initialBalls: i32,
+    pub peakBalls: i32,
+    pub avgFps: f64,
+    pub p95FrameMs: f64,
+    pub seed: i64,
+    pub durationS: f64,
+    pub platform: String,
+}
+
+impl BenchmarkRecordView {
+    fn into_logic(self) -> app::BenchmarkRecordView {
+        app::BenchmarkRecordView {
+            id: self.id,
+            preset: self.preset,
+            initialBalls: self.initialBalls,
+            peakBalls: self.peakBalls,
+            avgFps: self.avgFps,
+            p95FrameMs: self.p95FrameMs,
+            seed: self.seed,
+            durationS: self.durationS,
+            platform: self.platform,
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkRecordView) -> Self {
+        Self {
+            id: value.id,
+            preset: value.preset,
+            initialBalls: value.initialBalls,
+            peakBalls: value.peakBalls,
+            avgFps: value.avgFps,
+            p95FrameMs: value.p95FrameMs,
+            seed: value.seed,
+            durationS: value.durationS,
+            platform: value.platform,
+        }
+    }
+}
+
+#[derive(uniffi::Record)]
+pub struct BenchmarkState {
+    pub status: String,
+    pub preset: String,
+    pub initialBalls: i32,
+    pub maxBalls: i32,
+    pub ballSpeed: f64,
+    pub ballRadius: f64,
+    pub duplication: i32,
+    pub durationS: f64,
+    pub seed: i64,
+    pub ballCollisions: bool,
+    pub trails: bool,
+    pub glow: bool,
+    pub wallDuplication: bool,
+    pub progress: f64,
+    pub configError: bool,
+    pub historyError: bool,
+    pub reportJson: String,
+    pub history: String,
+    pub compareLeft: String,
+    pub compareRight: String,
+    pub comparable: bool,
+    pub fpsDelta: f64,
+    pub p95Delta: f64,
+    pub peakDelta: i32,
+    pub simDelta: f64,
+    pub memoryDelta: String,
+}
+
+impl BenchmarkState {
+    fn into_logic(self) -> app::BenchmarkState {
+        app::BenchmarkState {
+            status: self.status,
+            preset: self.preset,
+            initialBalls: self.initialBalls,
+            maxBalls: self.maxBalls,
+            ballSpeed: self.ballSpeed,
+            ballRadius: self.ballRadius,
+            duplication: self.duplication,
+            durationS: self.durationS,
+            seed: self.seed,
+            ballCollisions: self.ballCollisions,
+            trails: self.trails,
+            glow: self.glow,
+            wallDuplication: self.wallDuplication,
+            progress: self.progress,
+            configError: self.configError,
+            historyError: self.historyError,
+            reportJson: self.reportJson,
+            history: self.history,
+            compareLeft: self.compareLeft,
+            compareRight: self.compareRight,
+            comparable: self.comparable,
+            fpsDelta: self.fpsDelta,
+            p95Delta: self.p95Delta,
+            peakDelta: self.peakDelta,
+            simDelta: self.simDelta,
+            memoryDelta: self.memoryDelta,
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkState) -> Self {
+        Self {
+            status: value.status,
+            preset: value.preset,
+            initialBalls: value.initialBalls,
+            maxBalls: value.maxBalls,
+            ballSpeed: value.ballSpeed,
+            ballRadius: value.ballRadius,
+            duplication: value.duplication,
+            durationS: value.durationS,
+            seed: value.seed,
+            ballCollisions: value.ballCollisions,
+            trails: value.trails,
+            glow: value.glow,
+            wallDuplication: value.wallDuplication,
+            progress: value.progress,
+            configError: value.configError,
+            historyError: value.historyError,
+            reportJson: value.reportJson,
+            history: value.history,
+            compareLeft: value.compareLeft,
+            compareRight: value.compareRight,
+            comparable: value.comparable,
+            fpsDelta: value.fpsDelta,
+            p95Delta: value.p95Delta,
+            peakDelta: value.peakDelta,
+            simDelta: value.simDelta,
+            memoryDelta: value.memoryDelta,
+        }
+    }
+}
+
+#[derive(uniffi::Record)]
+pub struct BenchmarkStep {
+    pub state: BenchmarkState,
+    pub effects: Vec<BenchmarkEffect>,
+}
+
+impl BenchmarkStep {
+    fn into_logic(self) -> app::BenchmarkStep {
+        app::BenchmarkStep {
+            state: BenchmarkState::into_logic(self.state),
+            effects: self.effects.into_iter().map(|value| BenchmarkEffect::into_logic(value)).collect(),
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkStep) -> Self {
+        Self {
+            state: BenchmarkState::from_logic(value.state),
+            effects: value.effects.into_iter().map(|value| BenchmarkEffect::from_logic(value)).collect(),
+        }
+    }
+}
+
 #[derive(uniffi::Enum)]
 pub enum Appearance {
     System,
@@ -368,6 +646,253 @@ impl SettingsEffect {
     }
 }
 
+#[derive(uniffi::Enum)]
+pub enum ArenaAction {
+    ArenaStart,
+    ArenaPause,
+    ArenaResume,
+    ArenaReset,
+    ArenaSetInitialBalls { count: i32 },
+    ArenaSetBallSpeed { speed: f64 },
+    ArenaSetBallRadius { radius: f64 },
+    ArenaSetMaxBalls { count: i32 },
+    ArenaSetDuplication { count: i32 },
+    ArenaSetTrails { enabled: bool },
+    ArenaSetGlow { enabled: bool },
+    ArenaSetBallCollisions { enabled: bool },
+    ArenaSetWallDuplication { enabled: bool },
+    ArenaSetSeed { seed: i64 },
+    ArenaSetArenaSize { width: f64, height: f64 },
+    ArenaTick { dt_ms: f64, frame_ms: f64 },
+    ArenaReportMemory { process_bytes: i64 },
+    ArenaBackground,
+    ArenaForeground,
+}
+
+impl ArenaAction {
+    fn into_logic(self) -> app::ArenaAction {
+        match self {
+            Self::ArenaStart => app::ArenaAction::ArenaStart,
+            Self::ArenaPause => app::ArenaAction::ArenaPause,
+            Self::ArenaResume => app::ArenaAction::ArenaResume,
+            Self::ArenaReset => app::ArenaAction::ArenaReset,
+            Self::ArenaSetInitialBalls { count } => app::ArenaAction::ArenaSetInitialBalls { count: count },
+            Self::ArenaSetBallSpeed { speed } => app::ArenaAction::ArenaSetBallSpeed { speed: speed },
+            Self::ArenaSetBallRadius { radius } => app::ArenaAction::ArenaSetBallRadius { radius: radius },
+            Self::ArenaSetMaxBalls { count } => app::ArenaAction::ArenaSetMaxBalls { count: count },
+            Self::ArenaSetDuplication { count } => app::ArenaAction::ArenaSetDuplication { count: count },
+            Self::ArenaSetTrails { enabled } => app::ArenaAction::ArenaSetTrails { enabled: enabled },
+            Self::ArenaSetGlow { enabled } => app::ArenaAction::ArenaSetGlow { enabled: enabled },
+            Self::ArenaSetBallCollisions { enabled } => app::ArenaAction::ArenaSetBallCollisions { enabled: enabled },
+            Self::ArenaSetWallDuplication { enabled } => app::ArenaAction::ArenaSetWallDuplication { enabled: enabled },
+            Self::ArenaSetSeed { seed } => app::ArenaAction::ArenaSetSeed { seed: seed },
+            Self::ArenaSetArenaSize { width, height } => app::ArenaAction::ArenaSetArenaSize { width: width, height: height },
+            Self::ArenaTick { dt_ms, frame_ms } => app::ArenaAction::ArenaTick { dt_ms: dt_ms, frame_ms: frame_ms },
+            Self::ArenaReportMemory { process_bytes } => app::ArenaAction::ArenaReportMemory { process_bytes: process_bytes },
+            Self::ArenaBackground => app::ArenaAction::ArenaBackground,
+            Self::ArenaForeground => app::ArenaAction::ArenaForeground,
+        }
+    }
+
+    fn from_logic(value: app::ArenaAction) -> Self {
+        match value {
+            app::ArenaAction::ArenaStart => Self::ArenaStart,
+            app::ArenaAction::ArenaPause => Self::ArenaPause,
+            app::ArenaAction::ArenaResume => Self::ArenaResume,
+            app::ArenaAction::ArenaReset => Self::ArenaReset,
+            app::ArenaAction::ArenaSetInitialBalls { count } => Self::ArenaSetInitialBalls { count: count },
+            app::ArenaAction::ArenaSetBallSpeed { speed } => Self::ArenaSetBallSpeed { speed: speed },
+            app::ArenaAction::ArenaSetBallRadius { radius } => Self::ArenaSetBallRadius { radius: radius },
+            app::ArenaAction::ArenaSetMaxBalls { count } => Self::ArenaSetMaxBalls { count: count },
+            app::ArenaAction::ArenaSetDuplication { count } => Self::ArenaSetDuplication { count: count },
+            app::ArenaAction::ArenaSetTrails { enabled } => Self::ArenaSetTrails { enabled: enabled },
+            app::ArenaAction::ArenaSetGlow { enabled } => Self::ArenaSetGlow { enabled: enabled },
+            app::ArenaAction::ArenaSetBallCollisions { enabled } => Self::ArenaSetBallCollisions { enabled: enabled },
+            app::ArenaAction::ArenaSetWallDuplication { enabled } => Self::ArenaSetWallDuplication { enabled: enabled },
+            app::ArenaAction::ArenaSetSeed { seed } => Self::ArenaSetSeed { seed: seed },
+            app::ArenaAction::ArenaSetArenaSize { width, height } => Self::ArenaSetArenaSize { width: width, height: height },
+            app::ArenaAction::ArenaTick { dt_ms, frame_ms } => Self::ArenaTick { dt_ms: dt_ms, frame_ms: frame_ms },
+            app::ArenaAction::ArenaReportMemory { process_bytes } => Self::ArenaReportMemory { process_bytes: process_bytes },
+            app::ArenaAction::ArenaBackground => Self::ArenaBackground,
+            app::ArenaAction::ArenaForeground => Self::ArenaForeground,
+        }
+    }
+}
+
+#[derive(uniffi::Enum)]
+pub enum ArenaEffect {
+    PersistConfig { json: String },
+    PresentFrame { packed: String },
+}
+
+impl ArenaEffect {
+    fn into_logic(self) -> app::ArenaEffect {
+        match self {
+            Self::PersistConfig { json } => app::ArenaEffect::PersistConfig { json: json },
+            Self::PresentFrame { packed } => app::ArenaEffect::PresentFrame { packed: packed },
+        }
+    }
+
+    fn from_logic(value: app::ArenaEffect) -> Self {
+        match value {
+            app::ArenaEffect::PersistConfig { json } => Self::PersistConfig { json: json },
+            app::ArenaEffect::PresentFrame { packed } => Self::PresentFrame { packed: packed },
+        }
+    }
+}
+
+#[derive(uniffi::Enum)]
+pub enum BenchmarkAction {
+    BenchmarksSelectPreset { id: String },
+    BenchmarksSetInitialBalls { count: i32 },
+    BenchmarksSetMaxBalls { count: i32 },
+    BenchmarksSetBallSpeed { speed: f64 },
+    BenchmarksSetBallRadius { radius: f64 },
+    BenchmarksSetDuplication { count: i32 },
+    BenchmarksSetDuration { seconds: f64 },
+    BenchmarksSetSeed { seed: i64 },
+    BenchmarksSetBallCollisions { enabled: bool },
+    BenchmarksSetTrails { enabled: bool },
+    BenchmarksSetGlow { enabled: bool },
+    BenchmarksSetWallDuplication { enabled: bool },
+    BenchmarksSetHost { platform: String, device: String, os: String, backend: String, app_version: String },
+    BenchmarksStart,
+    BenchmarksStop,
+    BenchmarksTick { dt_ms: f64, frame_ms: f64 },
+    BenchmarksSelectLeft { id: String },
+    BenchmarksSelectRight { id: String },
+    BenchmarksCompare,
+    BenchmarksClearHistory,
+    BenchmarksReportMemory { process_bytes: i64 },
+    BenchmarksBackground,
+}
+
+impl BenchmarkAction {
+    fn into_logic(self) -> app::BenchmarkAction {
+        match self {
+            Self::BenchmarksSelectPreset { id } => app::BenchmarkAction::BenchmarksSelectPreset { id: id },
+            Self::BenchmarksSetInitialBalls { count } => app::BenchmarkAction::BenchmarksSetInitialBalls { count: count },
+            Self::BenchmarksSetMaxBalls { count } => app::BenchmarkAction::BenchmarksSetMaxBalls { count: count },
+            Self::BenchmarksSetBallSpeed { speed } => app::BenchmarkAction::BenchmarksSetBallSpeed { speed: speed },
+            Self::BenchmarksSetBallRadius { radius } => app::BenchmarkAction::BenchmarksSetBallRadius { radius: radius },
+            Self::BenchmarksSetDuplication { count } => app::BenchmarkAction::BenchmarksSetDuplication { count: count },
+            Self::BenchmarksSetDuration { seconds } => app::BenchmarkAction::BenchmarksSetDuration { seconds: seconds },
+            Self::BenchmarksSetSeed { seed } => app::BenchmarkAction::BenchmarksSetSeed { seed: seed },
+            Self::BenchmarksSetBallCollisions { enabled } => app::BenchmarkAction::BenchmarksSetBallCollisions { enabled: enabled },
+            Self::BenchmarksSetTrails { enabled } => app::BenchmarkAction::BenchmarksSetTrails { enabled: enabled },
+            Self::BenchmarksSetGlow { enabled } => app::BenchmarkAction::BenchmarksSetGlow { enabled: enabled },
+            Self::BenchmarksSetWallDuplication { enabled } => app::BenchmarkAction::BenchmarksSetWallDuplication { enabled: enabled },
+            Self::BenchmarksSetHost { platform, device, os, backend, app_version } => app::BenchmarkAction::BenchmarksSetHost { platform: platform, device: device, os: os, backend: backend, app_version: app_version },
+            Self::BenchmarksStart => app::BenchmarkAction::BenchmarksStart,
+            Self::BenchmarksStop => app::BenchmarkAction::BenchmarksStop,
+            Self::BenchmarksTick { dt_ms, frame_ms } => app::BenchmarkAction::BenchmarksTick { dt_ms: dt_ms, frame_ms: frame_ms },
+            Self::BenchmarksSelectLeft { id } => app::BenchmarkAction::BenchmarksSelectLeft { id: id },
+            Self::BenchmarksSelectRight { id } => app::BenchmarkAction::BenchmarksSelectRight { id: id },
+            Self::BenchmarksCompare => app::BenchmarkAction::BenchmarksCompare,
+            Self::BenchmarksClearHistory => app::BenchmarkAction::BenchmarksClearHistory,
+            Self::BenchmarksReportMemory { process_bytes } => app::BenchmarkAction::BenchmarksReportMemory { process_bytes: process_bytes },
+            Self::BenchmarksBackground => app::BenchmarkAction::BenchmarksBackground,
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkAction) -> Self {
+        match value {
+            app::BenchmarkAction::BenchmarksSelectPreset { id } => Self::BenchmarksSelectPreset { id: id },
+            app::BenchmarkAction::BenchmarksSetInitialBalls { count } => Self::BenchmarksSetInitialBalls { count: count },
+            app::BenchmarkAction::BenchmarksSetMaxBalls { count } => Self::BenchmarksSetMaxBalls { count: count },
+            app::BenchmarkAction::BenchmarksSetBallSpeed { speed } => Self::BenchmarksSetBallSpeed { speed: speed },
+            app::BenchmarkAction::BenchmarksSetBallRadius { radius } => Self::BenchmarksSetBallRadius { radius: radius },
+            app::BenchmarkAction::BenchmarksSetDuplication { count } => Self::BenchmarksSetDuplication { count: count },
+            app::BenchmarkAction::BenchmarksSetDuration { seconds } => Self::BenchmarksSetDuration { seconds: seconds },
+            app::BenchmarkAction::BenchmarksSetSeed { seed } => Self::BenchmarksSetSeed { seed: seed },
+            app::BenchmarkAction::BenchmarksSetBallCollisions { enabled } => Self::BenchmarksSetBallCollisions { enabled: enabled },
+            app::BenchmarkAction::BenchmarksSetTrails { enabled } => Self::BenchmarksSetTrails { enabled: enabled },
+            app::BenchmarkAction::BenchmarksSetGlow { enabled } => Self::BenchmarksSetGlow { enabled: enabled },
+            app::BenchmarkAction::BenchmarksSetWallDuplication { enabled } => Self::BenchmarksSetWallDuplication { enabled: enabled },
+            app::BenchmarkAction::BenchmarksSetHost { platform, device, os, backend, app_version } => Self::BenchmarksSetHost { platform: platform, device: device, os: os, backend: backend, app_version: app_version },
+            app::BenchmarkAction::BenchmarksStart => Self::BenchmarksStart,
+            app::BenchmarkAction::BenchmarksStop => Self::BenchmarksStop,
+            app::BenchmarkAction::BenchmarksTick { dt_ms, frame_ms } => Self::BenchmarksTick { dt_ms: dt_ms, frame_ms: frame_ms },
+            app::BenchmarkAction::BenchmarksSelectLeft { id } => Self::BenchmarksSelectLeft { id: id },
+            app::BenchmarkAction::BenchmarksSelectRight { id } => Self::BenchmarksSelectRight { id: id },
+            app::BenchmarkAction::BenchmarksCompare => Self::BenchmarksCompare,
+            app::BenchmarkAction::BenchmarksClearHistory => Self::BenchmarksClearHistory,
+            app::BenchmarkAction::BenchmarksReportMemory { process_bytes } => Self::BenchmarksReportMemory { process_bytes: process_bytes },
+            app::BenchmarkAction::BenchmarksBackground => Self::BenchmarksBackground,
+        }
+    }
+}
+
+#[derive(uniffi::Enum)]
+pub enum BenchmarkEffect {
+    PersistHistory { json: String },
+    PresentFrame { packed: String },
+}
+
+impl BenchmarkEffect {
+    fn into_logic(self) -> app::BenchmarkEffect {
+        match self {
+            Self::PersistHistory { json } => app::BenchmarkEffect::PersistHistory { json: json },
+            Self::PresentFrame { packed } => app::BenchmarkEffect::PresentFrame { packed: packed },
+        }
+    }
+
+    fn from_logic(value: app::BenchmarkEffect) -> Self {
+        match value {
+            app::BenchmarkEffect::PersistHistory { json } => Self::PersistHistory { json: json },
+            app::BenchmarkEffect::PresentFrame { packed } => Self::PresentFrame { packed: packed },
+        }
+    }
+}
+
+#[derive(uniffi::Object)]
+pub struct ArenaStore {
+    inner: std::sync::Mutex<app::ArenaStore>,
+}
+
+#[uniffi::export]
+impl ArenaStore {
+    #[uniffi::constructor]
+    pub fn new(stored_config: Option<String>) -> Self {
+        Self { inner: std::sync::Mutex::new(app::ArenaStore::new(stored_config.map(|value| value))) }
+    }
+
+    pub fn state(&self) -> ArenaState {
+        let guard = self.inner.lock().expect("logic store");
+        ArenaState::from_logic(guard.state())
+    }
+
+    pub fn dispatch(&self, action: ArenaAction) -> Vec<ArenaEffect> {
+        let mut guard = self.inner.lock().expect("logic store");
+        guard.dispatch(ArenaAction::into_logic(action)).into_iter().map(|value| ArenaEffect::from_logic(value)).collect()
+    }
+
+}
+
+#[derive(uniffi::Object)]
+pub struct BenchmarksStore {
+    inner: std::sync::Mutex<app::BenchmarksStore>,
+}
+
+#[uniffi::export]
+impl BenchmarksStore {
+    #[uniffi::constructor]
+    pub fn new(stored_history: Option<String>) -> Self {
+        Self { inner: std::sync::Mutex::new(app::BenchmarksStore::new(stored_history.map(|value| value))) }
+    }
+
+    pub fn state(&self) -> BenchmarkState {
+        let guard = self.inner.lock().expect("logic store");
+        BenchmarkState::from_logic(guard.state())
+    }
+
+    pub fn dispatch(&self, action: BenchmarkAction) -> Vec<BenchmarkEffect> {
+        let mut guard = self.inner.lock().expect("logic store");
+        guard.dispatch(BenchmarkAction::into_logic(action)).into_iter().map(|value| BenchmarkEffect::from_logic(value)).collect()
+    }
+
+}
+
 #[derive(uniffi::Object)]
 pub struct SettingsStore {
     inner: std::sync::Mutex<app::SettingsStore>,
@@ -420,5 +945,240 @@ pub fn settings_load(stored: Option<String>) -> SettingsState {
 #[uniffi::export]
 pub fn settings_reduce(state: SettingsState, action: SettingsAction) -> SettingsStep {
     SettingsStep::from_logic(app::settings_reduce(SettingsState::into_logic(state), SettingsAction::into_logic(action)))
+}
+
+#[uniffi::export]
+pub fn arena_background() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_background())
+}
+
+#[uniffi::export]
+pub fn arena_foreground() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_foreground())
+}
+
+#[uniffi::export]
+pub fn arena_load(stored_config: Option<String>) -> ArenaState {
+    ArenaState::from_logic(app::arena_load(stored_config.map(|value| value)))
+}
+
+#[uniffi::export]
+pub fn arena_pause() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_pause())
+}
+
+#[uniffi::export]
+pub fn arena_reduce(state: ArenaState, action: ArenaAction) -> ArenaStep {
+    ArenaStep::from_logic(app::arena_reduce(ArenaState::into_logic(state), ArenaAction::into_logic(action)))
+}
+
+#[uniffi::export]
+pub fn arena_report_memory(process_bytes: i64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_report_memory(process_bytes))
+}
+
+#[uniffi::export]
+pub fn arena_reset() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_reset())
+}
+
+#[uniffi::export]
+pub fn arena_resume() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_resume())
+}
+
+#[uniffi::export]
+pub fn arena_set_arena_size(width: f64, height: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_arena_size(width, height))
+}
+
+#[uniffi::export]
+pub fn arena_set_ball_collisions(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_ball_collisions(enabled))
+}
+
+#[uniffi::export]
+pub fn arena_set_ball_radius(radius: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_ball_radius(radius))
+}
+
+#[uniffi::export]
+pub fn arena_set_ball_speed(speed: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_ball_speed(speed))
+}
+
+#[uniffi::export]
+pub fn arena_set_duplication(count: i32) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_duplication(count))
+}
+
+#[uniffi::export]
+pub fn arena_set_glow(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_glow(enabled))
+}
+
+#[uniffi::export]
+pub fn arena_set_initial_balls(count: i32) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_initial_balls(count))
+}
+
+#[uniffi::export]
+pub fn arena_set_max_balls(count: i32) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_max_balls(count))
+}
+
+#[uniffi::export]
+pub fn arena_set_seed(seed: i64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_seed(seed))
+}
+
+#[uniffi::export]
+pub fn arena_set_trails(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_trails(enabled))
+}
+
+#[uniffi::export]
+pub fn arena_set_wall_duplication(enabled: bool) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_set_wall_duplication(enabled))
+}
+
+#[uniffi::export]
+pub fn arena_start() -> ArenaAction {
+    ArenaAction::from_logic(app::arena_start())
+}
+
+#[uniffi::export]
+pub fn arena_tick(dt_ms: f64, frame_ms: f64) -> ArenaAction {
+    ArenaAction::from_logic(app::arena_tick(dt_ms, frame_ms))
+}
+
+#[uniffi::export]
+pub fn benchmarks_background() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_background())
+}
+
+#[uniffi::export]
+pub fn benchmarks_clear_history() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_clear_history())
+}
+
+#[uniffi::export]
+pub fn benchmarks_compare() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_compare())
+}
+
+#[uniffi::export]
+pub fn benchmarks_load(stored_history: Option<String>) -> BenchmarkState {
+    BenchmarkState::from_logic(app::benchmarks_load(stored_history.map(|value| value)))
+}
+
+#[uniffi::export]
+pub fn benchmarks_reduce(state: BenchmarkState, action: BenchmarkAction) -> BenchmarkStep {
+    BenchmarkStep::from_logic(app::benchmarks_reduce(BenchmarkState::into_logic(state), BenchmarkAction::into_logic(action)))
+}
+
+#[uniffi::export]
+pub fn benchmarks_report_memory(process_bytes: i64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_report_memory(process_bytes))
+}
+
+#[uniffi::export]
+pub fn benchmarks_select_left(id: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_select_left(id))
+}
+
+#[uniffi::export]
+pub fn benchmarks_select_preset(id: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_select_preset(id))
+}
+
+#[uniffi::export]
+pub fn benchmarks_select_right(id: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_select_right(id))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_ball_collisions(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_ball_collisions(enabled))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_ball_radius(radius: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_ball_radius(radius))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_ball_speed(speed: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_ball_speed(speed))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_duplication(count: i32) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_duplication(count))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_duration(seconds: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_duration(seconds))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_glow(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_glow(enabled))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_host(platform: String, device: String, os: String, backend: String, app_version: String) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_host(platform, device, os, backend, app_version))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_initial_balls(count: i32) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_initial_balls(count))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_max_balls(count: i32) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_max_balls(count))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_seed(seed: i64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_seed(seed))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_trails(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_trails(enabled))
+}
+
+#[uniffi::export]
+pub fn benchmarks_set_wall_duplication(enabled: bool) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_set_wall_duplication(enabled))
+}
+
+#[uniffi::export]
+pub fn benchmarks_start() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_start())
+}
+
+#[uniffi::export]
+pub fn benchmarks_stop() -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_stop())
+}
+
+#[uniffi::export]
+pub fn benchmarks_tick(dt_ms: f64, frame_ms: f64) -> BenchmarkAction {
+    BenchmarkAction::from_logic(app::benchmarks_tick(dt_ms, frame_ms))
+}
+
+#[uniffi::export]
+pub fn engine_version() -> String {
+    app::engine_version()
+}
+
+#[uniffi::export]
+pub fn history_views(history: String) -> Vec<BenchmarkRecordView> {
+    app::history_views(&(history)).into_iter().map(|value| BenchmarkRecordView::from_logic(value)).collect()
 }
 

@@ -6,6 +6,8 @@ import type { AppContainer } from '#/core/AppContainer'
 import { configureTestLogicSdk } from '#/core/LogicSdk'
 import { InMemoryNotificationsRepository } from '#/features/notifications/InMemoryNotificationsRepository'
 import { InMemorySettingsRepository } from '#/features/settings/InMemorySettingsRepository'
+import { InMemoryArenaRepository } from '#/features/arena/ArenaRepository'
+import { InMemoryBenchmarksRepository } from '#/features/benchmarks/BenchmarksRepository'
 import { routeTree } from '#/routeTree.gen'
 
 /**
@@ -17,6 +19,8 @@ export function testContainer(overrides: Partial<AppContainer> = {}): AppContain
   return {
     settingsRepository: new InMemorySettingsRepository(),
     notificationsRepository: new InMemoryNotificationsRepository(),
+    arenaRepository: new InMemoryArenaRepository(),
+    benchmarksRepository: new InMemoryBenchmarksRepository(),
     ...overrides,
   }
 }
